@@ -55,6 +55,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;background:var(--b) c
 .big{font-size:38px;font-weight:700;line-height:1.2}
 select{font:inherit;font-weight:700;color:var(--blue);background:none;border:0;border-bottom:2px solid #6e6a64;border-radius:0;padding:4px 2px;min-height:44px;max-width:100%}
 .small{font-size:16px;font-style:italic;color:var(--soft);text-align:center;max-width:600px;margin:4px auto 0}
+.next{font-size:21px;margin-top:2em}mail-box{margin-top:3em}
 .src{font-size:15.5px;line-height:1.55;color:var(--soft);margin-top:4em;padding-bottom:70px}.src p{margin:0 0 .8em}
 @media(max-width:620px){body{font-size:18px}main>figure{padding:0 10px}.print{padding:6px}.view>canvas{aspect-ratio:1/1.02}#pass{aspect-ratio:16/10}.scoot{width:112%;bottom:-6%}.tally{font-size:18px;padding:0}.tri{font-size:14px;gap:0 8px}.tri b{font-size:25px}.big{font-size:31px}.note{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -94,11 +95,11 @@ select{font:inherit;font-weight:700;color:var(--blue);background:none;border:0;b
 <p>This happens in your bedroom every night. It's just over in about ten billionths of a second.</p>
 
 <h2>Everything you see is old</h2>
-<p>If light is that slow, then you never see anything as it is now. You see it as it was when the light left. Pick something to look at. I'll start from my town, Frisco, Texas, and pretend that nothing gets in the way.</p>
+<p>If light is that slow, then you never see anything as it is now. You see it as it was when the light left. Pick something to look at. I'll start from the top of the Empire State Building and pretend that nothing gets in the way.</p>
 
 <figure><div class="ctl"><span>Look at <select id="os" aria-label="What to look at"></select></span></div><p class="tally"><span class="big" id="o1"></span><br><span id="o2" aria-live="polite"></span></p></figure>
 
-<p>Texting wouldn't help, because the signal is light too. Nothing gets there faster than 30. Ask someone in New York "you up?" and you'll have your answer in about four days.</p>
+<p>Texting wouldn't help, because the signal is light too. Nothing gets there faster than 30. Ask someone in Los Angeles "you up?" and you'll have your answer in about a week.</p>
 
 <h2>Zoe goes by</h2>
 <p>Enough riding. Stand on the sidewalk and let <span class="z">Zoe</span> do it.</p>
@@ -118,9 +119,10 @@ select{font:inherit;font-weight:700;color:var(--blue);background:none;border:0;b
 
 <p>If you have to explain it to a five-year-old, try this. Light has to travel to get to you, just like a ball. If it were as slow as a car, you could turn on a lamp and watch the light walk across the street. And if you chased it on a scooter, you'd almost catch it, but never.</p>
 
-<p style="margin-top:2.4em"><a href="/simplify#issues">← Back to Simplify It</a></p>
+<p class="next"><a href="/zoe-and-holly/">Next: Zoe said she'd be back in ten minutes. She wasn't →</a></p>
+<mail-box from="light-at-30-mph"></mail-box>
 
 <div class="src"><p><b>Sources.</b> The town with slow light: George Gamow, <i>Mr Tompkins in Wonderland</i> (1940). What Gamow's cyclist would really look like, by Ute Kraus: <a href="https://spacetimetravel.org/tompkins/1">spacetimetravel.org</a>. Her team also built <a href="https://spacetimetravel.org/tuebingen/1">a bike ride through Tübingen</a> with light at 30 kilometers an hour. Who noticed the turning, and when: <a href="https://arxiv.org/pdf/1906.11642">Cryer-Jenkins and Stevenson</a>. If you want to walk around in slow light, play MIT's <a href="https://gamelab.mit.edu/games/a-slower-speed-of-light/">A Slower Speed of Light</a>. Usain Bolt's top speed: <a href="https://www.topendsports.com/resources/records/speed.htm">Topend Sports</a>.</p>
 <p><b>Pictures.</b> The town is Bistro, a 3D model built by Amazon Lumberyard and shared by NVIDIA. I lit it with a real photographed sky, changed the weather and rendered it in Blender. The Venice photo is San Giuseppe Bridge from Poly Haven. Paper by Brandi Redd on Unsplash.</p>
 <p><b>Small print.</b> The bending, the watch, the lamps and the shape of Zoe's scooter are worked out exactly. The colors are a good guess: I treated daylight as a perfect 5,800-degree glow, and a normal photo doesn't record the invisible colors that would slide into view. I also evened out the glare and the dark, the way your eyes would. In the ride, the film runs at one fifth of real speed. Light bouncing off walls at night arrives at the right average time, not photon by photon. "From here almost to Neptune" uses the Earth's real weight.</p></div>
-</main><script src="main.js"></script></body></html>
+</main><script src="main.js"></script><script type="module" src="/toybox/mail.js"></script></body></html>
