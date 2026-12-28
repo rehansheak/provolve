@@ -196,7 +196,7 @@ void main(){
 
 /* ---------- 4. how old is what you see ---------- */
 {
-  const P = [['a friend across the street', 44 / 5280], ['the far end of a football field', 300 / 5280], ['downtown Dallas', 28], ['Houston', 250], ['New York', 1390], ['Tokyo', 6440], ['the Moon', 238900], ['the Sun', 92960000]];
+  const P = [['a friend across the street', 44 / 5280], ['the far end of a football field', 300 / 5280], ['the Statue of Liberty', 5.1], ['Boston', 190], ['Los Angeles', 2450], ['Tokyo', 6740], ['the Moon', 238900], ['the Sun', 92960000]];
   const sel = $('os'); sel.innerHTML = P.map((p, i) => `<option value="${i}">${p[0]}</option>`).join(''); sel.value = 2;
   const show = () => { const [n, mi] = P[sel.value], sec = mi / 30 * 3600, then = new Date(Date.now() - sec * 1000);
     const age = sec < 90 ? num(sec, sec < 10 && sec > 1.05 ? 1 : 0) + (Math.round(sec * 10) === 10 ? ' second' : ' seconds') : sec < 5400 ? num(sec / 60) + ' minutes' : sec < 172800 ? num(sec / 3600) + ' hours' : sec < 86400 * 400 ? num(sec / 86400) + ' days' : num(sec / 86400 / 365.25) + ' years';
