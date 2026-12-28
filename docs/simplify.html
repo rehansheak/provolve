@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simplify It</title>
-<meta name="description" content="Simplify It. Hard ideas, turned down until they're obvious.">
+<title>Simplify It | Provolve</title>
+<meta name="description" content="Hard ideas, turned down until they're obvious.">
+<link rel="canonical" href="https://provolve.net/simplify">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Provolve">
+<meta property="og:title" content="Simplify It">
+<meta property="og:description" content="Hard ideas, turned down until they're obvious.">
+<meta property="og:url" content="https://provolve.net/simplify">
+<meta property="og:image" content="https://provolve.net/zoe-and-holly/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="/count.js"></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,10 +38,22 @@ img{width:min(100%,71vh);aspect-ratio:1;filter:drop-shadow(0 22px 14px #172e811f
 .controls{gap:16px;max-width:400px;margin:1vh auto 0;padding:0 12px}
 input{width:100%;accent-color:var(--blue);min-width:65px;height:40px}
 section,footer{padding:8vw 6vw}
-section{background:#173ac3;color:#fffdf1}
+section{background:#15110d;color:#fbf3e2}
 h2{font:500 clamp(45px,7vw,120px)/1 'Bricolage Grotesque',Arial,sans-serif;letter-spacing:-.065em;margin:.45em 0}
-canvas{width:100%;height:24vh}
-section .controls{max-width:620px}section input{accent-color:#ffdc72}
+section .controls{max-width:620px}
+.town{position:relative;margin:4vh auto 0;max-width:1180px;aspect-ratio:16/9;background:#080706;overflow:hidden}
+.town canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .6s;touch-action:pan-y}
+.town.ready canvas{opacity:1}
+.lamp{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%}
+.lamp::after{content:"";position:absolute;inset:11px;border-radius:50%;border:2px solid #ffe2b4;animation:ping 2.4s ease-out infinite}
+.lamp[aria-pressed=true]::after{opacity:0;animation:none}
+@keyframes ping{0%{transform:scale(.62);opacity:.9}70%,100%{transform:scale(1.15);opacity:0}}
+section .far{justify-content:center;min-height:1.5em;margin-top:18px}
+.switches{justify-content:center;gap:28px}
+.switches button{font:14px 'DM Mono',monospace;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+.more{display:block;width:fit-content;margin:3vh auto 0;padding:10px 0;font-size:clamp(20px,1.8vw,28px)}
+.kin{margin-top:.2em}
+mail-box{max-width:640px;margin:9vh auto}
 .folio{border-bottom:1px solid;padding-bottom:16px}
 footer a{display:block;padding:20px 0}
 .issue{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:5vw;align-items:center;text-decoration:none;padding:6vh 0;border-bottom:1px solid;margin-bottom:28px}
@@ -41,6 +64,7 @@ h3{font:650 clamp(32px,4.4vw,72px)/1 'Bricolage Grotesque',Arial,sans-serif;lett
 .issue:hover h3{color:var(--blue)}
 .cover article div>a{display:block;width:fit-content;padding:7px 0}
 @media(max-width:760px),(max-aspect-ratio:4/5){
+.town{aspect-ratio:1/1.05;margin-inline:-3vw}
 .issue{grid-template-columns:1fr;gap:22px}
 header{height:56px}header span{display:none}
 article{height:auto;display:block;padding:5vh 6vw 0}
@@ -57,9 +81,8 @@ footer{padding-bottom:100px}}
 #portal button{position:absolute;right:5vw;bottom:5vh;border:1px solid;background:#111834bc;color:white}
 button{font:inherit;background:none;border:none;color:inherit;cursor:pointer}
 #playIntro{padding:8px 0;text-decoration:underline;text-underline-offset:5px}
-#portal button,#listenWave{font:14px 'DM Mono',monospace;border-radius:40px;padding:12px 20px}
-#listenWave{display:block;margin:26px auto 0;border:1px solid;color:inherit}
-#listenWave:hover,#listenWave[aria-pressed=true]{color:#123baa;background:#fffdf1}
+#portal button{font:14px 'DM Mono',monospace;border-radius:40px;padding:12px 20px}
+#portal{cursor:pointer}
 figure img{cursor:ew-resize;touch-action:pan-y}
 figure img:active{cursor:grabbing}
 @media(max-width:760px){
@@ -67,41 +90,45 @@ figure img:active{cursor:grabbing}
  header{font-size:11px;margin:0 3vw}
  header a:first-child{font-size:17px}
 }
-@media(prefers-reduced-motion:reduce){#portal{transition:none}}
+@media(prefers-reduced-motion:reduce){#portal{transition:none}.lamp::after{animation:none}}
 </style><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script></head>
 <body>
 <div id="portal" hidden>
  <video playsinline muted preload="none" src="portal.mp4" aria-hidden="true"></video>
- <button type="button">Skip intro</button>
+ <button type="button">tap anywhere to skip</button>
 </div>
 <main><div class="cover">
 <header><a href="/">← Provolve</a><button id="playIntro">Replay intro</button><a href="#issues">Issues</a></header>
 <article>
 <div><h1>Simplify<br> <em>It.</em></h1>
 <p>Hard ideas, untangled. Take something apart, move a piece, and see what changes.</p>
+<p class="kin">Zoe left on a spaceship and said she'd be back in ten minutes. Her sister Holly waited ten years.</p>
 <a href="/zoe-and-holly/">Read issue 04: Back in ten minutes →</a>
-<a href="#waves">Play with sound waves ↘</a></div>
+<a href="#lamps">Turn on a street lamp ↘</a></div>
 <figure><img src="images/coil/0.webp" alt="A ribbed blue loop unfolding into a circle" draggable="false">
 <label class="controls">Fold<input aria-label="Unfold sculpture" type="range" min="0" max="32" value="0">Unfold</label></figure>
 </article></div></main>
-<section id="waves">
-<div class="folio">Sound waves <span>Try it</span></div>
-<h2>Can two waves<br> make silence?</h2>
-<p>Slide one wave past the other. The yellow line is their sum. When every peak meets a trough, the two waves cancel.</p>
-<canvas aria-label="Two waves and their sum"></canvas>
-<label class="controls">Aligned<input type="range" aria-label="Phase difference in degrees" value="40" max="180">Opposite</label>
-<output class="controls" aria-live="polite"></output>
-<button id="listenWave" aria-pressed="false">Hear the waves</button>
+<section id="lamps">
+<div class="folio">Slow light <span>Try it</span></div>
+<h2>Tap a street lamp.</h2>
+<p>In this town, light only goes 30 miles an hour. You can watch it walk across the street.</p>
+<div class="town"><canvas role="img" aria-label="A wet cobbled square at night with five street lamps. Tap one, and its light spreads outward slowly over the stones and up the walls."></canvas></div>
+<output class="controls far"></output>
+<div class="controls switches"><button id="allLamps">all of them</button><button id="slowLamps">slow it down</button></div>
+<a class="more" href="/light-at-30-mph/">Now ride a scooter through it →</a>
 </section>
 <footer id="issues"><div class="folio">Issues <span>By Rehan</span></div><div id="list"></div>
+<mail-box from="simplify"></mail-box>
 <a href="/problem">Try A Problem a Day ↗</a></footer>
 <script>
 const portal=document.querySelector('#portal');
 const video=portal.querySelector('video');
 const replay=document.querySelector('#playIntro');
+const seen={get(){try{return localStorage.getItem('intro')}catch{return null}},set(){try{localStorage.setItem('intro','seen')}catch{}}};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let fallback;
 function enter(){
+ if(portal.hidden||portal.classList.contains('leave'))return;
  clearTimeout(fallback);
  portal.classList.add('leave');
  video.pause();
@@ -111,17 +138,19 @@ function fly(){
  clearTimeout(fallback);
  portal.classList.remove('leave');
  portal.hidden=false;
+ seen.set();
  video.currentTime=0;
  fallback=setTimeout(enter,3200);
  video.play().catch(enter);
 }
-video.onended=video.onerror=portal.querySelector('button').onclick=enter;
+video.onended=video.onerror=portal.onclick=enter;
+for(const e of ['wheel','touchmove'])portal.addEventListener(e,enter,{passive:true});
 replay.onclick=fly;
-window.addEventListener('keydown',event=>{
- if(!portal.hidden && ['Escape','Tab'].includes(event.key))enter();
+window.addEventListener('keydown',()=>{
+ if(!portal.hidden)enter();
 });
 addEventListener('scroll',()=>{if(!portal.hidden&&!portal.classList.contains('leave'))enter()},{passive:true});
-if(!location.hash&&!reduced.matches&&!navigator.connection?.saveData)fly();
+if(!seen.get()&&!location.hash&&!reduced.matches&&!navigator.connection?.saveData)fly();
 const ISSUES=[
  {n:'01',date:'December 22, 2026',href:'/twin-paradox/',title:'The twin who came home younger',blurb:'One twin lives 10 years, the other lives 6, and nobody made a mistake. Bend a wire, warp a bridge and find out why.',img:'/twin-paradox/beads.jpg',alt:'A wooden bead toy: ten blue beads on a straight wire, six red beads on a bent one'},
  {n:'02',date:'December 24, 2026',href:'/fall-through-the-earth/',title:'What Happens When You Fall Through Earth',blurb:'Dig a straight tunnel to anywhere on Earth and fall in. Long or short, the trip takes 42 minutes. Pick a spot, jump, and see where you come out.',img:'/fall-through-the-earth/tunnel.jpg',alt:'A wooden toy Earth cut in half, with a small wooden train rolling through a tunnel in it'},
@@ -147,7 +176,7 @@ for(const issue of ISSUES.slice().reverse()){
 const next=document.createElement('p');
 next.textContent='Issue '+String(ISSUES.length+1).padStart(2,'0')+' is in progress.';
 list.append(next);
-const [fold,phase]=document.querySelectorAll('input');
+const fold=document.querySelector('input');
 const coil=document.querySelector('img');
 const main=document.querySelector('main');
 const frames=new Map();
@@ -169,7 +198,7 @@ function show(n){
  }).catch(()=>{});
 }
 fold.oninput=()=>show(+fold.value);
-const waves=document.querySelector('#waves');
+const town=document.querySelector('#lamps');
 let drag;
 coil.onpointerdown=e=>{
  drag={x:e.clientX,value:+fold.value};
@@ -183,63 +212,21 @@ coil.onpointermove=e=>{
 coil.onlostpointercapture=()=>{drag=null};
 function scrub(){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const entry=Math.max(0,Math.min(1,1-waves.getBoundingClientRect().top/innerHeight));
-  waves.querySelector('h2').style.transform='translateY('+((1-entry)*50)+'px)';
-  waves.querySelector('canvas').style.clipPath='inset(0 '+Math.max(0,100-entry*117)+'% 0 0)';
+  const entry=Math.max(0,Math.min(1,1-town.getBoundingClientRect().top/innerHeight));
+  town.querySelector('h2').style.transform='translateY('+((1-entry)*50)+'px)';
  }
  const distance=main.offsetHeight-main.firstElementChild.offsetHeight;
  if(distance>0 && scrollY<=distance+innerHeight)show(Math.min(32,Math.max(0,Math.round(32*scrollY/distance))));
 }
 addEventListener('scroll',scrub,{passive:true});
 scrub();
-const canvas=document.querySelector('canvas');
-const listen=document.querySelector('#listenWave');
-let audio, oscillator, envelope;
-function setLevel(){
- const gain=.065*Math.cos(phase.value*Math.PI/360);
- envelope.gain.setTargetAtTime(gain,audio.currentTime,.018);
-}
-function quiet(){
- if(!oscillator)return;
- envelope.gain.setTargetAtTime(0,audio.currentTime,.012);
- oscillator.stop(audio.currentTime+.1);
- oscillator=null;
- listen.textContent='Hear the waves';
- listen.setAttribute('aria-pressed','false');
-}
-listen.onclick=()=>{
- if(oscillator)return quiet();
- audio ||= new AudioContext();
- audio.resume();
- oscillator=audio.createOscillator();
- oscillator.frequency.value=220;
- envelope=audio.createGain();
- envelope.gain.value=0;
- oscillator.connect(envelope).connect(audio.destination);
- oscillator.start();
- setLevel();
- listen.textContent='Stop tone';
- listen.setAttribute('aria-pressed','true');
-};
-new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)quiet()}).observe(waves);
-addEventListener('pagehide',quiet);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet()});
-function draw(){
- const w=canvas.width=canvas.clientWidth*2,h=canvas.height=canvas.clientHeight*2;
- const ctx=canvas.getContext('2d'),angle=phase.value*Math.PI/180;
- const sum=2*Math.cos(angle/2);
- ['#aacfff','#fff','#ffdc72'].forEach((color,i)=>{
-  ctx.beginPath();
-  for(let x=0;x<=w;x++){
-   const t=x/w*Math.PI*8;
-   const y=[Math.sin(t),Math.sin(t+angle),sum*Math.sin(t+angle/2)][i];
-   ctx.lineTo(x,h*(.5-y*.22));
-  }
-  ctx.strokeStyle=color;ctx.lineWidth=i===2?7:3;ctx.stroke();
- });
- document.querySelector('output').textContent=phase.value+'° apart · '+sum.toFixed(2)+' × single-wave amplitude';
-}
-phase.oninput=()=>{draw();if(oscillator)setLevel()};
-addEventListener('resize',draw);
-draw();
+</script>
+<script type="module" src="/toybox/mail.js"></script>
+<script type="module">
+import {lamps} from '/toybox/lamps.js';
+const at=q=>document.querySelector('#lamps '+q);
+// the pictures are heavy, so they wait until you've almost scrolled to them
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();
+ lamps({canvas:at('canvas'),box:at('.town'),say:at('.far'),all:at('#allLamps'),slow:at('#slowLamps'),from:'/light-at-30-mph/'});
+},{rootMargin:'900px'}).observe(at('.town'));
 </script></body></html>
