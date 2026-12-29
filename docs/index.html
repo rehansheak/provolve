@@ -2,252 +2,241 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fall through the Earth, and other things to try | Provolve</title>
-<meta name="description" content="Jump in a hole in Honolulu and climb out in Botswana. Ride a scooter almost as fast as light. Then meet Zoe, who came home younger than her twin sister.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provolve: Hard questions answered with toys and simulations</title>
+<meta name="description" content="I’m Rehan, and I make toys &amp; simulations to help curiosity overcome hard topics or ideas. My stories range from falling through the Earth, to riding a scooter at nearly the speed of light, to how Zoe became younger than Holly. Follow the exciting science adventures that Zoe and Holly go through.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://provolve.net/">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Provolve">
-<meta property="og:title" content="Fall through the Earth, and other things to try">
-<meta property="og:description" content="Jump in a hole in Honolulu and climb out in Botswana. Ride a scooter almost as fast as light. Then meet Zoe, who came home younger than her twin sister.">
+<meta property="og:title" content="Provolve: Hard questions answered with toys and simulations">
+<meta property="og:description" content="I’m Rehan, and I make toys &amp; simulations to help curiosity overcome hard topics or ideas. My stories range from falling through the Earth, to riding a scooter at nearly the speed of light, to how Zoe became younger than Holly. Follow the exciting science adventures that Zoe and Holly go through.">
 <meta property="og:url" content="https://provolve.net/">
 <meta property="og:image" content="https://provolve.net/images/zoe-and-holly.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Provolve","alternateName":"provolve.net","url":"https://provolve.net/","image":"https://provolve.net/images/zoe-and-holly.jpg"}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=Archivo:wght@500;900&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<meta property="og:image:alt" content="Zoe and Holly, two wooden dolls, beside a small rocket on a cardboard set">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://provolve.net/#site","name":"Provolve","alternateName":"provolve.net","url":"https://provolve.net/"},{"@type":"WebPage","@id":"https://provolve.net/","url":"https://provolve.net/","name":"Provolve: Hard questions answered with toys and simulations","isPartOf":{"@id":"https://provolve.net/#site"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://provolve.net/images/zoe-and-holly.jpg","width":1200,"height":630}}]}</script>
 <style>
-:root{color-scheme:dark}
+@font-face{font-family:Schola;src:url(/toybox/schola-regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Schola;font-weight:700;src:url(/toybox/schola-bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Schola;font-style:italic;src:url(/toybox/schola-italic.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{
-  min-height:100vh;min-height:100dvh;
-  display:flex;flex-direction:column;
-  background:#07070a;color:#f4ede4;
-  font-family:"IBM Plex Sans",system-ui,sans-serif;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
+body{margin:0;background:#07070a;color:#f4ede4;font:18px/1.5 Schola,"Century Schoolbook",Georgia,serif;--bar:72px}
 a{color:inherit}
-:focus-visible{outline:2px solid #ffb36b;outline-offset:4px}
-.top{
-  display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  padding:22px clamp(18px,4vw,48px) 8px;
+:focus-visible{outline:3px solid #9cc4ff;outline-offset:6px}
+.top{position:relative;z-index:9;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:26px;padding:0 clamp(18px,4vw,56px)}
+/* tiles slide away behind the top strip */
+.on .top::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(#07070a 72%,#07070a00);pointer-events:none}
+.top b{font-size:clamp(27px,2.6vw,36px);letter-spacing:-.035em;margin-right:auto}
+.top span{font-style:italic;font-size:17px;line-height:1.3}
+/* the wheel. without script, or with motion turned off, it's a plain column of tiles */
+.stage{padding-bottom:40px}
+.door{display:block;position:relative;width:min(1120px,100vw - 32px);height:min(600px,86svh);margin:0 auto 34px;text-decoration:none;filter:drop-shadow(0 10px 18px #000c)}
+/* a sliver of paper edge, so the dark tiles still read as cut paper on black */
+.door::before{content:"";position:absolute;inset:-2px;background:#f4ede4;opacity:.3;clip-path:var(--cut)}
+.sheet{position:absolute;inset:0;overflow:hidden;clip-path:var(--cut)}
+.sheet::after{content:"";position:absolute;inset:0;background:#07070a;opacity:var(--dim,0);pointer-events:none;z-index:5}
+.on .wheel{position:relative}
+.on .stage{position:sticky;top:0;height:100svh;overflow:clip;padding:0}
+.on .rim{position:absolute;inset:var(--bar) 0 0}
+.on .door{position:absolute;left:50%;top:0;width:min(1120px,100vw - 170px);height:min(640px,100svh - var(--bar) - 150px);margin:0 0 0 calc(min(1120px,100vw - 170px)/-2);will-change:transform;backface-visibility:hidden}
+.words{position:absolute;z-index:3;left:6%;bottom:8.5%;max-width:min(25em,48%)}
+.words p{margin:0;font-size:clamp(17px,1.55vw,22px);line-height:1.42}
+.words i{display:block;margin-bottom:.35em;font-size:clamp(16px,1.3vw,18px)}
+.go{display:inline-block;margin-top:14px;font-weight:700;font-size:clamp(17px,1.4vw,20px)}
+.go crayon-line{width:0;min-width:calc(100% + 8px);margin:-7px -4px -8px}
+h2{position:absolute;z-index:2;margin:0;left:5%;top:7%;width:56%}
+.on h2{max-width:calc((100svh - var(--bar) - 150px)*1.02)}
+.pick{position:absolute;z-index:8;right:clamp(16px,2.6vw,40px);top:50%;transform:translateY(-50%);display:none}
+.on .pick{display:grid;gap:2px}
+.pick button{width:44px;height:44px;padding:9px;border:0;background:none;cursor:pointer;transition:transform .25s}
+.pick button[aria-current=true]{transform:scale(1.55)}
+
+.simplify{--cut:polygon(.4% .9%,23% .2%,61% .7%,99.5% .1%,99.9% 38%,99.4% 72%,99.8% 99.3%,58% 99.8%,31% 99.2%,.2% 99.9%,.6% 61%,.1% 30%);color:#2b1a0d}
+.simplify .sheet{background:#fbf9f2 url(/toybox/paper.jpg) center/700px}
+.simplify .sun{position:absolute;right:4%;top:5%;width:15%}
+.simplify .ship{position:absolute;right:41%;top:31%;width:9%;transform:rotate(17deg)}
+.simplify .grass{position:absolute;left:-1%;width:102%;bottom:1%}
+.simplify .pair{position:absolute;z-index:3;right:5.5%;bottom:4.5%;width:min(37%,58svh);height:auto;filter:drop-shadow(0 8px 5px #16140f40)}
+.simplify .words{bottom:14%;max-width:min(25em,46%)}
+.whatif{--cut:polygon(.2% .3%,44% .9%,72% .2%,99.8% .8%,99.4% 45%,99.9% 99.6%,66% 99.1%,27% 99.8%,.5% 99.2%,.1% 52%);color:#fbf5ea}
+.whatif .sheet{background:#04050a}
+.whatif img{position:absolute;right:-9%;top:0;width:86%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.whatif:hover img{transform:scale(1.045) rotate(-.6deg)}
+.whatif .sheet::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#04050a 24%,#04050aa6 40%,#04050a00 62%)}
+.whatif h2{width:42%;top:9%}
+.whatif .words{max-width:min(22em,38%)}
+.thoughts{--cut:polygon(.5% .2%,36% .8%,68% .1%,99.6% .6%,99.9% 57%,99.3% 99.4%,71% 99.9%,40% 99.2%,.1% 99.7%,.5% 44%);color:#fbf5ea}
+.thoughts .sheet{background:#20418f url(/toybox/paper.jpg) center/520px;background-blend-mode:multiply}
+.thoughts h2{width:52%}
+.eye{position:absolute;width:var(--s);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 58%,#dcdad4 92%,#b9b6ae);box-shadow:0 .5cqw 1cqw #0a153780,inset 0 0 0 1px #fff9}
+.eye:nth-child(1){--s:19%;right:21%;top:9%}
+.eye:nth-child(2){--s:15%;right:5%;top:17%}
+.eye:nth-child(3){--s:6%;right:41%;top:52%}
+.eye:nth-child(4){--s:10%;right:28%;top:63%}
+.eye:nth-child(5){--s:12.5%;right:9%;top:58%}
+.eye::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 34% 20% at 34% 20%,#ffffffe6,#fff0),linear-gradient(160deg,#fff5,#fff0 45%)}
+.eye u{position:absolute;left:25%;top:25%;width:50%;height:50%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#35322f,#0c0b0a 60%)}
+.daily{--cut:polygon(.1% .6%,29% .1%,63% .9%,99.9% .3%,99.5% 34%,99.9% 71%,99.4% 99.9%,47% 99.2%,.4% 99.8%,.2% 68%);color:#fff}
+.daily .ph{position:absolute;inset:0;background:url(/images/field.webp) center 70%/cover;filter:saturate(.15) brightness(.86);transition:filter 1.2s,transform 1.6s}
+.daily:hover .ph,.daily.front .ph{filter:saturate(1.25)}
+.daily:hover .ph{transform:scale(1.04)}
+.daily .sheet::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(80deg,#0c1a10d9,#0c1a1080 42%,#0c1a1000 70%)}
+.daily h2{width:54%}
+.num{position:absolute;z-index:3;right:4%;top:6%;padding:.35em .7em;background:#fbf9f2 url(/toybox/paper.jpg);color:#23150a;font-weight:700;font-size:20px;transform:rotate(3deg);clip-path:polygon(2% 6%,98% 0,100% 94%,0 100%)}
+.credit{position:absolute;z-index:3;right:2.4%;bottom:3%;font-size:13px;font-style:italic;text-shadow:0 1px 3px #000a}
+
+.old{position:relative;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 18px;margin:0 clamp(28px,9vw,150px);padding:16px 22px 18px;background:#fbf7ee;color:#3d2817;text-decoration:none;font-size:16px;clip-path:polygon(.3% 6%,40% 0,99.6% 5%,100% 100%,0 100%);transition:padding .25s}
+.old b{font-size:21px}
+.old i{text-decoration:underline;text-underline-offset:4px}
+.old:hover{padding-bottom:30px}
+[data-look=Dusk] .door{filter:hue-rotate(47deg) saturate(.85)}
+[data-look=Dusk] .top::before{background:linear-gradient(#211a31 72%,#211a3100)}
+@media(max-height:740px) and (min-width:801px){.simplify .ship{display:none}.simplify .sun{width:11%}.door:not(.whatif) .words i{display:none}.words{font-size:16px}.words p{font-size:16.5px}.simplify h2{width:38%;top:6%}.simplify .words{bottom:11%;max-width:50%}.go{margin-top:8px}}
+@media(max-width:800px){
+ body{--bar:86px}
+ .top{flex-wrap:wrap;align-content:center;gap:0 12px}
+ .top span{order:3;width:100%;font-size:14.5px}
+ .door{height:min(540px,78svh)}
+ .on .door{width:calc(100vw - 28px);height:min(560px,100svh - var(--bar) - 128px);margin-left:calc(14px - 50vw)}
+ .on .pick{display:none}
+ .on h2{max-width:none}
+ h2,.daily h2,.thoughts h2,.whatif h2{width:88%;left:6%;top:6%}
+ .words,.whatif .words{left:7%;right:7%;max-width:none;bottom:6%}
+ .simplify .words{top:36%;bottom:auto;right:6%;max-width:none}
+ .simplify .words i{max-width:62%}
+ .simplify .pair{right:3%;width:min(56%,27svh);bottom:4%}
+ .simplify .sun{top:19%;right:6%;width:19%}
+ .simplify .ship{right:auto;left:8%;top:auto;bottom:11%;width:15%;transform:rotate(9deg)}
+ .whatif img{width:150%;right:-42%;top:17%;height:66%}
+ .whatif .sheet::before{background:linear-gradient(0deg,#04050a 17%,#04050ab3 36%,#04050a00 56%,#04050a00 74%,#04050a 83%)}
+ .daily .sheet::before{background:linear-gradient(0deg,#0c1a10e6 10%,#0c1a1080 45%,#0c1a1059)}
+ .eye:nth-child(1){--s:33%;left:9%;right:auto;top:36%}
+ .eye:nth-child(2){--s:25%;left:45%;right:auto;top:41%}
+ .eye:nth-child(3){--s:9%;left:75%;right:auto;top:37%}
+ .eye:nth-child(4){--s:15%;left:76%;right:auto;top:50%}
+ .eye:nth-child(5){display:none}
+ .num{top:auto;bottom:40%;right:7%}
+ .credit{display:none}
+ .old{flex-direction:column;margin:0 14px;padding:22px 24px 26px}
 }
-.top b{
-  font-family:"Syne","Arial Black",sans-serif;font-weight:800;
-  font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;line-height:1;
-}
-.top span{color:rgba(244,237,228,.64);font-size:14px}
-.doors{
-  flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(min-content,1fr);gap:14px;
-  padding:14px clamp(14px,3vw,36px) clamp(18px,3vw,36px);
-  min-height:0;
-}
-.door{
-  display:flex;flex-direction:column;justify-content:flex-end;gap:14px;
-  min-height:300px;padding:clamp(22px,3.4vw,44px);position:relative;
-  border-radius:28px;text-decoration:none;
-  border:1px solid transparent;
-  transition:transform .2s,border-color .2s;
-}
-.door:hover{transform:translateY(-3px)}
-.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
-h2{margin:0;line-height:.88;letter-spacing:-.045em;font-size:clamp(44px,5.2vw,84px)}
-.door p{margin:0;max-width:34ch;font-size:clamp(16px,1.5vw,19px);line-height:1.5}
-.go{margin-top:8px;font-weight:500;font-size:15px}
-/* Simplify It: the title is made of math symbols that turn into clean pixels under the cursor */
-.simplify{background:#eeeae0;color:#16140f;border-color:rgba(22,20,15,.16);overflow:hidden;cursor:crosshair}
-.simplify:hover{border-color:#ff4a12}
-.simplify canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
-.simplify>*:not(canvas){position:relative}
-.simplify .pair{position:absolute;right:clamp(14px,2.4vw,34px);bottom:clamp(12px,1.6vw,22px);width:31%;max-width:240px;height:auto;filter:drop-shadow(0 9px 6px #16140f40);pointer-events:none}
-.simplify p{max-width:min(32ch,60%)!important}
-@media(max-width:1080px){.simplify .pair{width:104px;bottom:74px}}
-.simplify .kicker{font-family:"DM Mono",monospace;color:#ff4a12;text-transform:lowercase;letter-spacing:.04em}
-.simplify h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.simplify p{color:rgba(22,20,15,.62);font-family:"IBM Plex Sans",sans-serif;max-width:32ch}
-.simplify .go{font-family:"DM Mono",monospace;font-size:13px;color:#16140f;text-transform:lowercase}
-.simplify .go b{font-weight:500;color:#ff4a12}
-@media (max-width:800px){.door.simplify{min-height:330px}}
-/* What if: a real Cassini photo of Saturn, backlit by the Sun */
-.whatif{background:#000 url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/PIA17218_%E2%80%93_A_Farewell_to_Saturn%2C_Brightened_Version.jpg/1920px-PIA17218_%E2%80%93_A_Farewell_to_Saturn%2C_Brightened_Version.jpg') 62% 50%/cover no-repeat;color:#f4ede4;border-color:rgba(244,237,228,.14);overflow:hidden;transition:background-size 1.2s ease,border-color .3s,transform .2s}
-.whatif:hover{border-color:rgba(255,179,107,.7);background-size:112%}
-.whatif::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%);pointer-events:none}
-.whatif>*{position:relative}
-.whatif .kicker{color:#ffb36b;font-family:"DM Mono",monospace;text-transform:lowercase;letter-spacing:.04em}
-.whatif h2{font-family:"Syne","Arial Black",sans-serif;font-weight:800}
-.whatif h2 span{color:#ffb36b}
-.whatif p{color:rgba(244,237,228,.8);font-family:"IBM Plex Sans",sans-serif;max-width:30ch}
-.whatif .go{color:#ffb36b;font-family:"DM Mono",monospace;font-size:13px;text-transform:lowercase}
-.whatif .credit,.daily .credit{position:absolute!important;right:14px;bottom:10px;font:400 10px/1.2 "DM Mono",monospace;color:rgba(255,255,255,.6);text-transform:none}
-@media (max-width:800px){.whatif{background-position:70% 50%}.whatif::before{background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.3))}}
-.thoughts{background:radial-gradient(ellipse 80% 90% at 70% 40%,#10204a 0%,#070b1a 55%,#04050a 100%);color:#e9eef8;overflow:hidden;font-family:Archivo,sans-serif;border-color:rgba(127,180,255,.18)}
-.thoughts canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.thoughts:hover{border-color:#ff4a12}
-.thoughts>*:not(.eye):not(canvas){position:relative;z-index:1}
-.thoughts .kicker{font:500 12px/1 "DM Mono",monospace;letter-spacing:.06em;color:#ff4a12;text-transform:lowercase}
-.thoughts h2{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.045em;transform:rotate(-2deg);transform-origin:left;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
-.thoughts:hover h2{transform:rotate(1deg) scale(1.03)}
-.thoughts h2 .q{display:inline-block;color:#ff4a12;transform-origin:50% 90%;animation:huh 2.6s ease-in-out infinite}
-@keyframes huh{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-16deg)}76%{transform:rotate(12deg)}84%{transform:rotate(-6deg)}}
-.thoughts p{color:rgba(233,238,248,.72);max-width:28ch}
-.thoughts .go{font:500 13px/1 "DM Mono",monospace;text-transform:lowercase;letter-spacing:.04em;color:#e9eef8;background:rgba(255,74,18,.12);border:1px solid #ff4a12;border-radius:999px;padding:9px 14px;align-self:flex-start;box-shadow:0 0 18px rgba(255,74,18,.35);transition:transform .2s}
-.thoughts:hover .go{transform:translate(-2px,-2px) rotate(-2deg)}
-.eye{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 38% 32%,#25386e,#0a1024 70%);border:2px solid rgba(143,188,255,.75);box-shadow:0 0 22px rgba(80,140,255,.45),inset 0 0 14px rgba(120,170,255,.35);transition:transform .09s ease-in;z-index:0}
-.eye.blink{transform:scaleY(.08)}
-.eye i{position:absolute;left:50%;top:50%;width:var(--p);height:var(--p);margin:calc(var(--p) / -2) 0 0 calc(var(--p) / -2);border-radius:50%;background:radial-gradient(circle,#ffd2b8 0%,#ff4a12 45%,#7a1c04 100%);box-shadow:0 0 16px #ff4a12;transition:width .2s,height .2s,margin .2s}
-.eye i::after{content:"";position:absolute;width:30%;height:30%;left:22%;top:18%;border-radius:50%;background:#fff}
-.thoughts:hover .eye i{--p:calc(var(--s) * .56)}
-@media (prefers-reduced-motion:reduce){.thoughts h2 .q{animation:none}}
-@media (max-width:800px){.thoughts .eye:nth-of-type(5){display:none}}
-/* A Problem a Day: a real Texas Hill Country field that wakes up into colour on hover */
-.daily{position:relative;background:#2a3a2a;color:#fff;font-family:"IBM Plex Sans",sans-serif;overflow:hidden;border-color:transparent}
-.daily:hover{border-color:#cfe8b8}
-.daily .ph{position:absolute;inset:0;border-radius:inherit;background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Julian_Onderdonk_-_Field_of_Bluebonnets_with_Trees.jpg/1920px-Julian_Onderdonk_-_Field_of_Bluebonnets_with_Trees.jpg') center 62%/cover no-repeat;filter:saturate(.15) brightness(.8);transition:filter 1.2s ease,transform 1.4s ease}
-.daily:hover .ph,.daily.grow .ph{filter:saturate(1.2) brightness(1);transform:scale(1.06)}
-.daily::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:linear-gradient(90deg,rgba(10,20,12,.8) 0%,rgba(10,20,12,.35) 60%,rgba(10,20,12,0) 100%);pointer-events:none}
-.daily>*:not(.ph){position:relative;z-index:2}
-.daily .kicker{font-family:"DM Mono",monospace;color:#cfe8b8;text-transform:lowercase;letter-spacing:.04em}
-.daily h2{font-family:"Bricolage Grotesque","Avenir Next",sans-serif;font-weight:800;font-variation-settings:"wdth" 82,"opsz" 96}
-.daily h2 em{font-style:normal;color:#cfe8b8}
-.daily p{color:rgba(255,255,255,.85);max-width:28ch}
-.daily .go{font-family:"DM Mono",monospace;font-size:13px;text-transform:lowercase;color:#cfe8b8}
-.daily .num{position:absolute!important;top:clamp(22px,4vw,40px);right:clamp(22px,4vw,40px);font:500 13px/1 "DM Mono",monospace;background:rgba(255,255,255,.9);color:#1d2a1f;border-radius:999px;padding:6px 11px}
-@media (max-width:800px){.daily::before{background:linear-gradient(0deg,rgba(10,20,12,.85),rgba(10,20,12,.3))}}
-@media (max-width:800px){
-  .doors{grid-template-columns:1fr}
-  .door{min-height:240px}
-  h2{font-size:clamp(40px,12vw,64px)}
-}
-@media (prefers-reduced-motion:reduce){.door,.old{transition:none}}
-html,body{height:auto}
-.doors{flex:1 0 auto}
-/* the old Provolve: its cream paper and serif, still sticking out from under the new site */
-.old{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 18px;margin:0 clamp(28px,6vw,90px);padding:13px 22px 15px;background:#fbf7ee;color:#3d2817;border-radius:10px 10px 0 0;text-decoration:none;font-size:15px;transition:padding .25s}
-.old b{font:600 23px/1.1 "Cormorant Garamond",Georgia,serif}
-.old i{font-style:normal;text-decoration:underline;text-underline-offset:4px}
-.old:hover{padding-bottom:26px}
-@media (max-width:800px){.old{flex-direction:column;align-items:flex-start;margin:0 14px;padding:18px 150px 22px 20px}.old:hover{padding-bottom:22px}}
+@media(max-width:800px) and (max-height:740px){.simplify .ship,.door:not(.whatif) .words i{display:none}.words p{font-size:16px}.simplify .words{top:37%}.simplify .pair{width:42%}.go{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><script defer src="/count.js"></script></head>
+<link rel="prefetch" href="/portal.mp4" as="video">
+<link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><script defer src="/crayon.js"></script><script defer src="/count.js"></script></head>
 <body>
-  <header class="top">
-    <b>Provolve</b>
-    <span>Four separate things. Pick one.</span>
-  </header>
-  <main class="doors">
-    <a class="door simplify" href="/simplify" id="simpCard">
-      <canvas id="simpField" aria-hidden="true"></canvas>
+<main>
+<div class="wheel" data-nosnippet>
+<div class="stage">
+  <header class="top"><b>Provolve</b><span>Pick one of the four. I would recommend starting with Simplify It.</span></header>
+  <div class="rim">
+    <a class="door simplify" href="/simplify"><div class="sheet">
+      <crayon-doodle class="sun" name="sun"></crayon-doodle>
+      <crayon-doodle class="ship" name="rocket"></crayon-doodle>
+      <h2><crayon-text lines="Simplify|It" last="1.12">Simplify It</crayon-text></h2>
+      <crayon-doodle class="grass" name="grass" tip="8"></crayon-doodle>
       <img class="pair" src="/images/zoe-and-holly.webp" alt="Zoe and Holly, two wooden dolls, one in red and one in blue" width="740" height="608">
-      <h2>Simplify It</h2>
-      <span class="kicker">hard ideas, untangled</span>
-      <p>Hard ideas, turned down until they’re obvious.</p>
-      <span class="go">move over it to simplify · <b>go in →</b></span>
-    </a>
-    <a class="door whatif" href="/what-if">
-      <span class="kicker">it’s weirder than you think</span>
-      <h2>What if<span>…</span></h2>
-      <p>Impossible situations, simulated with real physics. Step inside and change the universe.</p>
-      <span class="go">go poke the universe →</span>
-      <span class="credit">Saturn, backlit · NASA/JPL-Caltech/SSI (Cassini)</span>
-    </a>
-    <a class="door thoughts" href="/thoughts">
-      <canvas id="thWeb" aria-hidden="true"></canvas>
-      <span class="eye" aria-hidden="true" style="--s:clamp(70px,9vw,118px);--p:calc(var(--s)*.42);top:22px;right:clamp(84px,11vw,150px)"><i></i></span>
-      <span class="eye" aria-hidden="true" style="--s:clamp(58px,7.4vw,96px);--p:calc(var(--s)*.42);top:46px;right:clamp(18px,3vw,44px)"><i></i></span>
-      <span class="eye" aria-hidden="true" style="--s:44px;--p:18px;bottom:24%;right:16%"><i></i></span>
-      <span class="eye" aria-hidden="true" style="--s:90px;--p:38px;bottom:-34px;right:34%"><i></i></span>
-      <span class="eye" aria-hidden="true" style="--s:26px;--p:11px;top:30%;left:58%"><i></i></span>
-      <span class="eye" aria-hidden="true" style="--s:60px;--p:25px;top:-26px;left:30%"><i></i></span>
-      <span class="kicker">● curious about everything</span>
-      <h2>Rehan’s Thoughts<span class="q">?</span></h2>
-      <p>The ideas I can’t stop poking at. Something’s always watching.</p>
-      <span class="go">go take a peek →</span>
-    </a>
-    <a class="door daily" href="/problem" id="daily">
-      <span class="ph" aria-hidden="true"></span>
-      <span class="num" id="pnum">#1</span>
-      <span class="kicker">one a day, every day</span>
-      <h2>A Problem<br><em>a Day</em></h2>
-      <p>One real-world problem. Six guesses. The closer you get, the more the field comes alive.</p>
-      <span class="go">wake today’s field →</span>
+      <div class="words"><i>hard ideas, untangled</i><p>Hard concepts get simplified with toys and simulations you can play around with until they become second nature. Explore the adventures of Zoe &amp; Holly.</p><span class="go">go in →<crayon-line color="red" seed="4"></crayon-line></span></div>
+    </div></a>
+    <a class="door whatif" href="/what-if"><div class="sheet">
+      <img src="/whatif/rings.webp" alt="The Earth with rings around it like Saturn’s" width="1152" height="648">
+      <h2><crayon-text colors="white,white,white,white,peach,peach,orange,orange,orange" seed="8">What if…</crayon-text></h2>
+      <div class="words"><i>It’s weirder than you would ever imagine.</i><p>Explore impossible situations that are modeled with real physics. Play around with these universes.</p><span class="go">go poke the universe →<crayon-line color="orange" seed="6"></crayon-line></span></div>
+    </div></a>
+    <a class="door thoughts" href="/thoughts"><div class="sheet">
+      <span class="eye" aria-hidden="true"><u></u></span>
+      <span class="eye" aria-hidden="true"><u></u></span>
+      <span class="eye" aria-hidden="true"><u></u></span>
+      <span class="eye" aria-hidden="true"><u></u></span>
+      <span class="eye" aria-hidden="true"><u></u></span>
+      <h2><crayon-text lines="Rehan’s|Thoughts?" last="1.2" colors="white,white,white,white,white,white,white,white,white,white,white,white,white,white,white,orange" seed="12">Rehan’s Thoughts?</crayon-text></h2>
+      <div class="words"><i>curious about everything</i><p>My personal updates and plans. Explore inside to read about my thoughts, ideas, updates, and future endeavors.</p><span class="go">go take a peek →<crayon-line color="orange" seed="7"></crayon-line></span></div>
+    </div></a>
+    <a class="door daily" href="/problem"><div class="sheet">
+      <span class="ph" aria-hidden="true"></span><span class="num" id="pnum">#1</span>
+      <h2><crayon-text lines="A Problem|a Day" last="1" colors="white,white,white,white,white,white,white,white,lime" seed="21">A Problem a Day</crayon-text></h2>
+      <div class="words"><i>one a day, every day</i><p>A real-world problem gets put up every day. You get 6 guesses; the closer your guess is, the more the field behind it lights up.</p><span class="go">wake today’s field →<crayon-line color="lime" seed="9"></crayon-line></span></div>
       <span class="credit">“Field of Bluebonnets with Trees” · Julian Onderdonk</span>
-    </a>
-  </main>
-  <a class="old" href="/old"><b>The old Provolve</b><span>16 posts, from before the redesign</span><i>go back in time →</i></a>
-  <script>(function(){var d=new Date(),t=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),n=Math.max(1,t-Date.UTC(2026,9,18)/864e5+1);document.getElementById('pnum').textContent='#'+n})();</script>
-  <script>(function(){
-  var eyes=[].slice.call(document.querySelectorAll('.thoughts .eye'));if(!eyes.length)return;
-  var red=matchMedia('(prefers-reduced-motion: reduce)').matches,mx=innerWidth/2,my=innerHeight/2,idle=0;
-  function look(){eyes.forEach(function(e){var r=e.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy)||1,max=r.width*.24,k=Math.min(1,d/180);
-    e.firstChild.style.transform='translate('+(dx/d*max*k).toFixed(1)+'px,'+(dy/d*max*k).toFixed(1)+'px)'})}
-  addEventListener('pointermove',function(ev){mx=ev.clientX;my=ev.clientY;idle=Date.now();look()},{passive:true});
-  addEventListener('scroll',look,{passive:true});
-  /* when nobody's moving a mouse (phones), they get bored and look around on their own */
-  setInterval(function(){if(Date.now()-idle>2500){mx=Math.random()*innerWidth;my=Math.random()*innerHeight;look()}},1600);
-  function blink(e){if(red)return;e.classList.add('blink');setTimeout(function(){e.classList.remove('blink')},130);setTimeout(function(){blink(e)},2200+Math.random()*5200)}
-  eyes.forEach(function(e,i){setTimeout(function(){blink(e)},600+i*700+Math.random()*1500)});
-  look();
-})();</script>
-  <script>(function(){
-  /* Rehan's Thoughts card: the eyes are neurons, wired together by little glowing axons */
-  var card=document.querySelector('.thoughts'),cv=document.getElementById('thWeb');if(!card||!cv)return;
-  var g=cv.getContext('2d'),red=matchMedia('(prefers-reduced-motion: reduce)').matches,W,H,N=[],E=[],P=[];
-  function build(){var d=Math.min(2,devicePixelRatio||1);W=card.clientWidth;H=card.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
-    var cr=card.getBoundingClientRect();N=[].slice.call(card.querySelectorAll('.eye')).map(function(e){var r=e.getBoundingClientRect();return{x:r.left-cr.left+r.width/2,y:r.top-cr.top+r.height/2,hub:1}});
-    for(var i=0;i<46;i++)N.push({x:W*(.35+Math.random()*.65),y:Math.random()*H,hub:0});
-    E=[];N.forEach(function(a,i){N.map(function(b,j){return[(a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y),j]}).sort(function(p,q){return p[0]-q[0]}).slice(1,a.hub?4:3).forEach(function(k){E.push([i,k[1]])})});}
-  function frame(){g.clearRect(0,0,W,H);g.lineWidth=1;
-    E.forEach(function(e){var a=N[e[0]],b=N[e[1]];g.strokeStyle='rgba(110,160,255,.16)';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()});
-    N.forEach(function(n){if(!n.hub){g.fillStyle='rgba(170,205,255,.55)';g.fillRect(n.x-1,n.y-1,2,2)}});
-    if(!red&&P.length<22&&Math.random()<.3){var e=E[Math.random()*E.length|0];P.push({e:e,t:0,v:.008+Math.random()*.02,hot:N[e[0]].hub||N[e[1]].hub})}
-    P=P.filter(function(p){p.t+=p.v;return p.t<1});
-    P.forEach(function(p){var a=N[p.e[0]],b=N[p.e[1]],x=a.x+(b.x-a.x)*p.t,y=a.y+(b.y-a.y)*p.t;g.fillStyle=p.hot?'rgba(255,120,60,.95)':'rgba(190,220,255,.9)';g.beginPath();g.arc(x,y,1.8,0,7);g.fill()});
-    requestAnimationFrame(frame)}
-  build();addEventListener('resize',build);requestAnimationFrame(frame);
-})();</script>
-  <script>(function(){
-  /* Simplify It card: same trick as the Simplify page, small */
-  var card=document.getElementById('simpCard'),cv=document.getElementById('simpField'),g=cv.getContext('2d'),red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var M='∂∇∑∫ψλΩπθ∞≈√∮ħμνσρφ⊗ΔΓ'.split(''),W,H,cell,cols,rows,mask,it,cx,gl,mx=-1e4,my=-1e4,hov=0,waves=[];
-  function build(){var d=Math.min(2,devicePixelRatio||1);W=card.clientWidth;H=card.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
-    cell=W<500?5:7;cols=Math.ceil(W/cell);rows=Math.ceil(H/cell);
-    var o=document.createElement('canvas');o.width=cols;o.height=rows;var c=o.getContext('2d'),f=function(n){return '800 '+n+'px "Bricolage Grotesque","Arial Black",sans-serif'};
-    var fs=rows;c.font=f(fs);while((c.measureText('SIMPLIFY IT').width>cols*.84||fs>rows*.4)&&fs>4){fs--;c.font=f(fs)}
-    c.textBaseline='middle';var x0=Math.round(cols*.08),y=Math.round(rows*.3),w1=c.measureText('SIMPLIFY ').width;
-    mask=new Uint8Array(cols*rows);it=new Uint8Array(cols*rows);
-    function rd(flag){var dd=c.getImageData(0,0,cols,rows).data;for(var i=0;i<cols*rows;i++)if(dd[i*4+3]>110){mask[i]=1;if(flag)it[i]=1}}
-    c.fillText('SIMPLIFY',x0,y);rd(0);c.clearRect(0,0,cols,rows);c.fillText('IT',x0+w1,y);rd(1);
-    cx=new Float32Array(cols*rows).fill(1);gl=new Uint8Array(cols*rows);for(var i=0;i<cols*rows;i++)gl[i]=Math.random()*M.length|0}
-  card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
-  card.addEventListener('pointerenter',function(){hov=1});card.addEventListener('pointerleave',function(){hov=0;mx=my=-1e4});
-  function frame(now){g.clearRect(0,0,W,H);var R=110;waves=waves.filter(function(w){return now-w.t<1600});
-    g.textAlign='center';g.textBaseline='middle';g.font='600 '+cell*1.05+'px "DM Mono",monospace';
-    for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){var i=y*cols+x,px=x*cell+cell/2,py=y*cell+cell/2,s=0,d=Math.hypot(px-mx,py-my);
-      if(d<R)s=1-d/R;for(var k=0;k<waves.length;k++){var w=waves[k],dd=Math.abs(Math.hypot(px-w.x,py-w.y)-(now-w.t)*.7);if(dd<50)s=Math.max(s,(1-dd/50)*(1-(now-w.t)/1600))}
-      cx[i]+=((1-s)-cx[i])*.14;var kk=cx[i];
-      if(!mask[i]){if(kk<.5||(x*7+y*13)%6)continue;g.globalAlpha=.12*kk;g.fillStyle='#16140f';g.fillText(M[gl[i]],px,py);continue}
-      var col=it[i]?'#ff4a12':'#16140f';
-      if(kk>.45){if(Math.random()<.04)gl[i]=Math.random()*M.length|0;g.globalAlpha=.09;g.fillStyle=col;g.fillRect(px-cell/2,py-cell/2,cell,cell);g.globalAlpha=.55+kk*.45;g.fillText(M[gl[i]],px,py)}
-      else{var sz=cell*(.6+(.45-kk)*.9);g.globalAlpha=1;g.fillStyle=col;g.fillRect(px-sz/2,py-sz/2,sz,sz)}}
-    g.globalAlpha=1;if(!red)requestAnimationFrame(frame)}
-  /* no cursor on phones: a wave rolls across every few seconds */
-  setInterval(function(){if(!hov&&!red)waves.push({x:Math.random()*W,y:H*.3,t:performance.now()})},2400);
-  var go=function(){build();requestAnimationFrame(frame)};
-  (document.fonts?document.fonts.load('800 40px "Bricolage Grotesque"').catch(function(){}):Promise.resolve()).then(go);
-  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,150)});
-})();</script>
-  <script>(function(){
-  /* phones can't hover, so the field wakes up when the card scrolls into view */
-  var d=document.getElementById('daily');if(!matchMedia('(hover: none)').matches||!('IntersectionObserver' in window))return;
-  new IntersectionObserver(function(es){es.forEach(function(e){d.classList.toggle('grow',e.isIntersecting)})},{threshold:.6}).observe(d);
-})();</script>
+    </div></a>
+  </div>
+  <nav class="pick" aria-label="Turn the wheel">
+    <button aria-label="Simplify It"><crayon-doodle name="dot" color="red"></crayon-doodle></button>
+    <button aria-label="What if"><crayon-doodle name="dot" color="white" seed="2"></crayon-doodle></button>
+    <button aria-label="Rehan’s Thoughts"><crayon-doodle name="dot" color="blue" seed="3"></crayon-doodle></button>
+    <button aria-label="A Problem a Day"><crayon-doodle name="dot" color="green" seed="4"></crayon-doodle></button>
+  </nav>
+</div>
+</div>
+</main>
+<a class="old" href="/old"><b>The old Provolve</b><span>16 posts, from before the redesign</span><i>go back in time →</i></a>
+<script>
+{
+const day=new Date();
+document.getElementById('pnum').textContent='#'+Math.max(1,(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())-Date.UTC(2026,9,18))/864e5+1);
+
+// The wheel: tiles sit around the rim and scrolling turns it. The next tile comes up from below,
+// a little smaller because it's further round, and the one in front rolls up and goes behind it.
+const root=document.documentElement,wheel=document.querySelector('.wheel'),stage=document.querySelector('.stage'),rim=document.querySelector('.rim');
+const tiles=[...document.querySelectorAll('.door')],dots=[...document.querySelectorAll('.pick button')],calm=matchMedia('(prefers-reduced-motion: reduce)');
+const TURN=60*Math.PI/180;let step=1,now=0,spin=0,front=-1,raf=0;
+const ease=p=>{const n=Math.floor(p),f=Math.min(1,Math.max(0,(p-n-.1)/.8));return n+f*f*(3-2*f)};
+const goal=()=>ease(Math.min(tiles.length-1,Math.max(0,(scrollY-wheel.offsetTop)/step)));
+function place(){
+ const H=tiles[0].offsetHeight,room=rim.offsetHeight,R=H*.98,rest=Math.max(6,(room-H)*.34);
+ tiles.forEach((tile,i)=>{
+  const d=i-now,a=Math.max(-1.6,Math.min(1.6,d))*TURN,gone=d<0?-d:0;
+  const y=rest+(d>1?R*(Math.sin(TURN)+(d-1)*.9):R*Math.sin(a)*(d<0?.62:1)),z=R*(Math.cos(a)-1)-gone*R*.35;
+  tile.style.transform=`perspective(1500px) translate3d(0,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateX(${(-a*180/Math.PI*(d<0?.55:.8)).toFixed(2)}deg)`;
+  tile.style.zIndex=i+1;tile.style.visibility=Math.abs(d)>1.7?'hidden':'visible';
+  tile.style.setProperty('--dim',Math.min(.6,Math.abs(d)*(d<0?.5:.22)).toFixed(3));
+ });
+ const f=Math.round(now);if(f!==front){front=f;tiles.forEach((t,i)=>t.classList.toggle('front',i===f));dots.forEach((b,i)=>b.setAttribute('aria-current',i===f))}
+}
+function turn(){const g=goal(),was=now;now+=(g-now)*.2;if(Math.abs(g-now)<.0006)now=g;spin=now-was;place();if(spin)shake(spin);raf=now===g?0:requestAnimationFrame(turn)}
+const go=i=>scrollTo({top:wheel.offsetTop+i*step,behavior:calm.matches?'auto':'smooth'});
+function lay(){
+ const on=!calm.matches;root.classList.toggle('on',on);
+ if(!on){wheel.style.height='';tiles.forEach(t=>{t.removeAttribute('style');t.classList.add('front')});return}
+ step=stage.offsetHeight*.85;wheel.style.height=stage.offsetHeight+step*(tiles.length-1)+'px';
+ now=goal();front=-1;place();
+}
+// when you stop between two tiles, the wheel finishes the turn in the direction you were going
+let last=scrollY,way=1,held=false,timer=0;
+function settle(){if(held||!root.classList.contains('on'))return;const p=(scrollY-wheel.offsetTop)/step,n=Math.floor(p),f=p-n;
+ if(p<=0||p>=tiles.length-1||f<.015||f>.985)return;go(way>0?(f>.1?n+1:n):(f<.9?n:n+1))}
+addEventListener('scroll',()=>{if(Math.abs(scrollY-last)>1)way=Math.sign(scrollY-last);last=scrollY;clearTimeout(timer);timer=setTimeout(settle,170);
+ if(root.classList.contains('on')&&!raf)raf=requestAnimationFrame(turn)},{passive:true});
+addEventListener('touchstart',()=>{held=true;clearTimeout(timer)},{passive:true});
+for(const e of ['touchend','touchcancel'])addEventListener(e,()=>{held=false;clearTimeout(timer);timer=setTimeout(settle,170)},{passive:true});
+let wide=0,tall=0;addEventListener('resize',()=>{if(innerWidth===wide&&Math.abs(innerHeight-tall)<130)return;wide=innerWidth;tall=innerHeight;lay()});
+calm.addEventListener('change',lay);
+// a tile that isn't in front comes to the front first; click it again to go in
+tiles.forEach((t,i)=>{t.addEventListener('click',e=>{if(root.classList.contains('on')&&i!==front&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(i)}});
+ t.addEventListener('focus',()=>{if(root.classList.contains('on')&&i!==front&&t.matches(':focus-visible')){rim.scrollTop=stage.scrollTop=0;go(i)}})});
+dots.forEach((b,i)=>b.onclick=()=>go(i));
+
+// Googly eyes: loose pupils that rattle when the wheel turns, roll toward the mouse, and drop when it leaves.
+const eyes=[...document.querySelectorAll('.eye u')].map(el=>({el,x:0,y:.9,vx:0,vy:0}));let mouse=null,busy=0;
+const draw=()=>eyes.forEach(e=>e.el.style.transform=`translate(${(e.x*42).toFixed(1)}%,${(e.y*42).toFixed(1)}%)`);
+function roll(){let moving=0;
+ for(const e of eyes){let ax=0,ay=.012;
+  if(mouse){const r=e.el.parentNode.getBoundingClientRect(),dx=mouse[0]-r.left-r.width/2,dy=mouse[1]-r.top-r.height/2,L=Math.hypot(dx,dy)||1,k=Math.min(1,L/(r.width*.5));ax=(dx/L*k-e.x)*.05;ay=(dy/L*k-e.y)*.05}
+  e.vx=(e.vx+ax)*.93;e.vy=(e.vy+ay)*.93;e.x+=e.vx;e.y+=e.vy;const q=Math.hypot(e.x,e.y);
+  if(q>1){const nx=e.x/q,ny=e.y/q,v=e.vx*nx+e.vy*ny;e.x=nx;e.y=ny;if(v>0){e.vx-=1.55*v*nx;e.vy-=1.55*v*ny}}
+  if(Math.abs(e.vx)+Math.abs(e.vy)>.004)moving=1}
+ draw();busy=moving||mouse?requestAnimationFrame(roll):0}
+const wake=()=>{if(!busy&&!calm.matches)busy=requestAnimationFrame(roll)};
+function shake(v){if(Math.abs(2-now)<1.2)for(const e of eyes){e.vy-=v*1.6;e.vx+=(Math.random()-.5)*Math.abs(v)*2.4}wake()}
+const face=document.querySelector('.thoughts');
+face.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse=[e.clientX,e.clientY];wake()}});
+face.addEventListener('pointerleave',()=>{mouse=null;wake()});
+wide=innerWidth;tall=innerHeight;lay();draw();
+}
+</script>
 </body>
 </html>

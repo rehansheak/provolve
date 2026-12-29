@@ -3,7 +3,7 @@
 export const SERIES = [
   {
     id: 'calculus', name: 'Understanding Calculus',
-    blurb: 'Most people memorize it. This is the other way: one idea at a time, each one built on the last, until you could have come up with the rules yourself.',
+    blurb: 'I feel like most people memorize calculus; I am a victim of this myself. This is a break from the rote memorization and an attempt at helping you gain a deeper understanding of what it is that you are actually learning.',
     img: '/calculus-1-the-missing-frame/cover.jpg', alt: 'An old camera films a wooden doll on a bike as she rides down a wooden hill, past a blue mailbox and a cardboard sky',
     parts: [{ title: 'The missing frame', href: '/calculus-1-the-missing-frame/', date: 'December 28, 2026' }],
     next: 'Where does the 2 come from?',

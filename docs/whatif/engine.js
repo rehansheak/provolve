@@ -329,7 +329,7 @@ function play(id,step){
   $('#credit').textContent=f.credit||'';
   document.title=f.q;
   const rail=$('#rail');rail.innerHTML='';
-  f.chapters.forEach((c,i)=>{const b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+' '+c.h+'</span><i></i>';b.setAttribute('aria-label','Chapter '+(i+1)+': '+c.h);b.onclick=()=>chapter(i);rail.appendChild(b);});
+  f.chapters.forEach((c,i)=>{const b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+' '+c.h+'</span><i></i>';b.setAttribute('aria-label','Step '+(i+1)+': '+c.h);b.onclick=()=>chapter(i);rail.appendChild(b);});
   pixel=Math.max(.9,f.pixel||1);applySize();
   $('#reads').innerHTML='';
   const ctx={renderer,THREE,W:innerWidth,H:innerHeight,tex,img,fx:$('#fx'),
