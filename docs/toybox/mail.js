@@ -28,6 +28,7 @@ button{font:700 18px/1 Schola,Georgia,serif;color:#fdfaf2;min-height:46px;paddin
 button:active{transform:translateY(2px);box-shadow:inset 0 2px 1px #ffffff40,inset 0 -2px 2px #0000002e,0 2px 4px -2px #0006}
 .fine{margin:12px 0 0;font-size:15px;font-style:italic;color:#6b665e}
 .fine a{color:inherit;text-underline-offset:3px}
+input:focus{outline:none;border-bottom:3px solid #234a8c;height:47px;margin-bottom:-1px}
 :focus-visible{outline:2px solid #234a8c;outline-offset:3px}
 .done{margin:0 0 8px;font:29px/1.15 Hand,cursive;color:#234a8c}
 [hidden]{display:none!important}
@@ -39,7 +40,7 @@ customElements.define('mail-box', class extends HTMLElement {
     if (!LIST && live) { this.hidden = true; return; }
     const from = this.getAttribute('from') || 'site', root = this.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>${css}</style><div class="set"><div class="toy"><img class="down" src="${here}mail_down.webp" alt="" width="520" height="420"><img class="up" src="${here}mail_up.webp" alt="" width="520" height="420"></div>
-<div class="card"><p class="line">The next one isn't finished yet. Want me to mail it to you when it is?</p>
+<div class="card"><p class="line">The next toy isn't finished yet. Want me to mail it to you when it is?</p>
 <form method="post" target="_blank" action="https://buttondown.com/api/emails/embed-subscribe/${LIST}?utm_source=provolve&utm_campaign=${from}"><label><span>Your email address</span><input type="email" name="email" required autocomplete="email" placeholder="your email"></label><input type="hidden" name="embed" value="1"><button>mail it to me</button></form>
 <div role="status"></div>
 <p class="fine">One email when there's a new post, and nothing else. <a href="https://buttondown.com" target="_blank" rel="noopener">Buttondown</a> keeps the list.</p></div></div>`;
@@ -47,7 +48,7 @@ customElements.define('mail-box', class extends HTMLElement {
     form.addEventListener('submit', e => {
       if (!LIST) e.preventDefault();                       // the private preview: nothing is sent
       const done = document.createElement('p'); done.className = 'done';
-      done.textContent = 'Almost done! Look in your email and press the button there.';
+      done.textContent = 'Almost done! Check your email and say yes there.';
       set.classList.add('sent');
       setTimeout(() => { form.hidden = true; root.querySelector('[role=status]').append(done); }, 0);
       window.goatcounter?.count?.({ path: 'signup-' + from, title: 'Signed up after ' + from, event: true });
