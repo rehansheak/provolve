@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing frame | Understanding Calculus, part 1</title>
+<meta name="description" content="A film burned, and one frame is gone. If you can work out what was in it, you already understand limits. Part 1 of Understanding Calculus.">
+<link rel="canonical" href="https://provolve.net/calculus-1-the-missing-frame/">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-28T00:00:00-06:00">
+<meta property="og:title" content="The missing frame">
+<meta property="og:description" content="A film burned, and one frame is gone. If you can work out what was in it, you already understand limits.">
+<meta property="og:url" content="https://provolve.net/calculus-1-the-missing-frame/">
+<meta property="og:image" content="https://provolve.net/calculus-1-the-missing-frame/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../toybox/toy.css">
+<style>
+.film{position:relative;width:min(1240px,100vw - 36px);left:50%;transform:translateX(-50%);margin:2.6em 0 2.4em;max-width:none}
+.film img,.film video{display:block;width:100%;aspect-ratio:2;object-fit:cover;background:#17130f;border-radius:3px}
+.three{max-width:640px;margin:1.5em auto;padding:0;list-style:none;counter-reset:q}
+.three li{counter-increment:q;display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center;margin:.7em 0;font-weight:700}
+.three li::before{content:counter(q);width:54px;height:54px;display:grid;place-items:center;border-radius:6px;font-size:29px;color:#5d3f22;background:#d9b382 url(../toybox/wood.jpg) 30% 20%/260px;box-shadow:inset 0 2px 1px #ffffff59,inset 0 -4px 3px #0000002e,0 5px 9px -3px #0006}
+.sum{text-align:center;font-size:1.12em;line-height:1.75;margin:1.1em auto}
+.sum s{text-decoration-color:var(--red);text-decoration-thickness:2px}
+/* a strip of film with numbers in the frames */
+.strip{display:flex;gap:7px;background:#1b130d;padding:20px 9px;border-radius:4px;margin:1em auto 0;width:max-content;max-width:100%;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:8px;right:8px;height:7px;background:repeating-linear-gradient(90deg,#f3f1ec 0 9px,#0000 9px 19px)}
+.strip::before{top:7px}.strip::after{bottom:7px}
+.strip span{background:#f0dfbd;color:#23211e;min-width:58px;padding:11px 7px;text-align:center;border-radius:2px;font-weight:700;font-size:17px;white-space:nowrap}
+.strip .gone{background:radial-gradient(closest-side,#fffaf0 58%,#e08a3a 74%,#5a2a0c 92%,#1b130d);color:var(--red)}
+.q{max-width:640px;margin:2.3em auto 0}
+.q>p{margin:0 0 .7em}.q .n{color:var(--soft);font-style:italic}
+.opts{display:grid;gap:9px}
+.opts button{font:inherit;text-align:left;min-height:50px;padding:9px 16px;border:1px solid #b9b3a5;border-radius:4px;background:#fbf9f4;color:var(--ink);cursor:pointer;text-decoration:none}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button:disabled{cursor:default;opacity:.55}
+.opts button.yes{opacity:1;border-color:#3f6b35;box-shadow:inset 0 0 0 2px #3f6b35}
+.opts button.no{opacity:1;border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.back{margin-top:1em}.back p{margin:.9em 0 0}
+.hint{font:inherit;font-size:.9em;border:0;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:3px;padding:10px 0;min-height:44px;cursor:pointer}
+@media(max-width:600px){.film{width:100vw}.film img,.film video{border-radius:0;aspect-ratio:1.6}.strip span{min-width:0;padding:10px 5px;font-size:15px;flex:1}.strip{gap:4px;padding:20px 6px}}
+#st{min-height:4.4em}@media(max-width:600px){#st{min-height:7.4em;font-size:17px}}#st span:first-child{white-space:normal}details{max-width:640px;margin:2.8em auto 0}summary{cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px;padding:10px 0}details li{margin:.6em 0}
+</style>
+<meta name="robots" content="max-image-preview:large"><script defer src="/count.js"></script></head><body><main>
+
+<p class="by"><a href="/simplify">← Simplify It</a> &nbsp;·&nbsp; <a href="/simplify#series">Understanding Calculus</a>, part 1 &nbsp;·&nbsp; by Rehan &nbsp;·&nbsp; <time datetime="2026-12-28" style="white-space:nowrap">December 28, 2026</time></p>
+<h1>The missing frame</h1>
+<p>It took me a week to make a two-second film, and it took the projector about one second to set my sister on fire.</p>
+
+<figure class="film"><video id="cut" src="burn.mp4" poster="cover.jpg" autoplay muted playsinline aria-label="An old camera films a wooden doll in red riding a bike down a wooden hill, past a blue mailbox and a cardboard sky. The film jams as she reaches the mailbox, and a hole burns through the picture."></video><div class="ctl"><button id="again">watch it again</button></div></figure>
+
+<p>It's okay. It was only the wooden one. I make films the slow way: I move a doll a tiny bit, take a picture, and move it again. This one was <span class="z">Zoe</span> riding her bike down the hill, past the mailbox that used to be our dad's.</p>
+<p>Then the film got stuck. The bulb in an old projector is about as hot as a stove, so if the film stops moving, whatever frame is sitting there gets cooked. It burned one frame and only one, right as she got to the mailbox.</p>
+<p>"Shoot it again," said Zoe.</p>
+<p>"Why?" said <span class="h">Holly</span>. She had her eyes closed. She says that she gets more done that way, with less distraction. "You know what was in it."</p>
+<p>See if she's right. Slide Zoe to where she belongs in the burned frame, then play it.</p>
+
+<figure><canvas id="fix" role="img" aria-label="Three frames of film, one above the other. The middle one has a hole burned through it. The slider puts Zoe back into it."></canvas><p class="said" id="fs" aria-live="polite" style="min-height:2.6em">Where was she?</p><div class="ctl"><label>Put Zoe back<input type="range" id="fr" min="0" max="1000" value="80" aria-label="Where Zoe goes in the missing frame"></label><button id="fp">play the film</button></div></figure>
+
+<p>Nobody told you the answer. You looked at the frame before the hole, where she's about to get to the mailbox. You looked at the frame after it, where she's just gone past. There was only one place left for her to be.</p>
+<p>You just took a <b>limit</b>. That's all the word means. A limit is what the missing frame has to be, going only by the frames around it.</p>
+<p>In school it usually goes the other way around. You get the symbols and the rules in September, and nobody mentions that anything was ever broken. No wonder people memorize it. It's hard to care about a repair when you never saw the hole.</p>
+
+<h2>Three broken films</h2>
+<p>Zoe can't leave things alone. She took my film and started taping other stuff into the gap. Try all three.</p>
+
+<figure><canvas id="three" role="img" aria-label="The film plays on a loop. In the first version one frame is burned. In the second, somebody taped in a picture of Zoe with a mustache. In the third, she suddenly jumps ahead."></canvas><p class="tally" id="tt" style="min-height:3.6em" aria-live="polite"></p><div class="ctl"><button class="kind" value="hole">the hole</button><button class="kind" value="must">the mustache</button><button class="kind" value="jump">the jump</button></div></figure>
+
+<p><b>The hole.</b> There's nothing in the frame at all. You still know where she was.</p>
+<p><b>The mustache.</b> Now there <i>is</i> something in the frame, and it's wrong. It doesn't matter. The frames around it still say that she's at the mailbox. A limit doesn't care what's in the gap. It only listens to the neighbors.</p>
+<p><b>The jump.</b> I shot the second half of this one on a different day, and I set her down in the wrong place. The frames before the gap say that she's at the mailbox. The frames after it say that she's already eleven feet down the road. They can't both be right, so this time there's no answer. You didn't miss it. There just isn't one.</p>
+<p>So when you see a limit, any limit, ask three questions:</p>
+<ol class="three"><li>Which frame is missing?</li><li>Where are the frames before it heading?</li><li>Where are the frames after it coming from?</li></ol>
+<p>If the last two agree, that's your limit. If they don't, there isn't one.</p>
+
+<h2>What was actually broken</h2>
+<figure class="film"><img src="strip.jpg" alt="Holly and Zoe stand behind a strip of film on a light table. Every frame shows Zoe on her bike, except for one in the middle, which has a hole burned through it." loading="lazy"></figure>
+<p>Zoe had a better question. "How fast was I going?"</p>
+<p>"On average?" said Holly.</p>
+<p>"No. <i>Right</i> at the mailbox."</p>
+<p>It sounds easy. Speed is how far you went, divided by how long it took. So you need two frames, one to start and one to finish. But Zoe was asking about one frame. In one frame, she goes nowhere, and it takes no time. Zero divided by zero isn't a small number or a big number. It isn't anything. It's a hole.</p>
+<p>That's the thing that was broken. People couldn't say how fast something was going at a single moment, because the moment itself always burns. Limits were how they fixed it.</p>
+<p>So we do the same thing as before. We leave the burned frame alone and listen to its neighbors. Holly had measured the hill: after <i>t</i> seconds, the bike has rolled 5 × <i>t</i> × <i>t</i> feet. Zoe passes the mailbox at 2 seconds, so that's 5 × 2 × 2, or 20 feet down. Now pick a second frame, and bring it closer.</p>
+
+<figure><canvas id="squeeze" role="img" aria-label="Two frames laid on top of each other, so there are two Zoes. As the second frame gets closer to the mailbox, they turn into one."></canvas><p class="tally" id="st" aria-live="off"></p><canvas id="plot" role="img" aria-label="A graph of the speed you measure. From both sides it heads for 20, and there's a hole burned right at the mailbox."></canvas><div class="ctl"><label>The second frame<input type="range" id="sr" min="-1000" max="1000" value="1000" aria-label="When the second frame is, from one second before the mailbox to one second after"></label></div></figure>
+
+<p>My sisters couldn't agree on how to do it, so they split up. Zoe took the frames after the mailbox and got 25, then 20.5, then 20.05. Holly took the frames before it and got 15, then 19.5, then 19.95. They didn't compare until the end, and both of them were heading for 20.</p>
+<p>They've been fighting about who got there first ever since.</p>
+<p>So Zoe went past our dad's mailbox at exactly 20 feet per second, which is about 14 miles an hour, and we never once looked at the frame itself.</p>
+<p>"<i>Exactly?</i>" said Zoe. "How do you know it isn't 20.0001?"</p>
+<p>"Tell me how picky you want to be," said Holly. "Give me any number, as small as you like. I'll find you a spot where every frame from there to the mailbox is closer to 20 than that."</p>
+<p>Zoe tried a thousandth. She tried a billionth. Holly had a spot for every one of them. You can't name a gap so small that she can't beat it, and that's what <i>exactly</i> means.</p>
+<p>That 20 has a name, too. It's called the <b>derivative</b>. Half of calculus is about derivatives, and a derivative is just this: the speed that belongs in the missing frame.</p>
+
+<h2>Fixing it with a pencil</h2>
+<p>You won't always have a film. On a test, you get a formula. It's the same repair.</p>
+<p>Put the second frame <i>h</i> seconds after the mailbox. By then she's rolled 5 × (2 + <i>h</i>)², which multiplies out to 20 + 20<i>h</i> + 5<i>h</i>² feet. The first 20 only got her to the mailbox. So since the mailbox, she's gone 20<i>h</i> + 5<i>h</i>² feet in <i>h</i> seconds, and her speed is</p>
+<p class="sum">(20<i>h</i> + 5<i>h</i>²) ÷ <i>h</i></p>
+<p>Put in <i>h</i> = 0 and you get 0 ÷ 0. There's the hole. So stay away from zero, and cancel one <i>h</i> from the top and the bottom.</p>
+<p class="sum">20 + 5<i>h</i></p>
+<p>There's no hole in that. Let <i>h</i> shrink, and it heads for 20.</p>
+<p>Zoe didn't like it. "So is <i>h</i> zero or isn't it? You canceled it, so it can't be, because you can't divide by zero. Then you threw it away, so it has to be. What is it, a ghost?"</p>
+<p>That's the best complaint that anybody has ever made about calculus, and it took people about a hundred years to answer it. Here's the answer. <i>h</i> is never zero, and we never said that it was. We only asked where everything is heading while <i>h</i> gets smaller. You can tell where a road goes without driving to the end of it.</p>
+<p>That's why teachers make you factor and cancel. I always thought it was a trick that you had to remember. It isn't. The <i>h</i> on the bottom was the thing burning the film, and you just took it out.</p>
+
+<h2>Your turn</h2>
+<p>None of these five look like a film. All of them are one. When you get stuck, ask which frame is missing.</p>
+<div id="quiz"></div>
+<p class="said" id="score" aria-live="polite" style="min-height:1.6em"></p>
+
+<h2>The mailbox</h2>
+<p>I never reshot it. We played it on the kitchen wall that night, with the hole still in it. There's a flash of white at the mailbox, every time, and every time, all three of us see her go by.</p>
+
+<figure class="film"><img src="wall.jpg" alt="A dark kitchen. Three wooden dolls, seen from behind, watch a film on the wall. The picture has a hole burned through the middle that glows white." loading="lazy"></figure>
+
+<p>I never met our dad. He died three months before I was born. There's nothing in that frame, and there isn't going to be. But I've got everybody who was standing right next to it, on both sides, and when they talk about him, they all point at the same guy.</p>
+<p>So I think I know where he was.</p>
+<p>If you have to explain it to a five-year-old, try this. Somebody tore a page out of your picture book. Look at the page before it, and look at the page after it. Now you know what was on it.</p>
+
+<details><summary>There are five bits of real calculus history hidden in this post. Did you catch them?</summary>
+<p>I didn't put them in for decoration. Every one of them is about the missing frame.</p>
+<ul>
+<li><b>Holly's closed eyes.</b> When Leonhard Euler lost the sight in his right eye, he's supposed to have said that now he'd have less distraction. Later he went completely blind, and he kept turning out some of the best math in the world. You don't have to see a thing to know what it is.</li>
+<li><b>The fight over who was first.</b> Isaac Newton and Gottfried Leibniz each invented calculus on their own, coming at it in different ways. They landed in the same place, and then they fought about who was first until they died.</li>
+<li><b>"Tell me how picky you want to be."</b> That's how Augustin Cauchy and Karl Weierstrass finally pinned down what a limit is. In college it's called epsilon and delta, and people are scared of it. It's just Holly's bet.</li>
+<li><b>The ghost.</b> In 1734, a bishop named George Berkeley made fun of calculus for the same reason that Zoe did. He called those tiny numbers "ghosts of departed quantities." He was right to be annoyed, and limits are the answer.</li>
+<li><b>The pizza.</b> Zeno of Elea said that you can never get anywhere, because first you have to go halfway, and then half of what's left, and so on forever. He was asking where you stop. He should have asked where you're heading.</li>
+</ul></details>
+
+<nav class="series" data-series="calculus" data-part="1"></nav>
+<p class="next"><a href="/light-at-30-mph/">Next: turn on a street lamp and watch the light crawl down the road&nbsp;→</a></p>
+<mail-box from="calculus-1"></mail-box>
+
+<div class="src">
+<p><b>Sources.</b> Euler: <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Euler/quotations/">MacTutor</a> and the <a href="https://www.usna.edu/Users/math/meh/research-publication/euler.php">US Naval Academy</a>. Newton and Leibniz: <a href="https://en.wikipedia.org/wiki/Leibniz%E2%80%93Newton_calculus_controversy">Wikipedia</a>. The ghosts, and how they were laid to rest: <a href="https://en.wikipedia.org/wiki/The_Analyst">The Analyst</a>. Zeno: <a href="https://plato.stanford.edu/entries/paradox-zeno/">Stanford Encyclopedia of Philosophy</a>.</p>
+<p><b>Pictures.</b> The film, the pictures and the toys were built in Blender. The clock, the mug, the scissors and the clamps are scans of real things from <a href="https://github.com/kevinzakka/mujoco_scanned_objects">Google Scanned Objects</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The old camera is by Maximillan Kamps for UX3D (CC0). The cardboard is from <a href="https://ambientcg.com/view?id=Cardboard004">ambientCG</a> (CC0). Paper by Brandi Redd on Unsplash. Room light from Poly Haven.</p>
+<p><b>Small print.</b> The dolls, the family and the fire are from <a href="/zoe-and-holly/">a story</a>. The hill is real physics: a bike that rolls freely down an 18 degree slope goes very close to 5 × <i>t</i>² feet, if you leave out the air. The film shows it from 1 second to 3 seconds.</p>
+</div>
+</main><script type="module" src="main.js"></script><script type="module" src="../toybox/series.js"></script><script type="module" src="/toybox/mail.js"></script></body></html>
