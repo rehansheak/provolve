@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simplify It | Provolve</title>
-<meta name="description" content="Hard ideas, turned down until they're obvious.">
+<title>Simplify It: hard physics you can play with</title>
+<meta name="description" content="Turn on a street lamp and watch the light crawl. Fall through the Earth. Find out how Zoe came home younger than her twin sister.">
 <link rel="canonical" href="https://provolve.net/simplify">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Provolve">
 <meta property="og:title" content="Simplify It">
-<meta property="og:description" content="Hard ideas, turned down until they're obvious.">
+<meta property="og:description" content="Turn on a street lamp and watch the light crawl. Fall through the Earth. Find out how Zoe came home younger than her twin sister.">
 <meta property="og:url" content="https://provolve.net/simplify">
-<meta property="og:image" content="https://provolve.net/zoe-and-holly/cover.jpg">
+<meta property="og:image" content="https://provolve.net/images/zoe-and-holly.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
 <script defer src="/count.js"></script>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap">
@@ -35,6 +36,9 @@ em{color:var(--blue);font:italic 1.08em/.85 Georgia;letter-spacing:-.055em}
 p{max-width:32ch;font-size:clamp(18px,1.6vw,27px);letter-spacing:-.025em}
 figure{min-width:0;margin:0;text-align:center;position:relative}
 img{width:min(100%,71vh);aspect-ratio:1;filter:drop-shadow(0 22px 14px #172e811f);transform:rotate(var(--angle,0deg));user-select:none}
+.ring{position:relative;width:min(100%,71vh);margin:0 auto}
+.ring img{display:block;width:100%}
+.ring .duo{position:absolute;left:19%;bottom:3%;width:62%;height:auto;aspect-ratio:auto;transform:none;filter:drop-shadow(0 14px 9px #0d1b4d59);pointer-events:none}
 .controls{gap:16px;max-width:400px;margin:1vh auto 0;padding:0 12px}
 input{width:100%;accent-color:var(--blue);min-width:65px;height:40px}
 section,footer{padding:8vw 6vw}
@@ -69,7 +73,7 @@ h3{font:650 clamp(32px,4.4vw,72px)/1 'Bricolage Grotesque',Arial,sans-serif;lett
 header{height:56px}header span{display:none}
 article{height:auto;display:block;padding:5vh 6vw 0}
 h1{font-size:15.5vw;white-space:nowrap;margin-bottom:2vh}br{display:none}
-p{margin:0 0 1vh}img{width:min(92%,46svh)}
+p{margin:0 0 1vh}img{width:min(92%,46svh)}.ring{width:min(92%,46svh)}
 .cover{min-height:630px}
 footer{padding-bottom:100px}}
 @media(prefers-reduced-motion:reduce),(max-height:630px){main,.cover,article{height:auto}.cover{position:static;min-height:0;padding-bottom:50px}article{padding-top:36px}}
@@ -91,6 +95,20 @@ figure img:active{cursor:grabbing}
  header a:first-child{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){#portal{transition:none}.lamp::after{animation:none}}
+
+/* series: one big subject, a small piece at a time */
+.serial{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:5vw;align-items:start;padding:6vh 0;border-bottom:1px solid;margin-bottom:28px}
+.serial img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:none;transform:none}
+.serial h3{margin-top:0}
+.serial ol{list-style:none;margin:0;padding:0}
+.serial li>a,.serial li>span{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:center;padding:11px 0;text-decoration:none}
+.serial li>a:hover b{text-decoration:underline;color:var(--blue)}
+.serial li>span{opacity:.62}
+.serial b{display:block;font-weight:600;font-size:clamp(18px,1.6vw,24px);line-height:1.2;letter-spacing:-.025em}
+.serial small{display:block;font:13px 'DM Mono',monospace;margin-top:5px}
+.block{width:52px;height:52px;display:grid;place-items:center;border-radius:6px;font:700 27px/1 Georgia,serif;color:#5d3f22;background:#d9b382 url(/toybox/wood.jpg) 30% 20%/260px;box-shadow:inset 0 2px 1px #ffffff59,inset 0 -4px 3px #0000002e,0 5px 9px -3px #0006}
+.block.on{color:#fdfaf2;background:#b3301f url(/toybox/paint_red.jpg) center/200px}
+@media(max-width:760px),(max-aspect-ratio:4/5){.serial{grid-template-columns:1fr;gap:22px}#series span{display:none}}
 </style><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script></head>
 <body>
 <div id="portal" hidden>
@@ -104,8 +122,9 @@ figure img:active{cursor:grabbing}
 <p>Hard ideas, untangled. Take something apart, move a piece, and see what changes.</p>
 <p class="kin">Zoe left on a spaceship and said she'd be back in ten minutes. Her sister Holly waited ten years.</p>
 <a href="/zoe-and-holly/">Read issue 04: Back in ten minutes →</a>
+<a href="#series">Start calculus from the beginning ↘</a>
 <a href="#lamps">Turn on a street lamp ↘</a></div>
-<figure><img src="images/coil/0.webp" alt="A ribbed blue loop unfolding into a circle" draggable="false">
+<figure><div class="ring"><img src="images/coil/0.webp" alt="A ribbed blue loop unfolding into a circle" draggable="false"><img class="duo" src="images/zoe-and-holly.webp" alt="Zoe, a wooden doll in red with her hair in a bun, and Holly, a wooden doll in blue with two buns, standing side by side and smiling" draggable="false"></div>
 <label class="controls">Fold<input aria-label="Unfold sculpture" type="range" min="0" max="32" value="0">Unfold</label></figure>
 </article></div></main>
 <section id="lamps">
@@ -118,6 +137,7 @@ figure img:active{cursor:grabbing}
 <a class="more" href="/light-at-30-mph/">Now ride a scooter through it →</a>
 </section>
 <footer id="issues"><div class="folio">Issues <span>By Rehan</span></div><div id="list"></div>
+<div class="folio" id="series" style="margin-top:12vh">Series <span>One big subject, a small piece at a time</span></div><div id="shelf"></div>
 <mail-box from="simplify"></mail-box>
 <a href="/problem">Try A Problem a Day ↗</a></footer>
 <script>
@@ -229,4 +249,15 @@ const at=q=>document.querySelector('#lamps '+q);
 new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();
  lamps({canvas:at('canvas'),box:at('.town'),say:at('.far'),all:at('#allLamps'),slow:at('#slowLamps'),from:'/light-at-30-mph/'});
 },{rootMargin:'900px'}).observe(at('.town'));
+</script>
+<script type="module">
+import {SERIES,blocks} from '/toybox/series.js';
+const shelf=document.querySelector('#shelf');
+for(const s of SERIES){
+ const row=document.createElement('div'),pic=document.createElement('img'),words=document.createElement('div'),name=document.createElement('h3'),blurb=document.createElement('p');
+ row.className='serial';pic.src=s.img;pic.alt=s.alt;pic.loading='lazy';
+ name.textContent=s.name;blurb.textContent=s.blurb;
+ words.append(name,blurb,blocks(s));row.append(pic,words);shelf.append(row);
+}
+if(location.hash==='#series')document.querySelector('#series').scrollIntoView();
 </script></body></html>
