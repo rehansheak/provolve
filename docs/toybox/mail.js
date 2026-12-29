@@ -1,6 +1,6 @@
 // The mailbox at the end of every post. Holly waits next to it, and the flag goes up when you sign up.
 // LIST is the Buttondown username. While it's empty, the box stays hidden on the real site.
-const LIST = '';
+const LIST = 'provolve';
 
 const here = new URL('.', import.meta.url), live = /(^|\.)provolve\.net$/.test(location.hostname);
 // posts already have these two typefaces; the Simplify It page doesn't
