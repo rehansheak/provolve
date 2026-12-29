@@ -22,7 +22,7 @@
     <button id="listen">Play music</button>
     <output role="status"></output>`;
   document.body.append(trigger,panel);
-  const header = document.querySelector(".cover header, body:has(.board) .top");
+  const header = document.querySelector(".cover header, body:has(.board) .top, body:has(.wheel) .top");
   if(header) header.append(trigger);
   trigger.onclick = () => panel.showModal();
   panel.onclick = e => { if(e.target===panel && !panel.matches(':hover')) panel.close() };

@@ -90,7 +90,7 @@ function dur(s){if(s<1)return (s*1000).toFixed(0)+' ms';if(s<120)return s.toFixe
 WI.register({
   views:['First person','Third person'],
   id:'blackhole',q:'What if you fell into a black hole?',t1:'Beyond the',t2:'event horizon',pixel:.62,
-  hint:'Click to switch the lens off · drag to orbit · scroll for the next chapter',
+  hint:'Click to switch the lens off · drag to orbit · scroll for the next step',
   credit:'Milky Way: ESO / S. Brunier (CC BY 4.0) · light bending traced live around a non-spinning black hole the size of Sagittarius A*',
   chapters:[
     {h:'The approach',p:'A black disc ringed with fire. The shadow is 2.6 times wider than the horizon itself, because light that comes too close is bent inward and swallowed.',
