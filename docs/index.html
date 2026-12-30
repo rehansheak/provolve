@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Provolve: Hard questions answered with toys and simulations</title>
 <meta name="description" content="I’m Rehan, and I make toys &amp; simulations to help curiosity overcome hard topics or ideas. My stories range from falling through the Earth, to riding a scooter at nearly the speed of light, to how Zoe became younger than Holly. Follow the exciting science adventures that Zoe and Holly go through.">
 <meta name="robots" content="max-image-preview:large">
@@ -20,132 +20,247 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:alt" content="Zoe and Holly, two wooden dolls, beside a small rocket on a cardboard set">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://provolve.net/#site","name":"Provolve","alternateName":"provolve.net","url":"https://provolve.net/"},{"@type":"WebPage","@id":"https://provolve.net/","url":"https://provolve.net/","name":"Provolve: Hard questions answered with toys and simulations","isPartOf":{"@id":"https://provolve.net/#site"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://provolve.net/images/zoe-and-holly.jpg","width":1200,"height":630}}]}</script>
+<link rel="alternate" type="application/rss+xml" title="Provolve" href="/rss.xml">
+<script defer src="/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap">
 <style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ec;color:#171914;font:18px/1.45 'Bricolage Grotesque',Arial,sans-serif;--blue:#143dcb}
+a{color:inherit;text-underline-offset:5px}
+header,.controls,.folio{display:flex;align-items:center;justify-content:space-between;font:13px 'DM Mono',monospace}
+header{height:76px;margin:0 5vw;position:relative}
+header>crayon-line{position:absolute;left:-6px;right:-6px;bottom:-13px}
+header a:first-child{font:800 24px Arial;letter-spacing:-1.6px;text-decoration:none}
+main{height:172svh}
+.cover{height:100svh;min-height:600px;overflow:clip;position:sticky;top:0}
+article{height:calc(100% - 76px);display:grid;grid-template-columns:46% 54%;align-items:center;padding:0 4vw 0 5vw}
+h1{margin:0 0 3vh -10px;width:min(100%,66vh);line-height:0}
+p{max-width:32ch;font-size:clamp(18px,1.6vw,27px);letter-spacing:-.025em}
+figure{min-width:0;margin:0;text-align:center;position:relative}
+.ring{position:relative;width:min(100%,72vh);aspect-ratio:1/.92;margin:0 auto;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ring:active{cursor:grabbing}
+.ring .grass{position:absolute;left:-3%;width:106%;bottom:0}
+.ring crayon-tangle{position:absolute;right:-6%;bottom:4.5%;width:69%}
+.ring .duo{position:absolute;left:-1%;bottom:2%;width:44%;height:auto;filter:drop-shadow(0 7px 5px #16140f40);pointer-events:none}
+.controls{gap:16px;max-width:400px;margin:1vh auto 0;padding:0 12px}
+input{width:100%;accent-color:var(--blue);min-width:65px;height:40px}
+section,footer{padding:8vw 6vw}
+section{background:#15110d;color:#fbf3e2}
+h2{font:500 clamp(45px,7vw,120px)/1 'Bricolage Grotesque',Arial,sans-serif;letter-spacing:-.065em;margin:.45em 0}
+section .controls{max-width:620px}
+.town{position:relative;margin:4vh auto 0;max-width:1180px;aspect-ratio:16/9;background:#080706;overflow:hidden}
+.town canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .6s;touch-action:pan-y}
+.town.ready canvas{opacity:1}
+.lamp{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%}
+.lamp::after{content:"";position:absolute;inset:11px;border-radius:50%;border:2px solid #ffe2b4;animation:ping 2.4s ease-out infinite}
+.lamp[aria-pressed=true]::after{opacity:0;animation:none}
+@keyframes ping{0%{transform:scale(.62);opacity:.9}70%,100%{transform:scale(1.15);opacity:0}}
+section .far{justify-content:center;min-height:1.5em;margin-top:18px}
+.switches{justify-content:center;gap:28px}
+.switches button{font:14px 'DM Mono',monospace;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+.more{display:block;width:fit-content;margin:3vh auto 0;padding:10px 0;font-size:clamp(20px,1.8vw,28px)}
+.kin{margin-top:.2em}
+mail-box{max-width:640px;margin:9vh auto}
+.folio{padding-bottom:4px}
+.folio+crayon-line{margin:0 -6px}
+footer a{display:block;padding:20px 0}
+.issue{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:5vw;align-items:center;text-decoration:none;padding:5vh 0}
+#list>crayon-line,#shelf>crayon-line{margin:0 -6px}
+.issue img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.issue small{font:13px 'DM Mono',monospace}
+h3{font:650 clamp(32px,4.4vw,72px)/1 'Bricolage Grotesque',Arial,sans-serif;letter-spacing:-.045em;margin:.35em 0 .4em;text-wrap:balance}
+.issue u{text-underline-offset:5px}
+.issue:hover h3{color:var(--blue)}
+.cover article div>a{display:block;width:fit-content;padding:7px 0}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+.town{aspect-ratio:1/1.05;margin-inline:-3vw}
+.issue{grid-template-columns:1fr;gap:22px}
+header{height:56px}header span{display:none}
+article{height:auto;display:block;padding:5vh 6vw 0}
+h1{width:auto;margin:0 -4px 2vh}
+p{margin:0 0 1vh}.ring{width:min(96%,44svh)}
+.cover{min-height:630px}
+footer{padding-bottom:100px}}
+@media(prefers-reduced-motion:reduce),(max-height:630px){main,.cover,article{height:auto}.cover{position:static;min-height:0;padding-bottom:50px}article{padding-top:36px}}
+
+#portal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;background:#f4f3ec;clip-path:circle(150vmax);transition:clip-path .52s cubic-bezier(.65,0,.2,1)}
+#portal[hidden]{display:none}
+#portal.leave{clip-path:circle(0 at 73% 49%);pointer-events:none}
+#portal video{width:100%;height:100%;position:absolute;object-fit:cover}
+#portal button{position:absolute;right:5vw;bottom:5vh;border:1px solid;background:#111834bc;color:white}
+button{font:inherit;background:none;border:none;color:inherit;cursor:pointer}
+#playIntro{padding:8px 0;text-decoration:underline;text-underline-offset:5px}
+#portal button{font:14px 'DM Mono',monospace;border-radius:40px;padding:12px 20px}
+#portal{cursor:pointer}
+@media(max-width:760px){
+ #portal.leave{clip-path:circle(0 at 50% 56%)}
+ header{font-size:11px;margin:0 3vw}
+ header a:first-child{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){#portal{transition:none}.lamp::after{animation:none}}
+
+/* series: one big subject, a small piece at a time */
+.serial{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:5vw;align-items:start;padding:5vh 0}
+.serial img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.serial h3{margin-top:0}
+.serial ol{list-style:none;margin:0;padding:0}
+.serial li>a,.serial li>span{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:center;padding:11px 0;text-decoration:none}
+.serial li>a:hover b{text-decoration:underline;color:var(--blue)}
+.serial li>span{opacity:.62}
+.serial b{display:block;font-weight:600;font-size:clamp(18px,1.6vw,24px);line-height:1.2;letter-spacing:-.025em}
+.serial small{display:block;font:13px 'DM Mono',monospace;margin-top:5px}
+.block{width:52px;height:52px;display:grid;place-items:center;border-radius:6px;font:700 27px/1 Georgia,serif;color:#5d3f22;background:#d9b382 url(/toybox/wood.jpg) 30% 20%/260px;box-shadow:inset 0 2px 1px #ffffff59,inset 0 -4px 3px #0000002e,0 5px 9px -3px #0006}
+.block.on{color:#fdfaf2;background:#b3301f url(/toybox/paint_red.jpg) center/200px}
+@media(max-width:760px),(max-aspect-ratio:4/5){.serial{grid-template-columns:1fr;gap:22px}#series span{display:none}}
+
+/* change mode: the wheel from the old front page, now at the bottom with the other three rooms */
 @font-face{font-family:Schola;src:url(/toybox/schola-regular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Schola;font-weight:700;src:url(/toybox/schola-bold.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Schola;font-style:italic;src:url(/toybox/schola-italic.woff2) format("woff2");font-display:swap}
-*{box-sizing:border-box}
-body{margin:0;background:#07070a;color:#f4ede4;font:18px/1.5 Schola,"Century Schoolbook",Georgia,serif;--bar:72px}
-a{color:inherit}
-:focus-visible{outline:3px solid #9cc4ff;outline-offset:6px}
-.top{position:relative;z-index:9;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:26px;padding:0 clamp(18px,4vw,56px)}
-/* tiles slide away behind the top strip */
-.on .top::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(#07070a 72%,#07070a00);pointer-events:none}
-.top b{font-size:clamp(27px,2.6vw,36px);letter-spacing:-.035em;margin-right:auto}
-.top span{font-style:italic;font-size:17px;line-height:1.3}
-/* the wheel. without script, or with motion turned off, it's a plain column of tiles */
-.stage{padding-bottom:40px}
-.door{display:block;position:relative;width:min(1120px,100vw - 32px);height:min(600px,86svh);margin:0 auto 34px;text-decoration:none;filter:drop-shadow(0 10px 18px #000c)}
-/* a sliver of paper edge, so the dark tiles still read as cut paper on black */
-.door::before{content:"";position:absolute;inset:-2px;background:#f4ede4;opacity:.3;clip-path:var(--cut)}
-.sheet{position:absolute;inset:0;overflow:hidden;clip-path:var(--cut)}
-.sheet::after{content:"";position:absolute;inset:0;background:#07070a;opacity:var(--dim,0);pointer-events:none;z-index:5}
-.on .wheel{position:relative}
-.on .stage{position:sticky;top:0;height:100svh;overflow:clip;padding:0}
-.on .rim{position:absolute;inset:var(--bar) 0 0}
-.on .door{position:absolute;left:50%;top:0;width:min(1120px,100vw - 170px);height:min(640px,100svh - var(--bar) - 150px);margin:0 0 0 calc(min(1120px,100vw - 170px)/-2);will-change:transform;backface-visibility:hidden}
-.words{position:absolute;z-index:3;left:6%;bottom:8.5%;max-width:min(25em,48%)}
-.words p{margin:0;font-size:clamp(17px,1.55vw,22px);line-height:1.42}
-.words i{display:block;margin-bottom:.35em;font-size:clamp(16px,1.3vw,18px)}
-.go{display:inline-block;margin-top:14px;font-weight:700;font-size:clamp(17px,1.4vw,20px)}
-.go crayon-line{width:0;min-width:calc(100% + 8px);margin:-7px -4px -8px}
-h2{position:absolute;z-index:2;margin:0;left:5%;top:7%;width:56%}
-.on h2{max-width:calc((100svh - var(--bar) - 150px)*1.02)}
-.pick{position:absolute;z-index:8;right:clamp(16px,2.6vw,40px);top:50%;transform:translateY(-50%);display:none}
-.on .pick{display:grid;gap:2px}
-.pick button{width:44px;height:44px;padding:9px;border:0;background:none;cursor:pointer;transition:transform .25s}
-.pick button[aria-current=true]{transform:scale(1.55)}
-
-.simplify{--cut:polygon(.4% .9%,23% .2%,61% .7%,99.5% .1%,99.9% 38%,99.4% 72%,99.8% 99.3%,58% 99.8%,31% 99.2%,.2% 99.9%,.6% 61%,.1% 30%);color:#2b1a0d}
-.simplify .sheet{background:#fbf9f2 url(/toybox/paper.jpg) center/700px}
-.simplify .sun{position:absolute;right:4%;top:5%;width:15%}
-.simplify .ship{position:absolute;right:41%;top:31%;width:9%;transform:rotate(17deg)}
-.simplify .grass{position:absolute;left:-1%;width:102%;bottom:1%}
-.simplify .pair{position:absolute;z-index:3;right:5.5%;bottom:4.5%;width:min(37%,58svh);height:auto;filter:drop-shadow(0 8px 5px #16140f40)}
-.simplify .words{bottom:14%;max-width:min(25em,46%)}
-.whatif{--cut:polygon(.2% .3%,44% .9%,72% .2%,99.8% .8%,99.4% 45%,99.9% 99.6%,66% 99.1%,27% 99.8%,.5% 99.2%,.1% 52%);color:#fbf5ea}
-.whatif .sheet{background:#04050a}
-.whatif img{position:absolute;right:-9%;top:0;width:86%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.whatif:hover img{transform:scale(1.045) rotate(-.6deg)}
-.whatif .sheet::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#04050a 24%,#04050aa6 40%,#04050a00 62%)}
-.whatif h2{width:42%;top:9%}
-.whatif .words{max-width:min(22em,38%)}
-.thoughts{--cut:polygon(.5% .2%,36% .8%,68% .1%,99.6% .6%,99.9% 57%,99.3% 99.4%,71% 99.9%,40% 99.2%,.1% 99.7%,.5% 44%);color:#fbf5ea}
-.thoughts .sheet{background:#20418f url(/toybox/paper.jpg) center/520px;background-blend-mode:multiply}
-.thoughts h2{width:52%}
-.eye{position:absolute;width:var(--s);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 58%,#dcdad4 92%,#b9b6ae);box-shadow:0 .5cqw 1cqw #0a153780,inset 0 0 0 1px #fff9}
-.eye:nth-child(1){--s:19%;right:21%;top:9%}
-.eye:nth-child(2){--s:15%;right:5%;top:17%}
-.eye:nth-child(3){--s:6%;right:41%;top:52%}
-.eye:nth-child(4){--s:10%;right:28%;top:63%}
-.eye:nth-child(5){--s:12.5%;right:9%;top:58%}
-.eye::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 34% 20% at 34% 20%,#ffffffe6,#fff0),linear-gradient(160deg,#fff5,#fff0 45%)}
-.eye u{position:absolute;left:25%;top:25%;width:50%;height:50%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#35322f,#0c0b0a 60%)}
-.daily{--cut:polygon(.1% .6%,29% .1%,63% .9%,99.9% .3%,99.5% 34%,99.9% 71%,99.4% 99.9%,47% 99.2%,.4% 99.8%,.2% 68%);color:#fff}
-.daily .ph{position:absolute;inset:0;background:url(/images/field.webp) center 70%/cover;filter:saturate(.15) brightness(.86);transition:filter 1.2s,transform 1.6s}
-.daily:hover .ph,.daily.front .ph{filter:saturate(1.25)}
-.daily:hover .ph{transform:scale(1.04)}
-.daily .sheet::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(80deg,#0c1a10d9,#0c1a1080 42%,#0c1a1000 70%)}
-.daily h2{width:54%}
-.num{position:absolute;z-index:3;right:4%;top:6%;padding:.35em .7em;background:#fbf9f2 url(/toybox/paper.jpg);color:#23150a;font-weight:700;font-size:20px;transform:rotate(3deg);clip-path:polygon(2% 6%,98% 0,100% 94%,0 100%)}
-.credit{position:absolute;z-index:3;right:2.4%;bottom:3%;font-size:13px;font-style:italic;text-shadow:0 1px 3px #000a}
-
-.old{position:relative;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 18px;margin:0 clamp(28px,9vw,150px);padding:16px 22px 18px;background:#fbf7ee;color:#3d2817;text-decoration:none;font-size:16px;clip-path:polygon(.3% 6%,40% 0,99.6% 5%,100% 100%,0 100%);transition:padding .25s}
-.old b{font-size:21px}
-.old i{text-decoration:underline;text-underline-offset:4px}
-.old:hover{padding-bottom:30px}
-[data-look=Dusk] .door{filter:hue-rotate(47deg) saturate(.85)}
-[data-look=Dusk] .top::before{background:linear-gradient(#211a31 72%,#211a3100)}
-@media(max-height:740px) and (min-width:801px){.simplify .ship{display:none}.simplify .sun{width:11%}.door:not(.whatif) .words i{display:none}.words{font-size:16px}.words p{font-size:16.5px}.simplify h2{width:38%;top:6%}.simplify .words{bottom:11%;max-width:50%}.go{margin-top:8px}}
-@media(max-width:800px){
- body{--bar:86px}
- .top{flex-wrap:wrap;align-content:center;gap:0 12px}
- .top span{order:3;width:100%;font-size:14.5px}
- .door{height:min(540px,78svh)}
- .on .door{width:calc(100vw - 28px);height:min(560px,100svh - var(--bar) - 128px);margin-left:calc(14px - 50vw)}
- .on .pick{display:none}
- .on h2{max-width:none}
- h2,.daily h2,.thoughts h2,.whatif h2{width:88%;left:6%;top:6%}
- .words,.whatif .words{left:7%;right:7%;max-width:none;bottom:6%}
- .simplify .words{top:36%;bottom:auto;right:6%;max-width:none}
- .simplify .words i{max-width:62%}
- .simplify .pair{right:3%;width:min(56%,27svh);bottom:4%}
- .simplify .sun{top:19%;right:6%;width:19%}
- .simplify .ship{right:auto;left:8%;top:auto;bottom:11%;width:15%;transform:rotate(9deg)}
- .whatif img{width:150%;right:-42%;top:17%;height:66%}
- .whatif .sheet::before{background:linear-gradient(0deg,#04050a 17%,#04050ab3 36%,#04050a00 56%,#04050a00 74%,#04050a 83%)}
- .daily .sheet::before{background:linear-gradient(0deg,#0c1a10e6 10%,#0c1a1080 45%,#0c1a1059)}
- .eye:nth-child(1){--s:33%;left:9%;right:auto;top:36%}
- .eye:nth-child(2){--s:25%;left:45%;right:auto;top:41%}
- .eye:nth-child(3){--s:9%;left:75%;right:auto;top:37%}
- .eye:nth-child(4){--s:15%;left:76%;right:auto;top:50%}
- .eye:nth-child(5){display:none}
- .num{top:auto;bottom:40%;right:7%}
- .credit{display:none}
- .old{flex-direction:column;margin:0 14px;padding:22px 24px 26px}
+.modes{background:#07070a;color:#f4ede4;font:18px/1.5 Schola,"Century Schoolbook",Georgia,serif;--bar:92px;padding-bottom:1px}
+.modes .top{position:relative;z-index:9;height:var(--bar);display:flex;align-items:center;gap:6px 26px;padding:0 clamp(18px,4vw,56px);margin:0;font:inherit}
+.modes h2,.modes h3{font-family:inherit;font-weight:700}
+.modes p{letter-spacing:normal;max-width:none}
+.modes .top h2{position:static;width:auto;max-width:none;font-size:clamp(28px,2.9vw,40px);line-height:1;letter-spacing:-.035em}
+.modes .top span{font-style:italic;font-size:17px;line-height:1.3}
+.on .modes .top::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(#07070a 72%,#07070a00);pointer-events:none}
+.modes .top b{font-size:clamp(27px,2.6vw,36px);letter-spacing:-.035em;margin-right:auto}
+.modes .top span{font-style:italic;font-size:17px;line-height:1.3}
+.modes .stage{padding-bottom:40px}
+.modes .door{display:block;position:relative;width:min(1120px,100vw - 32px);height:min(600px,86svh);margin:0 auto 34px;text-decoration:none;filter:drop-shadow(0 10px 18px #000c)}
+.modes .door::before{content:"";position:absolute;inset:-2px;background:#f4ede4;opacity:.3;clip-path:var(--cut)}
+.modes .sheet{position:absolute;inset:0;overflow:hidden;clip-path:var(--cut)}
+.modes .sheet::after{content:"";position:absolute;inset:0;background:#07070a;opacity:var(--dim,0);pointer-events:none;z-index:5}
+.on .modes .wheel{position:relative}
+.on .modes .stage{position:sticky;top:0;height:100svh;overflow:clip;padding:0}
+.on .modes .rim{position:absolute;inset:var(--bar) 0 0}
+.on .modes .door{position:absolute;left:50%;top:0;width:min(1120px,100vw - 170px);height:min(640px,100svh - var(--bar) - 150px);margin:0 0 0 calc(min(1120px,100vw - 170px)/-2);will-change:transform;backface-visibility:hidden}
+.modes .words{position:absolute;z-index:3;left:6%;bottom:8.5%;max-width:min(25em,48%)}
+.modes .words p{margin:0;font-size:clamp(17px,1.55vw,22px);line-height:1.42}
+.modes .words i{display:block;margin-bottom:.35em;font-size:clamp(16px,1.3vw,18px)}
+.modes .go{display:inline-block;margin-top:14px;font-weight:700;font-size:clamp(17px,1.4vw,20px)}
+.modes .go crayon-line{width:0;min-width:calc(100% + 8px);margin:-7px -4px -8px}
+.on .modes .door h3{max-width:calc((100svh - var(--bar) - 150px)*1.02)}
+.modes .pick{position:absolute;z-index:8;right:clamp(16px,2.6vw,40px);top:50%;transform:translateY(-50%);display:none}
+.on .modes .pick{display:grid;gap:2px}
+.modes .pick button{width:44px;height:44px;padding:9px;border:0;background:none;cursor:pointer;transition:transform .25s}
+.modes .pick button[aria-current=true]{transform:scale(1.55)}
+.modes .whatif{--cut:polygon(.2% .3%,44% .9%,72% .2%,99.8% .8%,99.4% 45%,99.9% 99.6%,66% 99.1%,27% 99.8%,.5% 99.2%,.1% 52%);color:#fbf5ea}
+.modes .whatif .sheet{background:#04050a}
+.modes .whatif img{position:absolute;right:-9%;top:0;width:86%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.modes .whatif:hover img{transform:scale(1.045) rotate(-.6deg)}
+.modes .whatif .sheet::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#04050a 24%,#04050aa6 40%,#04050a00 62%)}
+.modes .whatif h3{width:42%;top:9%}
+.modes .whatif .words{max-width:min(22em,38%)}
+.modes .thoughts{--cut:polygon(.5% .2%,36% .8%,68% .1%,99.6% .6%,99.9% 57%,99.3% 99.4%,71% 99.9%,40% 99.2%,.1% 99.7%,.5% 44%);color:#fbf5ea}
+.modes .thoughts .sheet{background:#20418f url(/toybox/paper.jpg) center/520px;background-blend-mode:multiply}
+.modes .thoughts h3{width:52%}
+.modes .eye{position:absolute;width:var(--s);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 58%,#dcdad4 92%,#b9b6ae);box-shadow:0 .5cqw 1cqw #0a153780,inset 0 0 0 1px #fff9}
+.modes .eye:nth-child(1){--s:19%;right:21%;top:9%}
+.modes .eye:nth-child(2){--s:15%;right:5%;top:17%}
+.modes .eye:nth-child(3){--s:6%;right:41%;top:52%}
+.modes .eye:nth-child(4){--s:10%;right:28%;top:63%}
+.modes .eye:nth-child(5){--s:12.5%;right:9%;top:58%}
+.modes .eye::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 34% 20% at 34% 20%,#ffffffe6,#fff0),linear-gradient(160deg,#fff5,#fff0 45%)}
+.modes .eye u{position:absolute;left:25%;top:25%;width:50%;height:50%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#35322f,#0c0b0a 60%)}
+.modes .daily{--cut:polygon(.1% .6%,29% .1%,63% .9%,99.9% .3%,99.5% 34%,99.9% 71%,99.4% 99.9%,47% 99.2%,.4% 99.8%,.2% 68%);color:#fff}
+.modes .daily .ph{position:absolute;inset:0;background:url(/images/field.webp) center 70%/cover;filter:saturate(.15) brightness(.86);transition:filter 1.2s,transform 1.6s}
+.modes .daily:hover .ph,.modes .daily.front .ph{filter:saturate(1.25)}
+.modes .daily:hover .ph{transform:scale(1.04)}
+.modes .daily .sheet::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(80deg,#0c1a10d9,#0c1a1080 42%,#0c1a1000 70%)}
+.modes .daily h3{width:54%}
+.modes .num{position:absolute;z-index:3;right:4%;top:6%;padding:.35em .7em;background:#fbf9f2 url(/toybox/paper.jpg);color:#23150a;font-weight:700;font-size:20px;transform:rotate(3deg);clip-path:polygon(2% 6%,98% 0,100% 94%,0 100%)}
+.modes .credit{position:absolute;z-index:3;right:2.4%;bottom:3%;font-size:13px;font-style:italic;text-shadow:0 1px 3px #000a}
+.modes .old{position:relative;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 18px;margin:0 clamp(28px,9vw,150px);padding:16px 22px 18px;background:#fbf7ee;color:#3d2817;text-decoration:none;font-size:16px;clip-path:polygon(.3% 6%,40% 0,99.6% 5%,100% 100%,0 100%);transition:padding .25s}
+.modes .old b{font-size:21px}
+.modes .old i{text-decoration:underline;text-underline-offset:4px}
+.modes .old:hover{padding-bottom:30px}
+[data-look=Dusk] .modes .door{filter:hue-rotate(47deg) saturate(.85)}
+[data-look=Dusk] .modes .top::before{background:linear-gradient(#211a31 72%,#211a3100)}
+@media(max-height:740px) and (min-width:801px){
+.modes .door:not(.whatif) .words i{display:none}
+.modes .words{font-size:16px}
+.modes .words p{font-size:16.5px}
+.modes .go{margin-top:8px}
 }
-@media(max-width:800px) and (max-height:740px){.simplify .ship,.door:not(.whatif) .words i{display:none}.words p{font-size:16px}.simplify .words{top:37%}.simplify .pair{width:42%}.go{margin-top:6px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-<link rel="prefetch" href="/portal.mp4" as="video">
-<link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><script defer src="/crayon.js"></script><script defer src="/count.js"></script></head>
+@media(max-width:800px){
+.modes{--bar:86px}
+.modes .top{flex-wrap:wrap;align-content:center;gap:0 12px}
+.modes .top span{order:3;width:100%;font-size:14.5px}
+.modes .door{height:min(540px,78svh)}
+.on .modes .door{width:calc(100vw - 28px);height:min(560px,100svh - var(--bar) - 128px);margin-left:calc(14px - 50vw)}
+.on .modes .pick{display:none}
+.on .modes .door h3{max-width:none}
+.modes .door h3,.modes .daily h3,.modes .thoughts h3,.modes .whatif h3{width:88%;left:6%;top:6%}
+.modes .words,.modes .whatif .words{left:7%;right:7%;max-width:none;bottom:6%}
+.modes .whatif img{width:150%;right:-42%;top:17%;height:66%}
+.modes .whatif .sheet::before{background:linear-gradient(0deg,#04050a 17%,#04050ab3 36%,#04050a00 56%,#04050a00 74%,#04050a 83%)}
+.modes .daily .sheet::before{background:linear-gradient(0deg,#0c1a10e6 10%,#0c1a1080 45%,#0c1a1059)}
+.modes .eye:nth-child(1){--s:33%;left:9%;right:auto;top:36%}
+.modes .eye:nth-child(2){--s:25%;left:45%;right:auto;top:41%}
+.modes .eye:nth-child(3){--s:9%;left:75%;right:auto;top:37%}
+.modes .eye:nth-child(4){--s:15%;left:76%;right:auto;top:50%}
+.modes .eye:nth-child(5){display:none}
+.modes .num{top:auto;bottom:40%;right:7%}
+.modes .credit{display:none}
+.modes .old{flex-direction:column;margin:0 14px;padding:22px 24px 26px}
+}
+@media(max-width:800px) and (max-height:740px){
+.modes .words p{font-size:16px}
+.modes .go{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){
+.modes *{transition:none!important}
+}
+
+.modes .door h3{position:absolute;z-index:2;margin:0;left:5%;top:7%;width:56%;line-height:0}
+</style><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><script defer src="/crayon.js"></script></head>
 <body>
-<main>
+<div id="portal" hidden>
+ <video playsinline muted preload="none" src="portal.mp4" aria-hidden="true"></video>
+ <button type="button">tap anywhere to skip</button>
+</div>
+<script>
+// The intro plays once, on a first visit. Decided up here so the page never flashes first.
+const intro=(()=>{
+ let first=true;try{first=!localStorage.getItem('intro')}catch{}
+ return first&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData;
+})();
+if(intro)document.querySelector('#portal').hidden=false;
+</script>
+<main><div class="cover">
+<header><a href="/">Provolve</a><button id="playIntro">Replay intro</button><a href="#issues">Issues</a><a href="#modes">Change mode ↓</a><crayon-line color="blue" seed="3"></crayon-line></header>
+<article>
+<div><h1><crayon-text lines="Pro|volve" lines-small="Provolve" ms="2200">Provolve</crayon-text></h1>
+<p>Follow the stories as Zoe and Holly take apart a big concept, move a piece, and see what changes.</p>
+<p class="kin">Zoe left on a spaceship and said that she would be back in 10 minutes, and her sister Holly ended up waiting 10 years.</p>
+<a href="/zoe-and-holly/">Read issue 04: Back in ten minutes →</a>
+<a href="#series">Read series: Start calculus from the beginning ↘</a></div>
+<figure><div class="ring"><crayon-doodle class="grass" name="grass" tip="8"></crayon-doodle><crayon-tangle role="img" aria-label="A knotted crayon scribble that comes undone and turns into a drawing of a rocket"></crayon-tangle><img class="duo" src="images/zoe-and-holly.webp" alt="Zoe, a wooden doll in red with her hair in a bun, and Holly, a wooden doll in blue with two buns, standing side by side and smiling" draggable="false"></div>
+<label class="controls">Tangled<input aria-label="Untangle the scribble" type="range" min="0" max="100" value="0">Untangled</label></figure>
+</article></div></main>
+<section id="lamps">
+<div class="folio">Slow light <span>Try it</span></div><crayon-line color="gold" seed="5"></crayon-line>
+<h2>Tap a street lamp.</h2>
+<p>On Earth 30, light is only 30 miles per hour. Don’t ask why 30 specifically. Watch it travel across the street to see how the toys and simulations work.</p>
+<div class="town"><canvas role="img" aria-label="A wet cobbled square at night with five street lamps. Tap one, and its light spreads outward slowly over the stones and up the walls."></canvas></div>
+<output class="controls far"></output>
+<div class="controls switches"><button id="allLamps">all of them</button><button id="slowLamps">slow it down</button></div>
+<a class="more" href="/light-at-30-mph/">Now ride a scooter through it →</a>
+</section>
+<footer id="issues"><div class="folio">Issues <span>By Rehan</span></div><crayon-line color="red" seed="6"></crayon-line><div id="list"></div>
+<div class="folio" id="series" style="margin-top:12vh">Series <span>One big subject, a small piece at a time</span></div><crayon-line color="green" seed="8"></crayon-line><div id="shelf"></div>
+<mail-box from="simplify"></mail-box></footer>
+<div class="modes" id="modes" role="region" aria-labelledby="modes-name">
 <div class="wheel" data-nosnippet>
 <div class="stage">
-  <header class="top"><b>Provolve</b><span>Pick one of the four. I would recommend starting with Simplify It.</span></header>
+  <div class="top"><h2 id="modes-name">Change mode</h2><span>Three more rooms: one weird, one mine, one for guessing.</span></div>
   <div class="rim">
-    <a class="door simplify" href="/simplify"><div class="sheet">
-      <crayon-doodle class="sun" name="sun"></crayon-doodle>
-      <crayon-doodle class="ship" name="rocket"></crayon-doodle>
-      <h2><crayon-text lines="Simplify|It" last="1.12">Simplify It</crayon-text></h2>
-      <crayon-doodle class="grass" name="grass" tip="8"></crayon-doodle>
-      <img class="pair" src="/images/zoe-and-holly.webp" alt="Zoe and Holly, two wooden dolls, one in red and one in blue" width="740" height="608">
-      <div class="words"><i>hard ideas, untangled</i><p>Hard concepts get simplified with toys and simulations you can play around with until they become second nature. Explore the adventures of Zoe &amp; Holly.</p><span class="go">go in →<crayon-line color="red" seed="4"></crayon-line></span></div>
-    </div></a>
     <a class="door whatif" href="/what-if"><div class="sheet">
       <img src="/whatif/rings.webp" alt="The Earth with rings around it like Saturn’s" width="1152" height="648">
-      <h2><crayon-text colors="white,white,white,white,peach,peach,orange,orange,orange" seed="8">What if…</crayon-text></h2>
+      <h3><crayon-text colors="white,white,white,white,peach,peach,orange,orange,orange" seed="8">What if…</crayon-text></h3>
       <div class="words"><i>It’s weirder than you would ever imagine.</i><p>Explore impossible situations that are modeled with real physics. Play around with these universes.</p><span class="go">go poke the universe →<crayon-line color="orange" seed="6"></crayon-line></span></div>
     </div></a>
     <a class="door thoughts" href="/thoughts"><div class="sheet">
@@ -154,26 +269,25 @@ h2{position:absolute;z-index:2;margin:0;left:5%;top:7%;width:56%}
       <span class="eye" aria-hidden="true"><u></u></span>
       <span class="eye" aria-hidden="true"><u></u></span>
       <span class="eye" aria-hidden="true"><u></u></span>
-      <h2><crayon-text lines="Rehan’s|Thoughts?" last="1.2" colors="white,white,white,white,white,white,white,white,white,white,white,white,white,white,white,orange" seed="12">Rehan’s Thoughts?</crayon-text></h2>
+      <h3><crayon-text lines="Rehan’s|Thoughts?" last="1.2" colors="white,white,white,white,white,white,white,white,white,white,white,white,white,white,white,orange" seed="12">Rehan’s Thoughts?</crayon-text></h3>
       <div class="words"><i>curious about everything</i><p>My personal updates and plans. Explore inside to read about my thoughts, ideas, updates, and future endeavors.</p><span class="go">go take a peek →<crayon-line color="orange" seed="7"></crayon-line></span></div>
     </div></a>
     <a class="door daily" href="/problem"><div class="sheet">
       <span class="ph" aria-hidden="true"></span><span class="num" id="pnum">#1</span>
-      <h2><crayon-text lines="A Problem|a Day" last="1" colors="white,white,white,white,white,white,white,white,lime" seed="21">A Problem a Day</crayon-text></h2>
+      <h3><crayon-text lines="A Problem|a Day" last="1" colors="white,white,white,white,white,white,white,white,lime" seed="21">A Problem a Day</crayon-text></h3>
       <div class="words"><i>one a day, every day</i><p>A real-world problem gets put up every day. You get 6 guesses; the closer your guess is, the more the field behind it lights up.</p><span class="go">wake today’s field →<crayon-line color="lime" seed="9"></crayon-line></span></div>
       <span class="credit">“Field of Bluebonnets with Trees” · Julian Onderdonk</span>
     </div></a>
   </div>
   <nav class="pick" aria-label="Turn the wheel">
-    <button aria-label="Simplify It"><crayon-doodle name="dot" color="red"></crayon-doodle></button>
     <button aria-label="What if"><crayon-doodle name="dot" color="white" seed="2"></crayon-doodle></button>
     <button aria-label="Rehan’s Thoughts"><crayon-doodle name="dot" color="blue" seed="3"></crayon-doodle></button>
     <button aria-label="A Problem a Day"><crayon-doodle name="dot" color="green" seed="4"></crayon-doodle></button>
   </nav>
 </div>
 </div>
-</main>
 <a class="old" href="/old"><b>The old Provolve</b><span>16 posts, from before the redesign</span><i>go back in time →</i></a>
+</div>
 <script>
 {
 const day=new Date();
@@ -181,11 +295,11 @@ document.getElementById('pnum').textContent='#'+Math.max(1,(Date.UTC(day.getFull
 
 // The wheel: tiles sit around the rim and scrolling turns it. The next tile comes up from below,
 // a little smaller because it's further round, and the one in front rolls up and goes behind it.
-const root=document.documentElement,wheel=document.querySelector('.wheel'),stage=document.querySelector('.stage'),rim=document.querySelector('.rim');
+const root=document.documentElement,wheel=document.querySelector('.modes .wheel'),stage=document.querySelector('.stage'),rim=document.querySelector('.rim');
 const tiles=[...document.querySelectorAll('.door')],dots=[...document.querySelectorAll('.pick button')],calm=matchMedia('(prefers-reduced-motion: reduce)');
-const TURN=60*Math.PI/180;let step=1,now=0,spin=0,front=-1,raf=0;
+const top=()=>wheel.getBoundingClientRect().top+scrollY;const TURN=60*Math.PI/180;let step=1,now=0,spin=0,front=-1,raf=0;
 const ease=p=>{const n=Math.floor(p),f=Math.min(1,Math.max(0,(p-n-.1)/.8));return n+f*f*(3-2*f)};
-const goal=()=>ease(Math.min(tiles.length-1,Math.max(0,(scrollY-wheel.offsetTop)/step)));
+const goal=()=>ease(Math.min(tiles.length-1,Math.max(0,(scrollY-top())/step)));
 function place(){
  const H=tiles[0].offsetHeight,room=rim.offsetHeight,R=H*.98,rest=Math.max(6,(room-H)*.34);
  tiles.forEach((tile,i)=>{
@@ -198,7 +312,7 @@ function place(){
  const f=Math.round(now);if(f!==front){front=f;tiles.forEach((t,i)=>t.classList.toggle('front',i===f));dots.forEach((b,i)=>b.setAttribute('aria-current',i===f))}
 }
 function turn(){const g=goal(),was=now;now+=(g-now)*.2;if(Math.abs(g-now)<.0006)now=g;spin=now-was;place();if(spin)shake(spin);raf=now===g?0:requestAnimationFrame(turn)}
-const go=i=>scrollTo({top:wheel.offsetTop+i*step,behavior:calm.matches?'auto':'smooth'});
+const go=i=>scrollTo({top:top()+i*step,behavior:calm.matches?'auto':'smooth'});
 function lay(){
  const on=!calm.matches;root.classList.toggle('on',on);
  if(!on){wheel.style.height='';tiles.forEach(t=>{t.removeAttribute('style');t.classList.add('front')});return}
@@ -207,7 +321,7 @@ function lay(){
 }
 // when you stop between two tiles, the wheel finishes the turn in the direction you were going
 let last=scrollY,way=1,held=false,timer=0;
-function settle(){if(held||!root.classList.contains('on'))return;const p=(scrollY-wheel.offsetTop)/step,n=Math.floor(p),f=p-n;
+function settle(){if(held||!root.classList.contains('on'))return;const p=(scrollY-top())/step,n=Math.floor(p),f=p-n;
  if(p<=0||p>=tiles.length-1||f<.015||f>.985)return;go(way>0?(f>.1?n+1:n):(f<.9?n:n+1))}
 addEventListener('scroll',()=>{if(Math.abs(scrollY-last)>1)way=Math.sign(scrollY-last);last=scrollY;clearTimeout(timer);timer=setTimeout(settle,170);
  if(root.classList.contains('on')&&!raf)raf=requestAnimationFrame(turn)},{passive:true});
@@ -231,12 +345,123 @@ function roll(){let moving=0;
   if(Math.abs(e.vx)+Math.abs(e.vy)>.004)moving=1}
  draw();busy=moving||mouse?requestAnimationFrame(roll):0}
 const wake=()=>{if(!busy&&!calm.matches)busy=requestAnimationFrame(roll)};
-function shake(v){if(Math.abs(2-now)<1.2)for(const e of eyes){e.vy-=v*1.6;e.vx+=(Math.random()-.5)*Math.abs(v)*2.4}wake()}
+function shake(v){if(Math.abs(1-now)<1.2)for(const e of eyes){e.vy-=v*1.6;e.vx+=(Math.random()-.5)*Math.abs(v)*2.4}wake()}
 const face=document.querySelector('.thoughts');
 face.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse=[e.clientX,e.clientY];wake()}});
 face.addEventListener('pointerleave',()=>{mouse=null;wake()});
 wide=innerWidth;tall=innerHeight;lay();draw();
 }
 </script>
-</body>
-</html>
+
+<script>
+const portal=document.querySelector('#portal');
+const video=portal.querySelector('video');
+const replay=document.querySelector('#playIntro');
+const seen={set(){try{localStorage.setItem('intro','seen')}catch{}}};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let fallback;
+function enter(){
+ if(portal.hidden||portal.classList.contains('leave'))return;
+ clearTimeout(fallback);
+ portal.classList.add('leave');
+ video.pause();
+ fallback=setTimeout(()=>{portal.hidden=true},550);
+}
+function fly(){
+ clearTimeout(fallback);
+ portal.classList.remove('leave');
+ portal.hidden=false;
+ seen.set();
+ video.currentTime=0;
+ fallback=setTimeout(enter,3200);
+ video.play().catch(enter);
+}
+video.onended=video.onerror=portal.onclick=enter;
+for(const e of ['wheel','touchmove'])portal.addEventListener(e,enter,{passive:true});
+replay.onclick=fly;
+window.addEventListener('keydown',()=>{
+ if(!portal.hidden)enter();
+});
+addEventListener('scroll',()=>{if(!portal.hidden&&!portal.classList.contains('leave'))enter()},{passive:true});
+if(intro)fly();
+const ISSUES=[
+ {n:'01',date:'December 22, 2026',href:'/twin-paradox/',title:'The twin who came home younger',blurb:'One twin ends up living through 10 years, while the other twin lives through only 6, and no, it’s not an issue with their watches. Warp a bridge and bend a wire to see why one twin came home younger.',img:'/twin-paradox/beads.jpg',alt:'A wooden bead toy: ten blue beads on a straight wire, six red beads on a bent one'},
+ {n:'02',date:'December 24, 2026',href:'/fall-through-the-earth/',title:'What Happens When You Fall Through Earth',blurb:'Dig a tunnel from any one point on Earth to another section of Earth. Despite how long or short the tunnel is, the trip ends up taking 42 minutes. Pick a spot and jump into the tunnel and see where you would come out.',img:'/fall-through-the-earth/tunnel.jpg',alt:'A wooden toy Earth cut in half, with a small wooden train rolling through a tunnel in it'},
+ {n:'03',date:'December 25, 2026',href:'/light-at-30-mph/',title:'What if light only went 30 miles an hour?',blurb:'Ride a scooter that almost drives at the speed of light. Tap street lamps and see how light travels across the road, walls, and buildings. Find out why you can get really close, but never hit 30 miles per hour.',img:'/light-at-30-mph/cover.jpg',alt:'A wet cobbled street corner at night, lit by old street lamps, with a blue scooter parked outside a cafe'},
+ {n:'04',date:'December 27, 2026',href:'/zoe-and-holly/',title:'Back in ten minutes',blurb:'This is the backstory of Zoe and Holly. Two sisters say their goodbyes. At 5:29 in the morning, the ship takes off.',img:'/zoe-and-holly/cover.jpg',alt:'A small red figure walks across the sand toward a tall wooden ship at sunrise while her family watches from a fence.'},
+];
+const list=document.querySelector('#list');
+for(const issue of ISSUES.slice().reverse()){
+ const link=document.createElement('a');
+ link.href=issue.href;
+ link.className='issue';
+ const pic=document.createElement('img');
+ pic.src=issue.img;pic.alt=issue.alt;pic.loading='lazy';
+ const words=document.createElement('div');
+ for(const [tag,text] of [['small','Issue '+issue.n+' · '+issue.date],['h3',issue.title],['p',issue.blurb],['u','Read it →']]){
+  const part=document.createElement(tag);
+  part.textContent=text;
+  words.append(part);
+ }
+ link.append(pic,words);
+ const line=document.createElement('crayon-line');
+ line.setAttribute('color',['green','purple','orange','blue'][list.children.length/2%4]);line.setAttribute('seed',list.children.length+11);
+ list.append(link,line);
+}
+const next=document.createElement('p');
+next.textContent='Issue '+String(ISSUES.length+1).padStart(2,'0')+' is in progress.';
+list.append(next);
+const fold=document.querySelector('.cover input');
+const tangle=document.querySelector('crayon-tangle'),ring=document.querySelector('.ring');
+const main=document.querySelector('main');
+// the line eases toward wherever the slider is
+let goal=0,easing=0;
+function ease(){const d=goal-(tangle.t||0);tangle.t=Math.abs(d)<.002?goal:(tangle.t||0)+d*.16;easing=tangle.t===goal?0:requestAnimationFrame(ease)}
+function show(n){
+ fold.value=n;
+ if(goal===n/100)return;
+ goal=n/100;
+ if(reduced.matches)tangle.t=goal;else if(!easing)easing=requestAnimationFrame(ease);
+}
+fold.oninput=()=>show(+fold.value);
+const town=document.querySelector('#lamps');
+let drag;
+ring.onpointerdown=e=>{
+ drag={x:e.clientX,value:+fold.value};
+ ring.setPointerCapture(e.pointerId);
+};
+ring.onpointermove=e=>{
+ if(drag)show(Math.min(100,Math.max(0,drag.value+Math.round((e.clientX-drag.x)*130/ring.clientWidth))));
+};
+ring.onlostpointercapture=()=>{drag=null};
+function scrub(){
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const entry=Math.max(0,Math.min(1,1-town.getBoundingClientRect().top/innerHeight));
+  town.querySelector('h2').style.transform='translateY('+((1-entry)*50)+'px)';
+ }
+ const distance=main.offsetHeight-main.firstElementChild.offsetHeight;
+ if(distance>0 && scrollY<=distance+innerHeight)show(Math.min(100,Math.max(0,Math.round(108*scrollY/distance))));
+}
+addEventListener('scroll',scrub,{passive:true});
+customElements.whenDefined('crayon-tangle').then(()=>{scrub();if(main.offsetHeight<=main.firstElementChild.offsetHeight)show(100)});
+</script>
+<script type="module" src="/toybox/mail.js"></script>
+<script type="module">
+import {lamps} from '/toybox/lamps.js';
+const at=q=>document.querySelector('#lamps '+q);
+// the pictures are heavy, so they wait until you've almost scrolled to them
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();
+ lamps({canvas:at('.town canvas'),box:at('.town'),say:at('.far'),all:at('#allLamps'),slow:at('#slowLamps'),from:'/light-at-30-mph/'});
+},{rootMargin:'900px'}).observe(at('.town'));
+</script>
+<script type="module">
+import {SERIES,blocks} from '/toybox/series.js';
+const shelf=document.querySelector('#shelf');
+for(const s of SERIES){
+ const row=document.createElement('div'),pic=document.createElement('img'),words=document.createElement('div'),name=document.createElement('h3'),blurb=document.createElement('p');
+ row.className='serial';pic.src=s.img;pic.alt=s.alt;pic.loading='lazy';
+ name.textContent=s.name;blurb.textContent=s.blurb;
+ words.append(name,blurb,blocks(s));row.append(pic,words);const line=document.createElement('crayon-line');line.setAttribute('color','pink');line.setAttribute('seed','31');shelf.append(row,line);
+}
+if(location.hash==='#series')document.querySelector('#series').scrollIntoView();
+</script></body></html>
