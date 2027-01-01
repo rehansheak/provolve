@@ -218,6 +218,7 @@ button{font:inherit;background:none;border:none;color:inherit;cursor:pointer}
 .modes .door h3{position:absolute;z-index:2;margin:0;left:5%;top:7%;width:56%;line-height:0}
 </style><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><script defer src="/crayon.js"></script></head>
 <body>
+<script src="/newyear.js"></script>
 <div id="portal" hidden>
  <video playsinline muted preload="none" src="portal.mp4" aria-hidden="true"></video>
  <button type="button">tap anywhere to skip</button>
@@ -226,7 +227,7 @@ button{font:inherit;background:none;border:none;color:inherit;cursor:pointer}
 // The intro plays once, on a first visit. Decided up here so the page never flashes first.
 const intro=(()=>{
  let first=true;try{first=!localStorage.getItem('intro')}catch{}
- return first&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData;
+ return first&&!document.querySelector('#newyear')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData;
 })();
 if(intro)document.querySelector('#portal').hidden=false;
 </script>

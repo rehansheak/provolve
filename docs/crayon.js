@@ -99,6 +99,7 @@ function lay(ctx, p, from, to) {
 const seen = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.start(); } }), { rootMargin: '0px 0px -4% 0px' }) : { observe: e => e.start(), unobserve() {} };
 const sized = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => e.target.resized())) : { observe() {}, unobserve() {} };
 
+window.Crayons = { pass, lay, rng, wobble, WAX };
 class Crayon extends HTMLElement {
  connectedCallback() {
   if (!this.cv) { this.cv = document.createElement('canvas'); this.cv.setAttribute('aria-hidden', 'true'); this.append(this.cv); }
@@ -113,7 +114,7 @@ class Crayon extends HTMLElement {
  start() {
   if (this.begun) return;
   // if the intro film is still covering the page, wait for it to finish
-  const film = document.querySelector('#portal'); if (film && !film.hidden && !film.classList.contains('leave')) return void setTimeout(() => this.isConnected && this.start(), 150);
+  const film = [...document.querySelectorAll('#portal,#newyear')].find(f => !f.hidden && !f.classList.contains('leave') && !f.contains(this)); if (film) return void setTimeout(() => this.isConnected && this.start(), 150);
   this.begun = true; if (calm.matches || this.hasAttribute('still')) return this.finish();
   const total = this.passes.reduce((s, p) => s + p.runs.length, 0), ms = +this.getAttribute('ms') || 1500; let t0, done = 0;
   const tick = now => { t0 = t0 ?? now; const goal = Math.min(total, total * (now - t0) / ms); let at = 0;
