@@ -129,6 +129,7 @@ h2.title{margin:0 0 32px;font:900 clamp(38px,6vw,64px)/.95 var(--sans);letter-sp
 .panel::before{display:none}.panel.open{border-left:3px solid var(--hot)}
 .reading .lab.new .tag{display:none}
 .lab{font-size:12px;color:#5b1a36}.lab.new .ln{height:2px;opacity:1;flex:none;transition:none}
+.still{position:absolute;left:50%;top:50%;width:min(86vw,88svh);transform:translate(-50%,-50%)}
 #name{display:block;width:clamp(150px,17vw,250px);margin:-4px 0 4px -6px}
 </style>
 <link rel="stylesheet" href="/studio.css"><script src="/crayon.js"></script><script defer src="/studio.js"></script><script defer src="/count.js"></script></head>
@@ -705,10 +706,16 @@ function paintMe(){
   $('so').onclick = () => fb.signOut(fb.auth);
 }
 
+// no 3D on this device: show the same drawing as a picture
+function still(){
+  const i = new Image(); i.src = '/images/crayon-brain.webp'; i.alt = 'A brain drawn in crayon'; i.className = 'still'; canvas.hidden = true; stage.append(i);
+  $('hint').textContent = 'Use “See them all” to read';
+}
+
 async function start(){
   paintMe(); status();
-  if (T) setupBrain().catch(x => { console.error(x); $('hint').textContent = 'Use “See them all” to read'; });
-  else $('hint').textContent = 'Use “See them all” to read';
+  if (T) setupBrain().catch(x => { console.error(x); still(); });
+  else still();
 
   if (!firebaseConfig.projectId){ thoughts = window.__demoThoughts || []; placeIdeas(); status(); route(); return; }
   try {
