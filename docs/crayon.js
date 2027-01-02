@@ -39,6 +39,8 @@ const ABC = {
  Z:[.68,[0,.04,.04,.66,.01,.02,.98,.68,.96]],
  "'":[.14,[0,.1,-.02,.05,.2]], '.':[.16,[1,.05,.95,.1,.93,.1,1,.05,.98]], ',':[.16,[0,.1,.93,.03,1.12]], '!':[.18,[0,.1,0,.08,.7],[1,.06,.95,.11,.94,.1,1,.06,.98]],
  '?':[.56,[1,.03,.2,.16,.02,.42,.03,.54,.22,.38,.43,.25,.55,.25,.72],[1,.22,.96,.28,.94,.27,1.01,.22,.99]], '-':[.4,[0,.02,.52,.38,.5]], '&':[.76,[1,.74,1,.3,.42,.22,.14,.38,.01,.5,.17,.12,.58,.08,.86,.3,1,.56,.84,.72,.55]],
+ '↑':[.56,[0,.28,1,.27,.02],[0,.02,.38,.28,0,.54,.4]], '+':[.5,[0,.25,.28,.25,.76],[0,0,.52,.5,.52]], '%':[.7,[1,.16,.06,.04,.18,.14,.32,.27,.2,.16,.06],[0,.62,.04,.08,.98],[1,.54,.68,.42,.8,.52,.95,.66,.82,.54,.68]], '#':[.66,[0,.24,.06,.16,.96],[0,.52,.04,.44,.94],[0,.04,.34,.64,.32],[0,.02,.68,.62,.66]],
+ '↓':[.56,[0,.28,0,.27,.97],[0,.02,.62,.27,1,.54,.6]],
  '0':[.66,[1,.36,.01,.08,.18,.03,.6,.22,.96,.5,.88,.63,.45,.5,.08,.32,0]], '1':[.3,[0,.02,.2,.2,0,.19,1]], '2':[.6,[1,.03,.2,.2,.01,.5,.08,.5,.36,.24,.7,.03,.98],[0,.03,.98,.62,.95]], '3':[.58,[1,.04,.08,.35,0,.52,.2,.36,.43,.2,.47],[1,.2,.47,.5,.54,.55,.8,.3,1,.02,.9]], '4':[.66,[0,.4,0,.02,.64,.66,.61],[0,.48,.32,.45,1]], '5':[.6,[0,.56,.01,.12,.04,.08,.44],[1,.08,.44,.42,.4,.6,.68,.4,.98,.02,.92]], '6':[.6,[1,.5,.02,.2,.25,.04,.65,.2,.97,.5,.9,.54,.62,.28,.5,.07,.68]], '7':[.6,[0,.02,.03,.6,.01,.2,1]], '8':[.6,[1,.5,.14,.28,0,.08,.18,.28,.45,.55,.72,.36,.99,.08,.85,.16,.6,.46,.35,.5,.14]], '9':[.58,[1,.52,.3,.28,.48,.05,.28,.24,.02,.5,.14,.52,.5,.4,1]]
 };
 const DOODLES = {
@@ -130,13 +132,13 @@ customElements.define('crayon-text', class extends Crayon {
   const palette = (this.getAttribute('colors') || KID.join()).split(',').map(c => WAX[c.trim()] || c.trim()), boost = +this.getAttribute('last') || 1, tall = +this.getAttribute('max') || 1e4, gap = .2, space = .42;
   const width = l => [...l].reduce((s, ch) => s + (ch === ' ' ? space : (ABC[ch] || ABC['-'])[0] + gap), -gap) + .2;
   const H = lines.map((l, i) => Math.min(tall, W / width(l), i ? W / width(lines[0]) * boost : 1e9)), pad = H[0] * .1, lead = 1.3;
-  const total = H.reduce((s, h, i) => s + h * (i < H.length - 1 ? lead : 1), 0) + pad * 2.4; this.size(W, total);
-  const r = rng(+this.getAttribute('seed') || 5), d = this.d; let y = pad * 1.2, n = 0; this.passes = [];
+  const total = H.reduce((s, h, i) => s + h * (i < H.length - 1 ? lead : 1), 0) + pad * 3; this.size(W, total);
+  const r = rng(+this.getAttribute('seed') || 5), d = this.d; let y = pad * 1.5, n = 0; this.passes = [];
   lines.forEach((l, i) => { const h = H[i]; let x = h * .1;
-   for (const ch of l) { if (ch === ' ') { x += space * h; continue; } const g = ABC[ch] || ABC['-'], s = h * (.93 + r() * .1), up = (r() - .5) * h * .1, turn = (r() - .5) * .12, color = palette[n++ % palette.length], cx = x + g[0] * h / 2, cy = y + h / 2, tip = Math.max(3, h * .098) * d;
+   for (const ch of l) { if (ch === ' ') { x += space * h; continue; } const g = ABC[ch] || ABC['-'], s = h * (.93 + r() * .1), up = (r() - .5) * h * .1, turn = (r() - .5) * .12, color = palette[n++ % palette.length], cx = x + g[0] * h / 2, cy = y + h / 2, tiny = h < 30, tip = Math.max(tiny ? 2.3 : 3, h * .098) * d;
     for (const st of g.slice(1)) { const pts = trace(st, x, y + up + (h - s) / 2, s, 1.6).map(([a, b]) => { const u = a - cx, v = b - cy; return [(cx + u - v * turn) * d, (cy + v + u * turn) * d]; });
      // over it once, then again, then again a little off
-     this.passes.push(pass(pts, tip, color, r, tip * .3, .8)); this.passes.push(pass(pts.slice().reverse(), tip, color, r, tip * .62, .68)); if (h > 40) this.passes.push(pass(pts, tip * .8, color, r, tip * .95, .5)); }
+     this.passes.push(pass(pts, tip, color, r, tip * .3, tiny ? .95 : .8)); this.passes.push(pass(pts.slice().reverse(), tip, color, r, tip * (tiny ? .35 : .62), tiny ? .9 : .68)); if (h > 40) this.passes.push(pass(pts, tip * .8, color, r, tip * .95, .5)); }
     x += (g[0] + gap) * h; }
    y += h * lead; });
  }

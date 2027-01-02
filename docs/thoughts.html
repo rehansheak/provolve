@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rehan’s Thoughts</title>
-<meta name="description" content="Rehan’s Thoughts. A glowing brain where every neuron is an idea. The newest one burns at the front.">
+<meta name="description" content="Rehan’s Thoughts. A real brain drawn in crayon, where every orange neuron is an idea. The newest one is the red one at the front.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--night:#04050a;--glow:#7fb4ff;--paper:#eeeae0;--ink:#16140f;--dim:#8b8578;--hot:#ff4a12;
+:root{--night:#fff;--paper:#fff;--ink:#16140f;--dim:#6f6a5f;--hot:#c8321a;
   --mono:"DM Mono",ui-monospace,Menlo,monospace;--sans:Archivo,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;background:var(--night);color:#e9eef8;font-family:var(--sans);overflow:hidden}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:var(--sans);overflow:hidden}
 a{color:inherit}
 button{font:inherit;color:inherit}
 ::selection{background:var(--hot);color:#fff}
@@ -22,30 +22,28 @@ button{font:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* the brain */
-.stage{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;
-  background:radial-gradient(ellipse 55% 60% at 50% 50%,rgba(38,82,190,.22),rgba(10,18,48,.12) 55%,transparent 75%),var(--night)}
+.stage{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none; background:#fff}
 .stage.drag{cursor:grabbing}
 .stage.point{cursor:pointer}
 #brain{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.65))}
 
 /* corners */
-.corner{position:fixed;z-index:20;font:500 11px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:18px 20px;color:#e9eef8}
+.corner{position:fixed;z-index:20;font:500 11px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:18px 20px;color:var(--ink)}
 .tl{top:0;left:0}.tr{top:0;right:0;text-align:right}.bl{bottom:0;left:0}.br{bottom:0;right:0;text-align:right}
 .corner a,.corner button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .corner a:hover,.corner button:hover{color:var(--hot)}
-.corner .dim{color:rgba(233,238,248,.45)}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);margin-right:6px;vertical-align:0;animation:beat 1.4s ease-in-out infinite}
+.corner .dim{color:#6f6a5f}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--hot);margin-right:6px;vertical-align:0;animation:beat 1.4s ease-in-out infinite}
 @keyframes beat{0%,100%{opacity:1}50%{opacity:.35}}
 
 /* labels that ride on the neurons */
 #labels{position:absolute;inset:0;pointer-events:none;z-index:5}
 .lab{all:unset;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;white-space:nowrap;will-change:transform,opacity;
-  font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,214,196,.9)}
-.lab .in{display:flex;align-items:center;gap:8px;transform:translate(14px,-50%)}
+  font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a8400f}
+.lab .in{text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff;display:flex;align-items:center;gap:8px;transform:translate(14px,-50%)}
 .lab.flip .in{flex-direction:row-reverse;transform:translate(calc(-100% - 14px),-50%)}
 .lab .ln{width:18px;height:1px;background:currentColor;opacity:.6;transition:width .35s cubic-bezier(.2,.9,.2,1)}
-.lab b{font:900 0/1 var(--sans);letter-spacing:-.02em;text-transform:none;color:#fff;opacity:0;transition:font-size .35s cubic-bezier(.2,.9,.2,1),opacity .25s;text-shadow:0 0 18px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
+.lab b{font:900 0/1 var(--sans);letter-spacing:-.02em;text-transform:none;color:var(--ink);opacity:0;transition:font-size .35s cubic-bezier(.2,.9,.2,1),opacity .25s;text-shadow:0 0 5px #fff,0 0 5px #fff,0 0 10px #fff,0 0 2px #fff}
 .lab:hover b,.lab.hov b,.lab:focus-visible b{font-size:22px;opacity:1}
 .lab:hover .ln,.lab.hov .ln{width:34px}
 .lab.new{color:var(--hot)}
@@ -53,28 +51,28 @@ button{font:inherit;color:inherit}
 .lab.new.flip b{text-align:right}
 .lab.new.flip .tag{text-align:right}
 #newest{all:unset;position:fixed;left:14px;right:14px;bottom:96px;z-index:6;cursor:pointer;font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hot);transition:opacity .5s}
-#newest b{display:block;margin-top:8px;font:900 26px/1 var(--sans);letter-spacing:-.02em;text-transform:none;color:#fff}
+#newest b{display:block;margin-top:8px;font:900 26px/1 var(--sans);letter-spacing:-.02em;text-transform:none;color:var(--ink)}
 @media (min-width:701px){#newest{display:none}}
 .lab.new .tag{display:block;margin-bottom:6px}
 .lab.new .ln{width:44px}
-.lab.draft{color:#fff}
+.lab.draft{color:var(--ink)}
 .reading .lab.new:not(.act){visibility:hidden}
 .reading .lab.new b{font-size:0;opacity:0}
 .lab.act{color:var(--hot)}
 .lab.act .ln{width:34px}
 .lab.draft b{font-size:clamp(20px,2.3vw,32px);opacity:1}
 
-.hint{position:fixed;left:0;right:0;bottom:22px;text-align:center;z-index:6;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(233,238,248,.42);pointer-events:none;transition:opacity .6s}
-.empty{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:6;text-align:center;font:500 11px/1.7 var(--mono);letter-spacing:.06em;text-transform:uppercase;pointer-events:none;color:#e9eef8}
-.empty span{color:rgba(233,238,248,.45)}
-.fallback{position:fixed;inset:0;display:grid;place-items:center;text-align:center;font:500 12px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:rgba(233,238,248,.6)}
+.hint{position:fixed;left:0;right:0;bottom:22px;text-align:center;z-index:6;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#6f6a5f;pointer-events:none;transition:opacity .6s}
+.empty{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:6;text-align:center;font:500 11px/1.7 var(--mono);letter-spacing:.06em;text-transform:uppercase;pointer-events:none;color:var(--ink)}
+.empty span{color:#6f6a5f}
+.fallback{position:fixed;inset:0;display:grid;place-items:center;text-align:center;font:500 12px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#6f6a5f}
 
 /* the page you read on, slides over the brain */
 .panel{position:fixed;top:0;right:0;bottom:0;z-index:30;width:min(640px,100vw);background:var(--paper);color:var(--ink);
   overflow-y:auto;overscroll-behavior:contain;transform:translateX(104%);transition:transform .75s cubic-bezier(.75,0,.2,1);
-  box-shadow:-30px 0 80px rgba(0,0,0,.45)}
-.panel.open{transform:none}
-.panel::before{content:"";position:fixed;top:0;bottom:0;left:0;width:3px;background:var(--hot);box-shadow:0 0 24px var(--hot)}
+  }
+.panel.open{transform:none;box-shadow:-12px 0 50px rgba(40,20,10,.13)}
+.panel::before{content:"";position:fixed;top:0;bottom:0;left:0;width:3px;background:var(--hot)}
 .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 26px;background:var(--paper);font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .bar button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .bar button:hover{color:var(--hot)}
@@ -119,7 +117,7 @@ h2.title{margin:0 0 32px;font:900 clamp(38px,6vw,64px)/.95 var(--sans);letter-sp
 
 @media (max-width:700px){
   .corner{padding:14px;font-size:10px}
-  .hint{bottom:58px;padding:0 30px}
+  .hint{bottom:60px;padding:0 180px 0 14px;text-align:left}
   .lab.new b,.lab.new .tag{display:none}
   .lab.new .in::after{content:"new";font:500 10px/1 var(--mono)}
   .reading #newest{opacity:0;pointer-events:none}
@@ -128,24 +126,28 @@ h2.title{margin:0 0 32px;font:900 clamp(38px,6vw,64px)/.95 var(--sans);letter-sp
   .bar{padding:14px 20px}.pin{padding:30px 20px 60px}
 }
 @media (prefers-reduced-motion:reduce){.panel{transition:none}.dot{animation:none}}
+.panel::before{display:none}.panel.open{border-left:3px solid var(--hot)}
+.reading .lab.new .tag{display:none}
+.lab{font-size:12px;color:#5b1a36}.lab.new .ln{height:2px;opacity:1;flex:none;transition:none}
+#name{display:block;width:clamp(150px,17vw,250px);margin:-4px 0 4px -6px}
 </style>
-<link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><script defer src="/count.js"></script></head>
+<link rel="stylesheet" href="/studio.css"><script src="/crayon.js"></script><script defer src="/studio.js"></script><script defer src="/count.js"></script></head>
 <body>
 <h1 class="sr" id="h1">Rehan’s Thoughts</h1>
 
-<section class="stage" id="stage" aria-label="A brain made of ideas. Each glowing orange neuron is a thought.">
+<section class="stage" id="stage" aria-label="A brain drawn in crayon. Each orange neuron is a thought.">
   <canvas id="brain" aria-hidden="true"></canvas>
   <div id="labels"></div>
 </section>
 
-<div class="corner tl"><a href="/thoughts" id="name" style="text-decoration:none">Rehan’s Thoughts</a><br><span class="dim" id="sub">Made in Texas</span></div>
+<div class="corner tl"><a href="/thoughts" id="name" aria-label="Rehan’s Thoughts"><crayon-text lines="Rehan’s|Thoughts" last="1.05" seed="12">Rehan’s Thoughts</crayon-text></a><span class="dim" id="sub">Made in Texas</span></div>
 <div class="corner tr"><span id="clock"></span><br><a href="/">← Provolve</a></div>
 <div class="corner bl" id="status"></div>
 <div class="corner br" id="me"></div>
 
-<div class="hint" id="hint">Drag to turn it · <span class="tap">click</span> a glowing neuron</div>
+<div class="hint" id="hint">Drag to turn it · <span class="tap">click</span> an orange neuron</div>
 <button type="button" id="newest" hidden></button>
-<div class="empty" id="empty" hidden>No thoughts yet.<br><span>The brain is warming up.</span></div>
+<div class="empty" id="empty" hidden>No thoughts yet.<br><span>The crayons are still in the box.</span></div>
 <noscript><div class="fallback">This brain needs JavaScript to think.</div></noscript>
 
 <aside class="panel" id="panel" aria-hidden="true" aria-label="Thought">
@@ -179,321 +181,224 @@ const pad = n => String(n).padStart(2, '0');
 const tick = () => $('clock').textContent = 'Texas ' + new Date().toLocaleTimeString('en-US', {timeZone:'America/Chicago', hour:'numeric', minute:'2-digit'});
 tick(); setInterval(tick, 15000);
 
-function scramble(el, text, ms = 900){
-  if (reduce) { el.textContent = text; return; }
-  const chars = '·•○●◦+×/\\#%&*ABCDEFGHJKLMNPRSTUVWXYZ', t0 = performance.now();
-  (function step(now){
-    const k = Math.min(1, (now - t0) / ms), n = Math.floor(k * text.length);
-    el.textContent = text.slice(0, n) + [...text.slice(n)].map(c => c === ' ' ? ' ' : chars[Math.random() * chars.length | 0]).join('');
-    if (k < 1) requestAnimationFrame(step);
-  })(t0);
-}
-
 /* ════════════════════════════════════════════════════════════════════
    THE BRAIN
-   Built from scratch: a cortex whose folds come from the zero-lines of
-   3D noise, a ribbed cerebellum, a brainstem, and a web of neurons
-   inside with signals running along it. Every thought is a neuron.
+   A real one. The folds are FreeSurfer's fsaverage surface (the average
+   of 40 people's MRI scans), and the cerebellum and brainstem come from
+   the MNI ICBM 152 scan. The drawing is crayon strokes that follow those
+   folds, laid on bumpy paper that stays still while the brain turns.
    ════════════════════════════════════════════════════════════════════ */
 const T = window.THREE;
 const stage = $('stage'), canvas = $('brain'), labelsEl = $('labels');
 let W = innerWidth, H = innerHeight;
-
-/* seeded random so the brain has the same folds every visit */
 let seedN = 20260611;
 const rnd = () => (seedN = (seedN * 16807) % 2147483647) / 2147483647;
+const C0 = [0, .1, 0];                            // the middle of the cerebrum. +z is the front, +y is up.
 
-/* Perlin noise */
-const PERM = new Uint8Array(512);
-(() => { const p = [...Array(256).keys()]; for (let i = 255; i > 0; i--){ const j = rnd() * (i + 1) | 0; [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) PERM[i] = p[i & 255]; })();
-const fade = t => t * t * t * (t * (t * 6 - 15) + 10), lerp = (a, b, t) => a + t * (b - a);
-const grad = (h, x, y, z) => { h &= 15; const u = h < 8 ? x : y, v = h < 4 ? y : (h === 12 || h === 14) ? x : z; return ((h & 1) ? -u : u) + ((h & 2) ? -v : v); };
-function noise(x, y, z){
-  let X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z); x -= X; y -= Y; z -= Z; X &= 255; Y &= 255; Z &= 255;
-  const u = fade(x), v = fade(y), w = fade(z), P = PERM;
-  const A = P[X] + Y, AA = P[A] + Z, AB = P[A + 1] + Z, B = P[X + 1] + Y, BA = P[B] + Z, BB = P[B + 1] + Z;
-  return lerp(lerp(lerp(grad(P[AA], x, y, z), grad(P[BA], x - 1, y, z), u), lerp(grad(P[AB], x, y - 1, z), grad(P[BB], x - 1, y - 1, z), u), v),
-              lerp(lerp(grad(P[AA + 1], x, y, z - 1), grad(P[BA + 1], x - 1, y, z - 1), u), lerp(grad(P[AB + 1], x, y - 1, z - 1), grad(P[BB + 1], x - 1, y - 1, z - 1), u), v), w);
+/* the paper: one bumpy tile, ranked so "press this hard" means "cover this much" (same recipe as crayon.js) */
+function paperTile(R){
+  const N = 256, a = new Float32Array(N * N).map(() => rnd() - .5), b = new Float32Array(N * N);
+  const blur = (s, d, dx, dy) => { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){ let v = 0; for (let k = -R; k <= R; k++) v += s[((y + dy * k + N * 4) % N) * N + (x + dx * k + N * 4) % N]; d[y * N + x] = v; } };
+  blur(a, b, 1, 0); blur(b, a, 0, 1);
+  const order = Array.from(a.keys()).sort((i, j) => a[i] - a[j]), px = new Uint8Array(N * N * 4);
+  order.forEach((i, n) => { const v = n / (N * N) * 255; px[i * 4] = px[i * 4 + 1] = px[i * 4 + 2] = v; px[i * 4 + 3] = 255; });
+  const t = new T.DataTexture(px, N, N, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true;
+  return t;
+}
+const shared = { uPaper: {value: null}, uTime: {value: 0}, uDraw: {value: reduce ? 1 : 0}, uBoil: {value: 0}, uView: {value: null}, uPix: {value: 1}, uExcite: {value: 0} };
+const WAX = `
+uniform sampler2D uPaper; uniform float uPix;
+float bump(float k){ return texture2D(uPaper, gl_FragCoord.xy / 256. + k).r; }
+vec4 wax(vec3 c, float force, float k){
+  float b = bump(k), a = clamp((.3 + .68 * force - b) / .16 + .5, 0., 1.);
+  return vec4(c * (1.05 - .14 * bump(k + .37) - .05 * b), a * .94);
+}
+float h1(float n){ return fract(sin(n * 127.1) * 43758.5453); }
+float vn(float x){ float i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(h1(i), h1(i + 1.), f) * 2. - 1.; }`;
+
+async function loadBrain(){
+  const res = await fetch('/toybox/brain.bin.gz'); if (!res.ok) throw new Error('brain ' + res.status);
+  let buf = await res.arrayBuffer();
+  if (new Uint8Array(buf)[0] === 31) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const n = new DataView(buf).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), out = { pal: head.pal };
+  for (const [name, type, off, size] of head.parts) out[name] = new ({ i2: Int16Array, u2: Uint16Array, i1: Int8Array, u1: Uint8Array })[type](buf, 4 + n + off, size);
+  // positions and corners are stored as steps from the one before, which packs much smaller
+  const sum = (a, n, k, F) => { const o = new F(a.length), at = new Array(n).fill(0); for (let i = 0; i < a.length; i++){ at[i % n] += a[i]; o[i] = at[i % n] * k; } return o; };
+  out.mv = sum(out.mv, 3, 1 / 6000, Float32Array); out.p = sum(out.p, 3, 1 / 6000, Float32Array); out.mf = sum(out.mf, 1, 1, Uint32Array);
+  return out;
 }
 
-/* shape. +z is the front of the head, +y is up. */
-const C0 = [0, .06, .02];                         // cerebrum centre
-function cortexR(x, y, z){                         // radius along a unit direction
-  const a = .70 * (1 - .09 * z), b = y > 0 ? .64 - .06 * z : .44, c = .96;
-  let r = 1 / Math.sqrt((x / a) ** 2 + (y / b) ** 2 + (z / c) ** 2);
-  r += .085 * Math.abs(x) * Math.exp(-(((y + .40) / .26) ** 2 + ((z - .10) / .42) ** 2));   // temporal lobes
-  r *= 1 - .17 * Math.exp(-((x / .055) ** 2)) * Math.max(0, y + .35);                         // the split down the middle
-  if (y < -.1 && z > .25) r *= 1 - .5 * (-y - .1) * (z - .25);                                // tuck under the frontal lobe
-  return r;
-}
-function insideCortex(px, py, pz, k = .985){
-  const dx = px - C0[0], dy = py - C0[1], dz = pz - C0[2], l = Math.hypot(dx, dy, dz) || 1;
-  return l < cortexR(dx / l, dy / l, dz / l) * k;
-}
-function randDir(){ const u = rnd() * 2 - 1, th = rnd() * 6.2832, s = Math.sqrt(1 - u * u); return [s * Math.cos(th), u, s * Math.sin(th)]; }
-const fold = (x, y, z) => {                         // 1 along the folds, 0 between them
-  const k = 4.3, w = noise(x * 2.1 + 7.1, y * 2.1, z * 2.1) * .55;
-  return 1 - Math.abs(noise(x * k + w, y * k - w, z * k + w * .7) * 1.6 + noise(x * 9.5, y * 9.5, z * 9.5) * .18);
-};
-
-function buildBrain(){
-  const q = small ? .55 : 1;
-  const pos = [], col = [], siz = [], bri = [], sed = [];
-  const add = (x, y, z, b, s, tint) => {
-    pos.push(x, y, z); bri.push(b); siz.push(s); sed.push(rnd());
-    const c = tint || [.22 + .55 * b * b, .48 + .42 * b * b, 1];
-    col.push(c[0], c[1], c[2]);
-  };
-  // cortex: dense along the folds, a faint fill between them
-  let n = 0, want = 17000 * q;
-  while (n < want){
-    const [x, y, z] = randDir(), r0 = cortexR(x, y, z);
-    if (Math.abs(x) < .035 && y > -.2) continue;
-    const qx = x * r0, qy = y * r0, qz = z * r0, f = Math.max(0, Math.min(1, fold(qx, qy, qz)));
-    const ridge = f ** 10;
-    if (rnd() > ridge * .95 + .07) continue;
-    const r = r0 * (1 + .05 * (f - .55)) + (rnd() - .5) * .012;
-    add(C0[0] + x * r, C0[1] + y * r, C0[2] + z * r, .2 + .95 * ridge, .011 + .007 * ridge); n++;
+/* ribbons: each stroke is a strip two points wide that the shader turns to face the page */
+function ribbons(strokes){
+  let n = 0; for (const s of strokes) n += s.p.length / 3;
+  const P = new Float32Array(n * 6), N = new Float32Array(n * 6), D = new Float32Array(n * 6), A = new Float32Array(n * 8), C = new Float32Array(n * 6), ix = [];
+  let v = 0;
+  for (const s of strokes){
+    const m = s.p.length / 3; let len = 0; const seed = rnd() * 900;
+    for (let i = 0; i < m; i++){
+      const a = Math.max(0, i - 1) * 3, b = Math.min(m - 1, i + 1) * 3;
+      if (i) len += Math.hypot(s.p[i*3] - s.p[i*3-3], s.p[i*3+1] - s.p[i*3-2], s.p[i*3+2] - s.p[i*3-1]);
+      for (let e = 0; e < 2; e++){
+        for (let k = 0; k < 3; k++){ P[v*3+k] = s.p[i*3+k]; N[v*3+k] = s.n[i*3+k]; D[v*3+k] = s.p[b+k] - s.p[a+k]; C[v*3+k] = s.c[k]; }
+        A[v*4] = e ? 1 : -1; A[v*4+1] = s.w; A[v*4+2] = len; A[v*4+3] = seed; v++;
+      }
+      if (i) ix.push(v - 4, v - 3, v - 2, v - 2, v - 3, v - 1);
+    }
+    s.len = len; s.end = v;
   }
-  // cerebellum: fine parallel ribs at the back
-  const C1 = [0, -.36, -.56], R1 = [.5, .25, .33];
-  n = 0; want = 3800 * q;
-  while (n < want){
-    const [x, y, z] = randDir(), px = C1[0] + x * R1[0], py = C1[1] + y * R1[1], pz = C1[2] + z * R1[2];
-    if (insideCortex(px, py, pz)) continue;
-    const f = 1 - Math.abs(Math.sin(py * 74 + noise(px * 3, py * 3, pz * 3) * 2.2 + Math.abs(px) * 6));
-    const ridge = f ** 7;
-    if (rnd() > ridge * .9 + .06) continue;
-    add(px, py, pz, .15 + .75 * ridge, .009 + .004 * ridge, [.28 + .5 * ridge, .62 + .3 * ridge, 1]); n++;
-  }
-  // brainstem
-  n = 0; want = 1100 * q;
-  while (n < want){
-    const h = rnd(), th = rnd() * 6.2832, rad = .12 - .035 * h;
-    const px = Math.cos(th) * rad * 1.1, py = -.26 - .76 * h, pz = -.2 - .16 * h + Math.sin(th) * rad;
-    if (insideCortex(px, py, pz)) continue;
-    const f = (1 - Math.abs(Math.sin(th * 7))) ** 6;
-    if (rnd() > f * .85 + .1) continue;
-    add(px, py, pz, (.12 + .6 * f) * (1 - h * .6), .009, [.3, .6, 1]); n++;
-  }
-
-  // the neurons inside, and the web between them
-  const nodes = [];
-  for (let i = 0; i < (small ? 380 : 640); i++){
-    let p;
-    if (i % 7 === 6){ const [x, y, z] = randDir(); p = [C1[0] + x * R1[0] * .8, C1[1] + y * R1[1] * .8, C1[2] + z * R1[2] * .8]; }
-    else { const [x, y, z] = randDir(), r = cortexR(x, y, z) * (.5 + .48 * Math.sqrt(rnd())); p = [C0[0] + x * r, C0[1] + y * r, C0[2] + z * r]; }
-    nodes.push(p);
-  }
-  const adj = nodes.map(() => []), seg = [];
-  const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
-  nodes.forEach((a, i) => {
-    const near = nodes.map((b, j) => [d2(a, b), j]).filter(e => e[1] !== i && e[0] < .09).sort((u, v) => u[0] - v[0]).slice(0, 3);
-    for (const [, j] of near){ if (adj[i].includes(j)) continue; adj[i].push(j); adj[j].push(i); seg.push(i, j); }
-  });
-  nodes.forEach(p => add(p[0], p[1], p[2], .55 + rnd() * .35, .02 + rnd() * .012, [.55, .78, 1]));
-  return { pos, col, siz, bri, sed, nodes, adj, seg };
-}
-
-const VERT = `
-attribute float size; attribute float bright; attribute float seed; attribute vec3 from; attribute vec3 color;
-uniform float uTime, uPix, uIntro, uDist, uExcite;
-varying vec3 vC; varying float vB;
-void main(){
-  float k = smoothstep(seed * .55, seed * .55 + .45, uIntro);
-  vec3 p = mix(from, position, k);
-  vec4 mv = modelViewMatrix * vec4(p, 1.);
-  float depth = -mv.z;
-  float tw = .78 + .22 * sin(uTime * (1.2 + seed * 2.) + seed * 60.);
-  vB = bright * tw * mix(.28, 1., 1. - smoothstep(uDist - .8, uDist + 1.1, depth)) * (1. + uExcite * .6);
-  vC = color;
-  gl_PointSize = size * uPix / depth;
-  gl_Position = projectionMatrix * mv;
-}`;
-const FRAG = `
-varying vec3 vC; varying float vB;
-void main(){
-  float d = length(gl_PointCoord - .5);
-  if (d > .5) discard;
-  float a = exp(-d * d * 22.) * .75 + exp(-d * d * 120.) * .9;
-  gl_FragColor = vec4(vC * vB * a, 1.);
-}`;
-function pointsMaterial(){
-  return glow(new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false,
-    uniforms: { uTime: {value: 0}, uPix: {value: 1}, uIntro: {value: reduce ? 1 : 0}, uDist: {value: 4}, uExcite: {value: 0} } }));
-}
-/* add light without touching the canvas alpha, so the glow sits on the page's own blue haze */
-function glow(m){
-  m.blending = T.AdditiveBlending;
-  return m;
-}
-function pointsGeometry(pos, col, siz, bri, sed, from){
+  const L = new Float32Array(n * 4); let at = 0;
+  for (const s of strokes){ for (; at < s.end; at++){ L[at*2] = s.len; L[at*2+1] = s.t; } }
   const g = new T.BufferGeometry();
-  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
-  g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
-  g.setAttribute('size', new T.Float32BufferAttribute(siz, 1));
-  g.setAttribute('bright', new T.Float32BufferAttribute(bri, 1));
-  g.setAttribute('seed', new T.Float32BufferAttribute(sed, 1));
-  g.setAttribute('from', new T.Float32BufferAttribute(from || pos, 3));
+  const set = (k, a, d) => g.setAttribute(k, new T.BufferAttribute(a, d));
+  set('position', P, 3); set('normal', N, 3); set('dir', D, 3); set('a', A, 4); set('tint', C, 3); set('b', L, 2);
+  g.setIndex(n * 2 > 65535 ? new T.BufferAttribute(new Uint32Array(ix), 1) : ix);
   return g;
 }
+const RIB_V = `
+attribute vec3 dir, tint; attribute vec4 a; attribute vec2 b;
+uniform vec2 uView; uniform float uBoil;
+varying vec3 vC; varying float vU, vS, vSeed, vL, vT, vF;
+float h1(float n){ return fract(sin(n * 127.1) * 43758.5453); }
+float vn(float x){ float i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(h1(i), h1(i + 1.), f) * 2. - 1.; }
+void main(){
+  vec4 mv = modelViewMatrix * vec4(position, 1.), c = projectionMatrix * mv;
+  vec4 c2 = projectionMatrix * (modelViewMatrix * vec4(position + dir * .5, 1.));
+  vec2 d = (c2.xy / c2.w - c.xy / c.w) * uView; float l = length(d);
+  d = l > 1e-4 ? d / l : vec2(1., 0.);
+  float px = a.y * projectionMatrix[1][1] * uView.y * .5 / c.w, s = a.z * 22.;
+  float wide = 1. + .22 * vn(s * 1.7 + a.w + uBoil), off = .34 * vn(s * .8 + a.w * 1.7 + uBoil * 3.);
+  vec2 q = vec2(-d.y, d.x) * (a.x * wide + off) * px * .5;
+  c.xy += q / uView * 2. * c.w;
+  gl_Position = c;
+  vF = dot(normalize(normalMatrix * normal), normalize(-mv.xyz));
+  vC = tint; vU = a.x; vS = a.z; vSeed = a.w; vL = b.x; vT = b.y;
+}`;
+const RIB_F = WAX + `
+uniform float uDraw, uTime, uExcite, uBoil, uSpark;
+varying vec3 vC; varying float vU, vS, vSeed, vL, vT, vF;
+void main(){
+  if (vF < .1) discard;
+  float drawn = (uDraw - vT * .78) / .22 * vL; if (vS > drawn) discard;
+  float s = vS * 22.;
+  float force = (.84 + .16 * vn(s * 1.3 + vSeed)) * (1. - .55 * pow(abs(vU), 3.)) + .13 * vn(vU * 3.2 + vSeed * 2.3 + s * .12);
+  vec3 c = vC;
+  float e = h1(vSeed * 3.7), go = fract(uTime * (.09 + .1 * e) + e * 7.);
+  float on = step(1. - .035 - uExcite * .22, h1(vSeed + 4.)) * uSpark;
+  float near = on * smoothstep(.05, .0, abs(vS - go * (vL + .3) + .1));
+  c = mix(c, vec3(.94, .56, .04), near); force += near * .5;
+  gl_FragColor = wax(c, force, fract(vSeed * .013) * .5);
+}`;
+function ribbonMaterial(spark){
+  return new T.ShaderMaterial({ vertexShader: RIB_V, fragmentShader: RIB_F, transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { ...shared, uSpark: {value: spark} } });
+}
 
-let renderer, scene, cam, group, dustMat, pulseMat, ideaMat, webLines, ideaLines, B, pulses, pulseGeo, ideaGeo;
-let ideas = [];               // {i (node index), p:[x,y,z], b brightness, el}
-let draft = null;             // live preview while writing
-const N_PULSE = small ? 130 : 240;
-let yaw = -(Math.PI / 2 - .45), pitch = .16, vyaw = 0, vpitch = 0, shiftX = 0, aimYaw = null;
+let renderer, scene, cam, group, ideaMesh = null, sprites = [], sparks = null, B = null;
+let ideas = [], draft = null, drew = false;
+let yaw = -(Math.PI / 2 - .3), pitch = .16, vyaw = 0, vpitch = 0, shiftX = 0, aimYaw = null;
 let introT0 = 0, hovered = -1, excite = 0;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
-function setupBrain(){
+async function setupBrain(){
   renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-  renderer.setClearColor(0x04050a, 1);
+  renderer.setClearColor(0xffffff, 1);
   renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
-  scene = new T.Scene();
-  cam = new T.PerspectiveCamera(34, 1, .1, 60);
-  group = new T.Group(); scene.add(group);
-  // the soft blue haze behind the brain (drawn in the scene, so the canvas can stay opaque on every GPU)
-  const hc = document.createElement('canvas'); hc.width = hc.height = 256;
-  const hg = hc.getContext('2d'), grd = hg.createRadialGradient(128, 128, 0, 128, 128, 128);
-  grd.addColorStop(0, 'rgba(38,82,190,.42)'); grd.addColorStop(.55, 'rgba(14,26,70,.18)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
-  hg.fillStyle = grd; hg.fillRect(0, 0, 256, 256);
-  const haze = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(hc), blending: T.AdditiveBlending, depthWrite: false, transparent: true }));
-  haze.scale.set(7, 6, 1); haze.position.z = -2; haze.renderOrder = -1; scene.add(haze);
+  scene = new T.Scene(); cam = new T.PerspectiveCamera(26, 1, .1, 60); group = new T.Group(); scene.add(group);
+  shared.uPaper.value = paperTile(Math.max(1, Math.round(renderer.getPixelRatio() * .8))); shared.uView.value = new T.Vector2(1, 1);
+  resize(); addEventListener('resize', resize); bindInput();
+  B = await loadBrain();
 
-  B = buildBrain();
-  const from = B.pos.map((v, k) => { const s = k % 3; return v * (3.2 + (k * 7919 % 97) / 30) + (s === 1 ? 1.5 : 0); });
-  dustMat = pointsMaterial();
-  group.add(new T.Points(pointsGeometry(B.pos, B.col, B.siz, B.bri, B.sed, from), dustMat));
+  const mesh = new T.BufferGeometry(), mv = B.mv, mn = Float32Array.from(B.mn, v => v / 20);
+  mesh.setAttribute('position', new T.BufferAttribute(mv, 3)); mesh.setAttribute('normal', new T.BufferAttribute(mn, 3));
+  mesh.setAttribute('tone', new T.BufferAttribute(Float32Array.from(B.tone, v => v / 255), 1)); mesh.setAttribute('reg', new T.BufferAttribute(Float32Array.from(B.reg), 1));
+  mesh.setIndex(new T.BufferAttribute(B.mf, 1)); B.at = i => [mv[i*3], mv[i*3+1], mv[i*3+2]]; B.nat = i => [mn[i*3], mn[i*3+1], mn[i*3+2]];
 
-  // the web
-  const lp = [], lc = [];
-  for (let k = 0; k < B.seg.length; k += 2){
-    const a = B.nodes[B.seg[k]], b = B.nodes[B.seg[k + 1]];
-    lp.push(...a, ...b); lc.push(.12, .26, .62, .12, .26, .62);
+  // the outline: the back of the brain, a little too big, in dark crayon
+  group.add(new T.Mesh(mesh, new T.ShaderMaterial({ side: T.BackSide, transparent: true, uniforms: shared,
+    vertexShader: `uniform vec2 uView; uniform float uBoil, uPix; varying vec3 vP; void main(){ vP = position; vec4 c = projectionMatrix * modelViewMatrix * vec4(position, 1.); vec2 n = normalize((normalMatrix * normal).xy + 1e-5);
+      float w = (3.1 + 1.1 * sin(position.x * 19. + position.y * 23. + uBoil) * sin(position.z * 17. + uBoil * 2.)) * uPix; c.xy += n * w / uView * 2. * c.w; c.z += .0006 * c.w; gl_Position = c; }`,
+    fragmentShader: WAX + `uniform float uDraw; varying vec3 vP; void main(){ if (vP.z * .5 + .5 < 1. - uDraw * 1.25) discard; vec4 c = wax(vec3(.33, .1, .2), .74, .21); if (c.a < .35) discard; gl_FragColor = vec4(c.rgb, 1.); }` })));
+  // white paper in the shape of the brain, so you never see through it, with a soft first rub of color
+  const body = new T.Mesh(mesh, new T.ShaderMaterial({ polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2, uniforms: shared,
+    vertexShader: `attribute float tone, reg; varying float vT, vR, vF; varying vec3 vP; void main(){ vT = tone; vR = reg; vP = position; vec4 mv = modelViewMatrix * vec4(position, 1.); vF = dot(normalize(normalMatrix * normal), normalize(-mv.xyz)); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: WAX + `uniform float uDraw; varying float vT, vR, vF; varying vec3 vP; void main(){
+      float shade = smoothstep(.38, .8, vT), rim = 1. - clamp(vF, 0., 1.);
+      vec3 c = vR > 1.5 ? vec3(.96, .76, .52) : vR > .5 ? vec3(.83, .56, .71) : mix(vec3(.97, .7, .7), vec3(.55, .16, .33), shade);
+      float show = clamp(uDraw * 2.2 - 1. + vP.z * .25, 0., 1.);
+      vec4 w = wax(c, (.34 + .5 * shade + .22 * rim * rim) * show - (1. - show), .11);
+      gl_FragColor = vec4(mix(vec3(1.), w.rgb, w.a), 1.); }` }));
+  body.renderOrder = 1; group.add(body);
+
+  // the strokes
+  const list = []; let at = 0; const pal = B.pal.map(hex);
+  for (let i = 0; i < B.len.length; i++){
+    const m = B.len[i], p = new Float32Array(m * 3), n = new Float32Array(m * 3);
+    for (let k = 0; k < m * 3; k++){ p[k] = B.p[at * 3 + k]; n[k] = B.n[at * 3 + k] / 20; }
+    at += m; const ink = [5, 7, 9].includes(B.col[i]);
+    list.push({ p, n, w: B.wid[i] / 60 / 90, c: pal[B.col[i]], ink, t: Math.max(0, Math.min(1, (ink ? .0 : .28) + (.95 - p[2]) * .3 + rnd() * .14)) });
   }
-  const lg = new T.BufferGeometry();
-  lg.setAttribute('position', new T.Float32BufferAttribute(lp, 3));
-  lg.setAttribute('color', new T.Float32BufferAttribute(lc, 3));
-  webLines = new T.LineSegments(lg, glow(new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, depthWrite: false })));
-  group.add(webLines);
+  list.sort((a, b) => a.ink - b.ink);
+  const all = new T.Mesh(ribbons(list), ribbonMaterial(reduce ? 0 : 1)); all.renderOrder = 2; all.frustumCulled = false; group.add(all);
 
-  // signals
-  pulseMat = pointsMaterial(); pulseMat.uniforms.uIntro.value = 1;
-  const z = new Array(N_PULSE * 3).fill(0);
-  pulseGeo = pointsGeometry(z, new Array(N_PULSE * 3).fill(1), new Array(N_PULSE).fill(.05), new Array(N_PULSE).fill(1), Array.from({length: N_PULSE}, rnd), z);
-  pulseGeo.mesh = new T.Points(pulseGeo, pulseMat); pulseGeo.mesh.visible = false; group.add(pulseGeo.mesh);
-  pulses = Array.from({length: N_PULSE}, () => spawn({}));
-
-  // thought neurons
-  ideaMat = pointsMaterial(); ideaMat.uniforms.uIntro.value = 1;
-  ideaLines = new T.LineSegments(new T.BufferGeometry(), glow(new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .55, depthWrite: false })));
-  group.add(ideaLines);
-
-  resize(); addEventListener('resize', resize);
-  bindInput();
-  introT0 = performance.now();
+  introT0 = performance.now(); last = introT0; placeIdeas();
   requestAnimationFrame(loop);
 }
 
 function resize(){
-  W = innerWidth; H = innerHeight;
-  renderer.setSize(W, H, false);
-  cam.aspect = W / H;
-  const t = Math.tan(cam.fov * Math.PI / 360), need = small ? 1.02 : 1.32;
-  const dist = Math.max(need / t, need / (t * cam.aspect)) * (W < 700 ? 1.05 : 1.08);
+  W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); cam.aspect = W / H;
+  const t = Math.tan(cam.fov * Math.PI / 360), tall = 1.06, wide = W < 700 ? 1.06 : 1.3, dist = Math.max(tall / t, wide / (t * cam.aspect));
   cam.position.set(0, 0, dist); cam.updateProjectionMatrix();
-  const pix = H / 2 / t * renderer.getPixelRatio();
-  for (const m of [dustMat, pulseMat, ideaMat]) if (m){ m.uniforms.uPix.value = pix; m.uniforms.uDist.value = dist; }
+  const d = renderer.getPixelRatio(); shared.uView.value.set(W * d, H * d); shared.uPix.value = d;
 }
+function burst(){ excite = Math.min(1, excite + .5); }
 
-/* signals: travel node to node; orange ones leave from thoughts */
-function adjOf(i){ return i < B.nodes.length ? B.adj[i].concat(ideaLinks[i] || []) : (ideaLinks[i] || []); }
-let ideaLinks = {};
-function nodePos(i){ return i < B.nodes.length ? B.nodes[i] : ideas[i - B.nodes.length]?.p || B.nodes[0]; }
-function spawn(p, at, hot){
-  const total = B.nodes.length + ideas.length;
-  p.a = at ?? (hot && ideas.length ? B.nodes.length + Math.floor(Math.pow(rnd(), 2.2) * ideas.length) : rnd() * B.nodes.length | 0);
-  if (p.a >= total) p.a = 0;
-  const nb = adjOf(p.a); p.b = nb.length ? nb[rnd() * nb.length | 0] : p.a;
-  p.t = rnd() * (at == null ? 1 : .2); p.v = .5 + rnd() * .9; p.hot = !!hot; p.life = 3 + rnd() * 8;
-  return p;
-}
-function stepPulses(dt){
-  const P = pulseGeo.attributes.position.array, C = pulseGeo.attributes.color.array, S = pulseGeo.attributes.size.array;
-  pulses.forEach((p, k) => {
-    const a = nodePos(p.a), b = nodePos(p.b), len = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) || .1;
-    p.t += p.v * dt / len * .55; p.life -= dt;
-    if (p.t >= 1){
-      if (p.life < 0) spawn(p, undefined, k < N_PULSE * .3 && ideas.length > 0);
-      else { const back = p.a; p.a = p.b; const nb = adjOf(p.a).filter(j => j !== back); const all = nb.length ? nb : adjOf(p.a); p.b = all.length ? all[rnd() * all.length | 0] : p.a; p.t = 0; }
-    }
-    const A = nodePos(p.a), Bq = nodePos(p.b), t = Math.min(1, p.t);
-    P[k * 3] = A[0] + (Bq[0] - A[0]) * t; P[k * 3 + 1] = A[1] + (Bq[1] - A[1]) * t; P[k * 3 + 2] = A[2] + (Bq[2] - A[2]) * t;
-    if (p.hot){ C[k * 3] = 1; C[k * 3 + 1] = .45; C[k * 3 + 2] = .18; } else { C[k * 3] = .7; C[k * 3 + 1] = .88; C[k * 3 + 2] = 1; }
-    S[k] = p.hot ? .06 : .045;
-  });
-  pulseGeo.attributes.position.needsUpdate = pulseGeo.attributes.color.needsUpdate = pulseGeo.attributes.size.needsUpdate = true;
-}
-function burst(idx, n = 26){
-  for (let k = 0; k < n; k++){ const p = pulses[rnd() * N_PULSE | 0]; spawn(p, B.nodes.length + idx, true); p.v = 1 + rnd() * 1.4; }
-  excite = Math.min(1, excite + .5);
-}
-
-/* where thoughts live: the newest sits at the front of the mind, older ones drift back */
+/* where thoughts live: on top of the folds. The newest sits near the front, older ones drift back, both sides. */
 function slots(n){
-  const cand = [];
-  for (let i = 0; i < 700; i++){
-    const y = 1 - (i + .5) / 700 * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996;
-    const d = [Math.cos(th) * r, y, Math.sin(th) * r];
-    if (d[1] < -.18 || Math.abs(d[0]) < .16) continue;
-    const R = cortexR(...d) * 1.015;
-    cand.push([C0[0] + d[0] * R, C0[1] + d[1] * R, C0[2] + d[2] * R]);
-  }
-  const start = [.24, .5, .78];
-  cand.sort((a, b) => Math.hypot(a[0] - start[0], a[1] - start[1], a[2] - start[2]) - Math.hypot(b[0] - start[0], b[1] - start[1], b[2] - start[2]));
-  for (let sep = .34; sep > .05; sep *= .85){
-    const out = [];
-    for (const c of cand){ if (out.every(o => Math.hypot(o[0] - c[0], o[1] - c[1], o[2] - c[2]) >= sep)) out.push(c); if (out.length >= n) return out; }
-  }
+  const start = [.42, .5, .5], cand = Array.from(B.seat, i => ({ p: B.at(i), n: B.nat(i), i })), key = c => Math.hypot(Math.abs(c.p[0]) - start[0], c.p[1] - start[1], c.p[2] - start[2]) + (c.p[0] < 0 ? .09 : 0);
+  cand.sort((a, b) => key(a) - key(b));
+  for (let sep = .36; sep > .05; sep *= .85){ const out = []; for (const c of cand){ if (out.every(o => Math.hypot(o.p[0] - c.p[0], o.p[1] - c.p[1], o.p[2] - c.p[2]) >= sep)) out.push(c); if (out.length >= n) return out; } }
   return cand.slice(0, n);
+}
+/* a thought, drawn with the same crayon as the titles: a scribbled cell body */
+const pics = {};
+function picture(kind){
+  if (pics[kind]) return pics[kind];
+  const c = document.createElement('canvas'), S = 192; c.width = c.height = S; const g = c.getContext('2d'), K = window.Crayons; let r = K ? K.rng(kind === 'new' ? 4 : 9) : rnd;
+  const main = kind === 'new' ? '#e0301c' : kind === 'draft' ? '#2a2622' : '#f0731a', core = kind === 'draft' ? '#8b8578' : '#f7c21c';
+  const ring = (R, turns, col, tip, press) => { const pts = []; for (let i = 0; i <= turns * 40; i++){ const a = i / 40 * 6.283, q = R * (1 - i / (turns * 40) * .92) * (1 + .09 * Math.sin(a * 3.1 + R)); pts.push([S / 2 + Math.cos(a) * q, S / 2 + Math.sin(a) * q * .95]); } if (K){ const p = K.pass(pts, tip, col, r, tip * .3, press); K.lay(g, p, 0, p.runs.length); } else { g.strokeStyle = col; g.lineWidth = tip; g.beginPath(); pts.forEach(p => g.lineTo(...p)); g.stroke(); } };
+  ring(66, 5, main, 19, .95); ring(64, 4, main, 17, .8); ring(30, 3, core, 14, 1); ring(26, 3, core, 14, .9);
+  const t = new T.CanvasTexture(c); t.minFilter = T.LinearFilter; return pics[kind] = t;
 }
 
 function placeIdeas(){
-  if (!group) return;
-  const list = thoughts.map((t, k) => ({ t, k }));
-  const sp = slots(list.length + 1);
-  ideas = list.map(({ t, k }) => ({ id: t.id, title: t.title, k, p: sp[k], b: k === 0 ? 1 : Math.max(.45, .85 - k * .05) }));
-  const draftSlot = sp[list.length] || [-.3, .6, .4];
-  draft = draft ? { ...draft, p: thoughts.length ? draftSlot : sp[0] } : null;
+  if (!group || !B) return;
+  const sp = slots(thoughts.length + 1);
+  ideas = thoughts.map((t, k) => ({ id: t.id, title: t.title, k, ...sp[k], p: sp[k].p }));
+  draft = draft ? { ...draft, ...(sp[thoughts.length] || sp[0]) } : null;
+  const all = draft ? ideas.concat([{ ...draft, k: ideas.length, isDraft: true }]) : ideas;
 
-  // wire each thought into its nearest neurons
-  ideaLinks = {}; const lp = [], lc = [];
-  const all = draft ? ideas.concat([{ ...draft, k: ideas.length, b: 1, isDraft: true }]) : ideas;
-  all.forEach((d, k) => {
-    const gi = B.nodes.length + k;
-    const near = B.nodes.map((q, j) => [Math.hypot(q[0] - d.p[0], q[1] - d.p[1], q[2] - d.p[2]), j]).sort((a, b) => a[0] - b[0]).slice(0, k === 0 && !d.isDraft ? 12 : 7);
-    ideaLinks[gi] = near.map(e => e[1]);
-    near.forEach(([, j]) => { (ideaLinks[j] = ideaLinks[j] || []).push(gi); lp.push(...d.p, ...B.nodes[j]); const c = d.isDraft ? [.9, .9, 1] : [1 * d.b, .32 * d.b, .1 * d.b]; lc.push(...c, c[0] * .15, c[1] * .15, c[2] * .15); });
-  });
-  ideaLines.geometry.dispose();
-  const lg = new T.BufferGeometry();
-  lg.setAttribute('position', new T.Float32BufferAttribute(lp, 3));
-  lg.setAttribute('color', new T.Float32BufferAttribute(lc, 3));
-  ideaLines.geometry = lg;
-
-  // the glowing thought neurons themselves: halo + hot core
-  const pos = [], col = [], siz = [], bri = [], sed = [];
+  // branches that crawl along the surface, like a real neuron's
+  if (ideaMesh){ group.remove(ideaMesh); ideaMesh.geometry.dispose(); ideaMesh = null; }
+  for (const s of sprites) group.remove(s); sprites = [];
+  const arms = [];
   all.forEach(d => {
-    const hot = d.isDraft ? [1, 1, 1] : [1, .36, .1];
-    pos.push(...d.p, ...d.p); col.push(...hot, 1, .9, .8);
-    siz.push(d.k === 0 || d.isDraft ? .42 : .26, d.k === 0 || d.isDraft ? .1 : .07);
-    bri.push(.55 * d.b, 1.2 * d.b); sed.push(rnd(), rnd());
+    const big = d.k === 0 || d.isDraft, near = Array.from(B.seat).map(i => [B.at(i), B.nat(i)]).filter(([q]) => Math.hypot(q[0] - d.p[0], q[1] - d.p[1], q[2] - d.p[2]) < .3);
+    const up = new T.Vector3(...d.n), u = new T.Vector3(0, 1, .01).cross(up).normalize(), v = up.clone().cross(u), count = big ? 9 : 6, tint = hex(d.isDraft ? '#2a2622' : d.k === 0 ? '#e0301c' : '#f0731a');
+    for (let k = 0; k < count; k++){
+      const a = (k + rnd() * .7) / count * 6.283, L = (big ? .17 : .12) * (.7 + rnd() * .6), p = [], n = [], bend = (rnd() - .5) * 1.4;
+      for (let i = 0; i < 8; i++){
+        const f = i / 7, an = a + bend * f, r0 = .02 + L * f, x = [0, 1, 2].map(j => d.p[j] + (u.getComponent(j) * Math.cos(an) + v.getComponent(j) * Math.sin(an)) * r0);
+        let w = 0, h = 0; for (const [q, m] of near){ const e = Math.exp(-((q[0] - x[0]) ** 2 + (q[1] - x[1]) ** 2 + (q[2] - x[2]) ** 2) / .0016); w += e; h += e * ((q[0] - x[0]) * d.n[0] + (q[1] - x[1]) * d.n[1] + (q[2] - x[2]) * d.n[2]); }
+        const lift = (w > 1e-4 ? h / w : 0) + .022; p.push(...x.map((c, j) => c + d.n[j] * lift)); n.push(...d.n);
+      }
+      arms.push({ p: new Float32Array(p), n: new Float32Array(n), w: big ? .019 : .014, c: tint, t: .7 });
+    }
+    const s = new T.Sprite(new T.SpriteMaterial({ map: picture(d.isDraft ? 'draft' : d.k === 0 ? 'new' : 'old'), transparent: true, depthTest: true, depthWrite: false }));
+    s.position.set(...d.p.map((c, j) => c + d.n[j] * .032)); s.renderOrder = 5; s.size = big ? .15 : .1; s.material.rotation = rnd() * 6; sprites.push(s); group.add(s);
   });
-  if (ideaGeo){ group.remove(ideaGeo.mesh); ideaGeo.dispose(); }
-  ideaGeo = pointsGeometry(pos, col, siz, bri, sed);
-  ideaGeo.mesh = new T.Points(ideaGeo, ideaMat);
-  group.add(ideaGeo.mesh);
-
+  if (arms.length){ ideaMesh = new T.Mesh(ribbons(arms), ribbonMaterial(0)); ideaMesh.renderOrder = 4; ideaMesh.frustumCulled = false; group.add(ideaMesh); }
+  labelsFor(all);
+}
+function labelsFor(all){
   // labels
   labelsEl.innerHTML = '';
   all.forEach((d, k) => {
@@ -509,7 +414,6 @@ function placeIdeas(){
     labelsEl.appendChild(el); d.el = el;
   });
   if (draft) draft.el = all[all.length - 1].el;
-  for (const p of pulses) if (p.a >= B.nodes.length + all.length || p.b >= B.nodes.length + all.length) spawn(p);
   ideasAll = all;
 }
 let ideasAll = [];
@@ -562,16 +466,14 @@ function pickAt(x, y){
   return best;
 }
 
-let last = performance.now();
+let last = performance.now(), boiled = 0, size = 1;
 function loop(now){
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  const intro = reduce ? 1 : Math.min(1, (now - introT0) / 2600), ie = 1 - Math.pow(1 - intro, 3);
-  dustMat.uniforms.uIntro.value = ie;
-  webLines.material.opacity = Math.max(0, (ie - .55) / .45) * .42;
-  ideaLines.material.opacity = Math.max(0, (ie - .7) / .3) * .6;
-  for (const m of [dustMat, pulseMat, ideaMat]) m.uniforms.uTime.value = now / 1000;
-  ideaMat.uniforms.uIntro.value = Math.max(0, (ie - .6) / .4);
-  pulseGeo.mesh.visible = ie > .7;
+  const intro = reduce ? 1 : Math.min(1, (now - introT0) / 4200), ie = intro;
+  shared.uDraw.value = intro; shared.uTime.value = now / 1000;
+  const shown = Math.max(0, Math.min(1, (intro - .72) / .2));
+  if (ideaMesh) ideaMesh.material.uniforms.uDraw.value = 1;
+  if (ideaMesh) ideaMesh.visible = intro > .76;
 
   // motion
   if (!ptr.down){
@@ -588,13 +490,18 @@ function loop(now){
   const panelW = panelOpen && W > 900 ? Math.min(640, W) : 0;
   const t = Math.tan(cam.fov * Math.PI / 360), upp = 2 * cam.position.z * t / H;
   shiftX += (-(panelW / 2) * upp - shiftX) * Math.min(1, dt * 4);
+  // step back a little when a page is open, so the whole brain still fits beside it
+  const fit = panelW ? Math.min(1, (W - panelW - 70) / (2 / upp)) : 1; size += (fit - size) * Math.min(1, dt * 4); group.scale.setScalar(size);
   group.position.x = shiftX;
   group.rotation.set(pitch, yaw, 0, 'XYZ');
   group.updateMatrixWorld();
 
-  excite *= Math.pow(.25, dt);
-  dustMat.uniforms.uExcite.value = excite * .5;
-  if (intro > .65) stepPulses(dt);
+  excite *= Math.pow(.25, dt); shared.uExcite.value = excite;
+  // while it's moving, every stroke gets redrawn a little differently, ten times a second, like a flip book
+  const busy = ptr.down || Math.abs(vyaw) > .003 || aimYaw != null;
+  if (!reduce && busy && now - boiled > 100){ boiled = now; shared.uBoil.value = (shared.uBoil.value + 1.7) % 50; }
+  sprites.forEach((m, k) => { const z = m.size * shown * (k === hovered ? 1.35 : 1) * (1 + (k ? 0 : .05 * Math.sin(now / 260))); m.visible = z > .001; m.scale.set(z, z, 1); });
+
 
   // labels + hover
   let best = -1, bestD = small ? 40 : 30;
@@ -610,18 +517,18 @@ function loop(now){
     d.el.style.pointerEvents = vis > .4 && !under ? 'auto' : 'none';
     d.el.classList.toggle('act', !d.isDraft && d.id === activeId);
     d.el.classList.toggle('flip', small ? s.x > W * .55 : s.x < mid);   // text points away from the brain
-    if (k === 0 && !d.isDraft && !small){ const b = d.el.querySelector('b'); if (b) b.style.maxWidth = Math.max(160, Math.min(W * .32, 420, (s.x < mid ? s.x : W - s.x) - 80)) + 'px'; }
+    if (k === 0 && !d.isDraft && !small){ const b = d.el.querySelector('b'); 
+      // the newest title sits out on the white paper, with a line back to its neuron
+      const half = Math.hypot(.97 * Math.sin(yaw), .78 * Math.cos(yaw)) / upp, away = s.x < mid ? s.x - (mid - half) : mid + half - s.x, room = (s.x < mid ? mid : W - panelW - mid) - half - 44;
+      const ln = d.el.querySelector('.ln'); ln.style.width = Math.max(44, Math.min(away + 6, away + room - 170)) + 'px'; if (b) b.style.maxWidth = Math.max(160, Math.min(420, room)) + 'px'; }
     if (vis > .4 && !d.isDraft){ const dd = Math.hypot(s.x - ptr.x, s.y - ptr.y); if (dd < bestD){ bestD = dd; best = k; } }
   });
   if (best !== hovered){
     if (hovered >= 0 && ideasAll[hovered]) ideasAll[hovered].el.classList.remove('hov');
     hovered = best;
-    if (best >= 0){ ideasAll[best].el.classList.add('hov'); burst(best, 10); }
+    if (best >= 0) ideasAll[best].el.classList.add('hov');
   }
   stage.classList.toggle('point', hovered >= 0 && !ptr.down);
-
-  // a stray thought now and then
-  if (!reduce && ideas.length && rnd() < dt * .5) burst(Math.floor(Math.pow(rnd(), 2) * ideas.length), 8);
 
   renderer.render(scene, cam);
   requestAnimationFrame(loop);
@@ -680,7 +587,7 @@ function close(){ go(null); }
 
 function aimAt(k){
   const d = ideasAll[k]; if (!d) return;
-  aimYaw = Math.atan2(-(d.p[0] - C0[0]), d.p[2] - C0[2]) + (W > 900 ? .35 : 0);
+  aimYaw = Math.atan2(-(d.p[0] - C0[0]), d.p[2] - C0[2]) + (W > 900 ? .25 : 0) * Math.sign(d.p[0]);
   burst(k, 30);
 }
 
@@ -799,10 +706,9 @@ function paintMe(){
 }
 
 async function start(){
-  scramble($('name'), 'Rehan’s Thoughts', 1100);
   paintMe(); status();
-  if (T){ try { setupBrain(); } catch (x) { console.error(x); } }
-  if (!T || !renderer) $('hint').textContent = 'Use “See them all” to read';
+  if (T) setupBrain().catch(x => { console.error(x); $('hint').textContent = 'Use “See them all” to read'; });
+  else $('hint').textContent = 'Use “See them all” to read';
 
   if (!firebaseConfig.projectId){ thoughts = window.__demoThoughts || []; placeIdeas(); status(); route(); return; }
   try {

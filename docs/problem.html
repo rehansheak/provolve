@@ -9,311 +9,190 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Provolve">
 <meta property="og:title" content="A Problem a Day">
-<meta property="og:description" content="One real-world math problem every day. Plant a guess, watch it grow, make it bloom.">
+<meta property="og:description" content="One real-world math problem every day. Six crayons, six guesses. The closer you get, the more of the drawing gets colored in.">
 <meta property="og:url" content="https://provolve.net/problem">
-<meta property="og:image" content="https://provolve.net/images/field-card.jpg">
+<meta property="og:image" content="https://provolve.net/images/problem-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A painting of a field of bluebonnets with trees">
+<meta property="og:image:alt" content="A crayon drawing of an iceberg, half colored in, beside six crayons">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="A Problem a Day: one real-world math problem every day. Plant a guess, watch it grow, make it bloom.">
+<meta name="description" content="A Problem a Day: one real-world math problem every day, with its own crayon drawing. Six crayons, six guesses. The closer you get, the more of it gets colored in.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap">
 <style>
-/* A Problem a Day lives outside. Today's problem is a seed in the middle of a little landscape:
-   every guess grows the plant (one pair of leaves per guess, coloured by how close it was),
-   the right answer makes it bloom. The sky follows the real time of day in Texas. */
-:root{
-  --cream:#fbf6e8;--ink:#1d2a1f;--muted:#5f6b5c;--rule:#e2dccb;--soil:#7a5634;--grass:#4d9a4f;--grass-d:#2f6e3a;--sun:#ffc93c;--sky:#bfe3f2;
-  --g:#3fae5a;--y:#f2bd2c;--o:#ef7d36;--x:#a7a99c;--zone:rgba(63,174,90,.16);--cobalt:#2A3CEB;
-  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;
-}
+/* A Problem a Day is a coloring page. Six guesses are six crayons, and the closer a guess is,
+   the more of today's drawing gets colored in. The drawings live in /toybox/daily.js. */
+:root{--paper:#f4f3ec;--ink:#171914;--dim:#5d5b52;--blue:#143dcb;--sans:'Bricolage Grotesque',Arial,sans-serif;--mono:'DM Mono',monospace}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0}
-body{background:var(--cream);color:var(--ink);font-family:var(--display)}
-a{color:inherit}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--sans);overflow-x:clip}
+a{color:inherit;text-underline-offset:5px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:4px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 5vw;margin:0 5vw;padding:14px 0 18px;position:relative}
+.top h1{margin:0 0 0 -6px;width:min(100%,128svh);line-height:0;grid-row:1/3}
+.top .links{display:grid;justify-items:start;gap:5px;--h:clamp(15px,1.2vw,20px);align-self:end}
+.top .links a{display:block;padding:3px 0;width:calc(var(--n)*var(--h));text-decoration:none;transition:transform .2s}
+.top .links a:hover{transform:translateX(5px) rotate(-1deg)}
+.top #studio-open{position:static;background:none;border:0;box-shadow:none;padding:6px 0;font:13px var(--mono);color:inherit;justify-self:start;align-self:start}
+.top>crayon-line{position:absolute;left:-6px;right:-6px;bottom:-12px}
 
-/* top */
-.top{position:absolute;z-index:4;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(16px,3vw,32px);font:500 12px/1.3 var(--mono);text-transform:lowercase}
-.top .logo{font:800 22px/1 var(--display);font-variation-settings:"wdth" 82,"opsz" 96;letter-spacing:-.02em;text-decoration:none;text-transform:none}
-.top .logo span{color:#cfe8b8}
-.top .logo{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-.top nav a{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.top nav{display:flex;gap:16px;flex-wrap:wrap}
-.top nav a{text-decoration:none;opacity:.75}.top nav a:hover{opacity:1;text-decoration:underline}
-.pill{background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border-radius:99px;padding:7px 12px;white-space:nowrap}
-.pill b{font-weight:500}
+.board{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:"art ask" "art play";grid-template-rows:auto 1fr;gap:0 5vw;padding:38px 5vw 0;align-items:start}
+.ask{grid-area:ask}.play{grid-area:play}
+.art{grid-area:art;position:sticky;top:26px}
+/* the sheet: real paper, taped to the page */
+.sheet{position:relative;background:#fffefb;padding:2.2%;transform:rotate(-1.1deg);box-shadow:0 1px 2px #1714101f,0 18px 30px -18px #17141059;max-width:calc((100svh - 130px)*1.333);margin:0 auto}
+.sheet canvas{display:block;width:100%;aspect-ratio:4/3}
+.sheet::before,.sheet::after{content:"";position:absolute;width:17%;height:5.4%;background:#e9dcae;opacity:.82;top:-2.7%;clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,2% 100%,98% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0)}
+.sheet::before{left:-4%;transform:rotate(-32deg)}.sheet::after{right:-4%;transform:rotate(29deg)}
+.say{width:min(86%,560px);margin:28px auto 0;min-height:30px}
 
-/* the landscape */
-.scene{position:relative;height:clamp(380px,58vh,600px);overflow:hidden;background:#2a3a2a}
-.field{position:fixed;inset:-4%;z-index:0;background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Julian_Onderdonk_-_Field_of_Bluebonnets_with_Trees.jpg/1920px-Julian_Onderdonk_-_Field_of_Bluebonnets_with_Trees.jpg') center 55%/cover no-repeat;filter:saturate(var(--sat,.08)) brightness(var(--br,.82)) contrast(1.05);transition:filter 1.6s ease,translate .6s ease-out;animation:breeze 40s ease-in-out infinite alternate;will-change:transform}
-@keyframes breeze{from{transform:scale(1.03)}to{transform:scale(1.1) translateX(-1.5%)}}
-.scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,20,12,.35),transparent 30%,transparent 70%,var(--cream) 100%)}
-.scene .credit{position:absolute;right:14px;bottom:84px;z-index:3;font:500 10px/1.3 var(--mono);color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.bubble{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:3;font:500 13px/1.3 var(--mono);background:#fff;padding:9px 14px;border-radius:16px;box-shadow:0 6px 0 rgba(29,42,31,.08);white-space:nowrap;pointer-events:none;transition:opacity .3s}
-.bubble::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font:13px/1.5 var(--mono);color:var(--dim)}
+.meta #pNum{color:var(--ink)}
+.ask h2{margin:8px 0 12px;font:650 clamp(33px,3.1vw,54px)/1 var(--sans);letter-spacing:-.045em;text-wrap:balance}
+.q{margin:0;max-width:44ch;font-size:clamp(18px,1.45vw,24px);line-height:1.38;letter-spacing:-.02em}
+.unitline{margin:10px 0 0;font:13px/1.5 var(--mono);color:var(--dim)}
+.unit{color:var(--ink);border-bottom:2px solid #eba309}
 
-/* the problem */
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
-.board{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;margin-top:-40px;align-items:start}
-.card{background:#fff;border-radius:26px;padding:clamp(20px,3vw,34px);box-shadow:0 2px 0 var(--rule),0 18px 40px -24px rgba(29,42,31,.35)}
-.eyebrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tag{font:500 12px/1 var(--mono);text-transform:lowercase;background:#eef6e6;color:var(--grass-d);padding:7px 11px;border-radius:99px}
-.tag + .tag{background:#fff3d4;color:#8a5a00}
-h1{margin:0 0 12px;font:800 clamp(32px,4.6vw,58px)/.95 var(--display);font-variation-settings:"wdth" 80,"opsz" 96;letter-spacing:-.03em;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
-h1 .num{font:500 14px/1 var(--mono);color:var(--muted);letter-spacing:0}
-.q{margin:0;font:400 clamp(18px,1.7vw,21px)/1.55 var(--display);color:#2e3a2f;max-width:60ch}
-.unitline{margin:14px 0 18px;font:500 12px/1.5 var(--mono);color:var(--muted);text-transform:lowercase}
-.unit{background:var(--sun);color:var(--ink);padding:2px 7px;border-radius:6px}
-
-.rows{display:grid;gap:8px}
-.row{display:grid;grid-template-columns:1.6fr .5fr 1fr;gap:8px}
-.tile{min-height:54px;border-radius:16px;background:#f4f0e3;display:flex;align-items:center;justify-content:center;font:800 22px/1 var(--display);font-variation-settings:"wdth" 85,"opsz" 96;border:2px dashed transparent;color:var(--ink)}
-.tile.cur{background:#fff;border-color:var(--grass);animation:breathe 1.6s ease-in-out infinite}
-@keyframes breathe{50%{border-color:var(--sun)}}
-.tile .lbl{font:500 12px/1 var(--mono);text-transform:lowercase}
-.t-g{background:var(--g);color:#fff}.t-y{background:var(--y)}.t-o{background:var(--o);color:#fff}.t-x{background:var(--x);color:#fff}
-.flip{animation:pop .5s cubic-bezier(.3,1.8,.5,1) both}
-@keyframes pop{0%{transform:scale(.4) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+/* six crayons, one per guess */
+.rows{list-style:none;margin:14px 0 0;padding:0}
+.row{display:grid;grid-template-columns:clamp(92px,9vw,138px) auto minmax(0,1fr);align-items:center;gap:14px;height:42px;transition:height .4s cubic-bezier(.3,1.2,.5,1)}
+.row.empty{height:27px}
+.cray{overflow:hidden;height:34px;display:block;--x:-34%}
+.cray canvas{display:block;height:103px;width:138px;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform:translateX(var(--x))}
+.row.cur .cray{--x:0%}
+.row.used .cray{--x:calc(-44% - var(--i)*1.5%)}
+.row.cur.typing .cray canvas{animation:write .28s ease-in-out infinite alternate}
+@keyframes write{to{transform:translate(3px,-2px) rotate(-1.4deg)}}
+.val{display:flex;align-items:center;gap:8px;min-width:0}
+.val crayon-text{flex:none}
+.val small{font:13px/1 var(--mono);color:var(--dim);white-space:nowrap}
+.dir{display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.15;letter-spacing:-.015em}
+.dir crayon-text{width:16px;flex:none}
+.dir b{font-weight:650}
+.row.cur .dir{color:var(--dim)}
+.caret{width:3px;height:25px;background:var(--wax);border-radius:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.zone{margin:18px 0 6px;padding:12px 14px;border-radius:18px;background:#f7f3e6}
-#zone{width:100%;height:64px;display:block}
-.zone small{display:block;font:500 12px/1.4 var(--mono);color:var(--muted);text-transform:lowercase}
-.hint{margin:12px 0;padding:12px 14px;border-radius:16px;background:#fff3d4;font:400 16px/1.45 var(--display)}
-.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:16px}
-.key{all:unset;cursor:pointer;text-align:center;padding:14px 0;border-radius:14px;background:#eef6e6;font:800 20px/1 var(--display);box-shadow:0 4px 0 #cfe2c2;transition:transform .08s,box-shadow .08s}
-.key:active{transform:translateY(3px);box-shadow:0 1px 0 #cfe2c2}
-.key[data-k="⌫"]{grid-column:span 2}
-.key.alt{background:#f4f0e3;box-shadow:0 4px 0 #e0d8c2;font-family:var(--mono);font-size:16px}
-.key.wide{grid-column:span 5;background:var(--grass);color:#fff;box-shadow:0 4px 0 var(--grass-d);font-size:18px;letter-spacing:.02em}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font:500 11px/1 var(--mono);color:var(--muted);text-transform:lowercase}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 
-.side{display:grid;gap:16px}
-.panel{background:#fff;border-radius:22px;padding:20px;box-shadow:0 2px 0 var(--rule)}
-.k{display:block;font:500 11px/1.4 var(--mono);text-transform:lowercase;color:var(--muted);margin-bottom:10px}
-#sol{background:#eef6e6;box-shadow:0 2px 0 #cfe2c2}
-#sol h3{margin:0 0 10px;font:800 30px/1 var(--display);font-variation-settings:"wdth" 82,"opsz" 96;letter-spacing:-.02em}
-.formula{font:500 14px/1.5 var(--mono);background:#fff;border-radius:12px;padding:10px 12px;overflow-x:auto}
-.story{font:400 16px/1.5 var(--display);color:#2e3a2f;margin:12px 0}
-.link{display:block;text-decoration:none;margin-bottom:12px}.link span{display:block;font:500 11px/1.4 var(--mono);color:var(--muted)}.link b{color:var(--grass-d)}
-.share{font:400 12px/1.5 var(--mono);white-space:pre-wrap;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px}
-.cta{all:unset;cursor:pointer;font:500 13px/1 var(--mono);background:var(--ink);color:#fff;padding:11px 15px;border-radius:99px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
-.stats b{display:block;font:800 30px/1 var(--display);font-variation-settings:"wdth" 80,"opsz" 96}
-.stats span{font:500 10px/1.3 var(--mono);color:var(--muted);text-transform:lowercase}
-.dist{display:grid;gap:4px;margin-top:14px}
-.dist div{display:flex;align-items:center;gap:8px;font:500 11px/1 var(--mono)}
-.dist i{display:block;font-style:normal;background:#e2ddc9;border-radius:6px;padding:4px 6px;text-align:right;min-width:20px}
-.dist i.me{background:var(--grass);color:#fff}
-/* the garden: one little plant per past day */
-.past{display:flex;flex-wrap:wrap;gap:6px}
-.past button{all:unset;cursor:pointer;position:relative;width:44px;height:36px;border-radius:10px;background:#f1ece0;font:500 11px/1 var(--mono);display:flex;align-items:center;justify-content:center;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
-.past button:hover{transform:translateY(-4px) rotate(-3deg)}
-/* garden */
-.past button.w{background:#3fae5a;color:#fff}.past button.l{background:#c9c3ad}
-.past button.on{background:#fff;box-shadow:0 0 0 2px var(--grass)}
+.zone{margin:16px 0 0}
+#zone{width:100%;height:58px;display:block}
+.zone small{display:block;font:13px/1.45 var(--mono);color:var(--dim)}
+.hint{margin:14px 0 0;max-width:52ch;padding:11px 16px;background:#ffe89a;transform:rotate(-.5deg);font-size:17px;line-height:1.38;box-shadow:0 8px 12px -9px #17141066}
 
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:60px 0 0}
-.how div{padding:18px 0 0;border-top:3px solid var(--grass)}
-.how div:nth-child(2){border-color:var(--sun)}.how div:nth-child(3){border-color:var(--o)}
-.how h3{margin:0 0 6px;font:800 26px/1 var(--display);font-variation-settings:"wdth" 82,"opsz" 96;letter-spacing:-.02em}
-.how p{margin:0;font:400 16px/1.45 var(--display);color:var(--muted)}
-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:70px 0 0;padding:20px 0 50px;border-top:2px solid var(--rule);font:500 12px/1.5 var(--mono);color:var(--muted);text-transform:lowercase}
+/* the keypad is the same set of wooden blocks the calculus series is numbered with */
+.pad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin-top:14px;max-width:560px}
+.key{height:48px;display:grid;place-items:center;border-radius:7px;font:700 25px/1 Georgia,serif;color:#5d3f22;background:#d9b382 url(/toybox/wood.jpg) var(--at,30% 20%)/260px;box-shadow:inset 0 2px 1px #ffffff59,inset 0 -4px 3px #0000002e,0 5px 9px -4px #0006;transition:transform .09s,box-shadow .09s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.key:nth-child(3n){--at:70% 60%}.key:nth-child(3n+1){--at:10% 84%}.key:nth-child(4n){rotate:.8deg}.key:nth-child(4n+2){rotate:-.9deg}
+.key:hover{transform:translateY(-2px)}
+.key:active{transform:translateY(3px);box-shadow:inset 0 2px 1px #ffffff40,inset 0 -2px 2px #0000002e,0 1px 2px #0006}
+.key[data-k="e"]{font-size:16px}
+.key.wide{grid-column:1/-1;font:650 21px/1 var(--sans);letter-spacing:-.02em;color:#fdfaf2;background:#b3301f url(/toybox/paint_red.jpg) center/300px;rotate:none}
+
+/* after the last guess */
+#sol{margin-top:18px}
+#sol h3{margin:0 0 4px;font:650 clamp(28px,2.5vw,40px)/1.05 var(--sans);letter-spacing:-.04em}
+.formula{font:15px/1.55 var(--mono);padding:8px 0 10px;overflow-wrap:anywhere}
+.story{margin:0 0 14px;max-width:50ch;line-height:1.42}
+.share{font:13px/1.55 var(--mono);white-space:pre-wrap;color:var(--dim);margin-bottom:12px}
+.cta{min-height:46px;padding:0 20px;border-radius:7px;font-weight:650;color:#fdfaf2;background:#1c50cf url(/toybox/paint_blue.jpg) center/300px;box-shadow:inset 0 2px 1px #ffffff40,inset 0 -4px 3px #0000002e,0 5px 9px -4px #0006}
+.cta:active{transform:translateY(3px)}
+#copyFb{font:13px var(--mono);margin-left:12px}
+
+.wall,.tally{margin:9vh 5vw 0}
+.folio{display:flex;justify-content:space-between;gap:16px;font:13px/1.5 var(--mono)}
+.folio+crayon-line{margin:0 -6px}
+.past{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px 20px;padding-top:22px}
+.past button{display:block;align-self:start;text-align:left;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.past button:nth-child(odd){rotate:-1.2deg}.past button:nth-child(3n){rotate:1.4deg}
+.past button:hover{transform:translateY(-6px)}
+.past .mini{display:block;margin:0;background:#fffefb;padding:5%;box-shadow:0 1px 2px #17141026,0 12px 18px -13px #17141080}
+.past canvas{display:block;width:100%;aspect-ratio:4/3}
+.past span{display:block;margin-top:9px;font-size:15px;line-height:1.2;letter-spacing:-.015em}
+.past i{display:block;font:normal 12px/1.5 var(--mono);color:var(--dim)}
+.past .on .mini{outline:3px solid var(--blue);outline-offset:2px}
+.tally .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:7vw;padding-top:22px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stats div{display:grid;align-content:start;gap:4px}
+.stats span{font:13px/1.3 var(--mono);color:var(--dim)}
+.dist{display:grid;gap:3px}
+.dist div{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;font:13px/1 var(--mono);color:var(--dim)}
+.dist canvas{width:100%;height:28px;display:block}
+.how{margin:28px 0 0;max-width:46ch}
+footer{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin:9vh 5vw 0;padding:20px 0 90px;font:13px/1.5 var(--mono);color:var(--dim)}
 .confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-
-@media (max-width:900px){
-  .board{grid-template-columns:1fr;margin-top:-50px}
-  .top nav{display:none}
-  .top .logo{font-size:18px;white-space:nowrap}
-  .pill{font-size:10px}
-  .bubble{white-space:normal;width:max-content;max-width:72vw;text-align:center;font-size:12px}
-  .how{grid-template-columns:1fr}
+@media(max-width:1000px){.past{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+.top{display:flex;flex-wrap:wrap;gap:2px 16px;padding:10px 0 16px}
+.top h1{width:100%;margin:0}.top .links{display:contents}.top .links a{--h:15px;min-height:40px;display:grid;align-items:center}.top #studio-open{min-height:40px}
+.board{display:flex;flex-direction:column;align-items:stretch;padding-top:26px;gap:22px}
+.ask{order:1}.art{order:2;position:static}.play{order:3}
+.sheet{max-width:560px}.say{margin-top:20px}
+.rows{margin-top:0}.row{grid-template-columns:92px auto minmax(0,1fr);gap:10px}.row.cur .cray{--x:-25%}.row.empty .cray{--x:-45%}.row.used .cray{--x:calc(-52% - var(--i)*1.5%)}
+.pad{max-width:none;gap:8px}
+.past{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+.tally .in{grid-template-columns:minmax(0,1fr);gap:34px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ═══════ field notebook ═══════ */
-:root{--paper:#f6efdd;--ink:#211b14;--inkdim:#6e6355;--rulec:rgba(64,98,150,.18);--margin:rgba(196,86,66,.45);
-  --g:#5b9a5f;--y:#e0b03a;--o:#d66f37;--x:#a49e8e;--serif:"Fraunces","Iowan Old Style",Georgia,serif}
-body{background:#efe6d0}
-.card,.panel{border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 24px 40px -30px rgba(40,30,10,.55);
-  background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
-.card{position:relative;padding:clamp(24px,3.4vw,44px) clamp(20px,3vw,40px) clamp(24px,3vw,36px) clamp(52px,6vw,76px)}
-.card::before{content:"";position:absolute;top:0;bottom:0;left:clamp(34px,4.2vw,52px);width:1.5px;background:var(--margin)}
-.card::after{content:"";position:absolute;left:10px;top:0;bottom:0;width:14px;background:radial-gradient(circle at 7px 50%,#d9cfb8 5px,transparent 5.5px) 0 40px/14px 120px repeat-y;opacity:.9}
-.eyebrow .tag{background:none!important;border:0;padding:0;font:italic 400 15px/1 var(--serif);color:var(--inkdim)!important;text-transform:none}
-.eyebrow .tag+.tag::before{content:"· "}
-h1{font-family:var(--serif)!important;font-weight:600!important;font-variation-settings:"opsz" 144,"SOFT" 60,"WONK" 1!important;letter-spacing:-.02em!important;font-size:clamp(40px,5.4vw,70px)!important;line-height:.95!important}
-h1 .num{font:italic 400 18px/1 var(--serif)!important;color:var(--inkdim)}
-.q{font-family:var(--serif)!important;font-size:clamp(19px,1.8vw,23px)!important;line-height:1.5!important;color:var(--ink)!important;font-variation-settings:"opsz" 24}
-.unitline{font:italic 400 15px/1.4 var(--serif)!important;color:var(--inkdim)!important;text-transform:none!important}
-.unit{background:none!important;padding:0!important;font-style:normal;font-weight:600;color:var(--ink);border-bottom:2px solid var(--y)}
-
-/* guesses as ledger entries on ruled lines */
-.row.t-g,.row.t-y,.row.t-o,.row.t-x{background:none!important;color:var(--ink)!important}
-.rows{gap:0!important;margin-top:8px;border-top:1px solid var(--rulec)}
-.row{display:grid!important;grid-template-columns:34px minmax(0,1.3fr) 1fr auto!important;gap:12px!important;align-items:center;min-height:56px;border-bottom:1px solid var(--rulec);padding:0 4px}
-.row .no{font:italic 400 17px/1 var(--serif);color:var(--inkdim)}
-.row .val{position:relative;display:inline-flex;align-items:baseline;gap:6px;justify-self:start;padding:4px 12px}
-.row .val b{position:relative;font:600 28px/1 var(--serif);font-variation-settings:"opsz" 72,"SOFT" 40;letter-spacing:-.01em;color:var(--ink)}
-.row .val small{position:relative;font:italic 400 14px/1 var(--serif);color:var(--inkdim)}
-.row .wash{position:absolute;inset:-2px -8px;border-radius:46% 54% 40% 60%/55% 45% 58% 42%;filter:url(#wc);opacity:.62;mix-blend-mode:multiply}
-.t-g .wash{background:var(--g)}.t-y .wash{background:var(--y)}.t-o .wash{background:var(--o)}.t-x .wash{background:var(--x);opacity:.38}
-.row .dir{font:italic 400 17px/1 var(--serif);color:var(--ink)}
-.t-g .dir{color:#2f6e3a;font-style:normal;font-weight:600}
-.row .lbl{font:500 11px/1 var(--mono);letter-spacing:.04em;color:var(--inkdim);text-transform:uppercase}
-.row.empty .no{opacity:.45}
-.row.cur{background:linear-gradient(transparent 92%,rgba(224,176,58,.25) 92%)}
-.row.cur .dir{color:var(--inkdim);font-size:15px}
-.caret{display:inline-block;width:2px;height:26px;background:var(--ink);animation:blink 1s steps(1) infinite;align-self:center}
-@keyframes blink{50%{opacity:0}}
-.row.ink .wash{animation:bleed .8s ease-out both}.row.ink b{animation:write .5s ease-out both}
-@keyframes bleed{from{transform:scale(.3);opacity:0}}
-@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.shake{animation:shake .35s}
-
-.zone{background:none!important;border:0!important;padding:14px 0 0!important;margin-top:18px!important}
-.zone small{font:italic 400 15px/1.4 var(--serif)!important;color:var(--inkdim)!important;text-transform:none!important}
-.hint{background:none!important;border:0!important;border-left:2px solid var(--margin)!important;border-radius:0!important;padding:4px 0 4px 14px!important;font:italic 400 18px/1.45 var(--serif)!important;color:#7a3626}
-.hint::first-line{font-weight:600}
-
-/* keypad: letterpress keys on the page */
-.pad{gap:8px!important}
-.key{background:var(--paper)!important;border:1.5px solid var(--ink)!important;border-radius:4px!important;box-shadow:0 3px 0 var(--ink)!important;font:600 22px/1 var(--serif)!important;color:var(--ink)!important;padding:13px 0!important}
-.key.alt{font:500 16px/1 var(--mono)!important;background:#ece2c9!important}
-.key:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)!important}
-.key.wide{background:var(--ink)!important;color:var(--paper)!important;font:italic 500 19px/1 var(--serif)!important;box-shadow:0 3px 0 #6e5a3a!important}
-.legend{font:italic 400 14px/1 var(--serif)!important;color:var(--inkdim)!important;text-transform:none!important}
-.legend i{border-radius:46% 54% 40% 60%/55% 45% 58% 42%!important;filter:url(#wc);width:16px!important;height:12px!important}
-
-/* side: answer as a pinned specimen card, stats as a ledger */
-.k{font:italic 400 15px/1.3 var(--serif)!important;color:var(--inkdim)!important;text-transform:none!important}
-#sol{position:relative;background:#fffaf0!important;border:1px solid #d9cdb3;box-shadow:0 20px 30px -24px rgba(40,30,10,.6)!important;transform:rotate(-.6deg)}
-#sol::before{content:"";position:absolute;top:-9px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e98a6a,#a8402a);box-shadow:0 2px 2px rgba(0,0,0,.3)}
-#sol h3{font-family:var(--serif)!important;font-weight:600!important;font-variation-settings:"opsz" 96,"SOFT" 60,"WONK" 1!important;letter-spacing:-.015em!important}
-.formula{background:none!important;border-top:1px dashed #cbbd9c;border-bottom:1px dashed #cbbd9c;border-radius:0!important;padding:10px 0!important;font:500 15px/1.5 var(--mono)!important}
-.story{font:400 17px/1.5 var(--serif)!important;color:var(--ink)!important}
-.share{background:#f3ead4!important;border-radius:2px!important}
-.cta{border-radius:3px!important;background:var(--ink)!important;font:italic 500 16px/1 var(--serif)!important;padding:11px 16px!important}
-.stats b{font-family:var(--serif)!important;font-weight:600!important;font-variation-settings:"opsz" 96,"SOFT" 60!important}
-.stats span{font:italic 400 13px/1.2 var(--serif)!important;text-transform:none!important;color:var(--inkdim)}
-.dist div{font:italic 400 14px/1 var(--serif)!important;border-bottom:1px solid var(--rulec);padding:3px 0}
-.dist i{background:none!important;border-radius:0!important;border-left:3px solid var(--x);padding:3px 6px!important;font:500 12px/1 var(--mono)!important;font-style:normal}
-.dist i.me{border-color:var(--g);background:rgba(91,154,95,.18)!important;color:var(--ink)!important}
-.past button{border-radius:2px!important;background:none!important;border:1px solid #d9cdb3!important;font:italic 400 14px/1 var(--serif)!important;color:var(--ink)}
-.past button.w{background:rgba(91,154,95,.28)!important}.past button.l{background:rgba(164,158,142,.25)!important}
-.past button.on{border:1.5px solid var(--ink)!important;box-shadow:none!important}
-.how h3{font-family:var(--serif)!important;font-weight:600!important;font-variation-settings:"opsz" 96,"SOFT" 60,"WONK" 1!important}
-.how p{font-family:var(--serif)!important;font-size:17px!important}
-.how div{border-top:1px solid var(--ink)!important}
-@media (max-width:640px){.row{grid-template-columns:26px 1fr auto!important}.row .lbl{display:none}.row .val b{font-size:24px}.card{padding-left:44px}.card::before{left:30px}}
-
-body{background:var(--paper);color:#183932}
-.top{position:relative;padding:20px 4vw;border-bottom:1px solid #183932}
-.top .logo,.top .logo span,.top nav a{color:inherit;text-shadow:none;opacity:1}
-.top .logo{font:italic 25px Georgia}
-.pill{background:none;padding:0}
-.wrap{padding:0;max-width:none}
-.board{margin:0;grid-template-columns:44% minmax(0,1fr);gap:0}
-.scene{position:sticky;top:0;height:calc(100svh - 70px);min-height:530px;isolation:isolate}
-.field{position:absolute;background-image:url(images/field.webp);background-position:39% center}
-.scene::after{background:linear-gradient(transparent 60%,#102620e6)}
-.scene .credit,.bubble{left:7%;right:7%;bottom:5%;text-align:left;color:white;white-space:normal}
-.bubble{top:auto;bottom:14%;transform:none;background:none;padding:0;box-shadow:none;font:italic clamp(28px,3.2vw,54px)/1.02 Georgia}
-.bubble::after,.card::before,.card::after,.row.empty,#sol::before{display:none!important}
-.card,.panel,#sol{box-shadow:none!important;border:none;border-radius:0;background:none!important;transform:none;padding:4vw 5vw}
-.card{padding-top:3vw;min-width:0}
-.card h1{font:400 clamp(42px,5vw,86px)/.99 Georgia!important;letter-spacing:-.048em}
-.eyebrow .tag,.unitline{font:13px var(--mono)!important}
-.key,.key.alt{box-shadow:none!important;border:1px solid #18393260!important;background:transparent!important;border-radius:0!important}
-.key.wide,.key:hover{background:#183932!important;color:var(--paper)!important;box-shadow:none!important}
-.row .val{overflow-wrap:anywhere;min-width:0}
-.side,.how,footer{grid-column:1/-1;margin:0 4vw}
-.side{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));border-top:1px solid}
-.panel,#sol{padding:32px 0}
-.how{padding:40px 0}
-footer{padding-bottom:90px}
-@media(max-width:800px){
- .board{display:block}
- .scene{position:relative;min-height:0;height:22svh}
- .scene .credit{font-size:9px;bottom:6%;left:5%}
- .bubble{font-size:24px;bottom:26%;left:5%;max-width:90%}
- .top{flex-wrap:wrap;padding:13px 5vw;gap:4px}
- .top .logo{font-size:19px}
- .card{padding:24px 5vw}
- .card h1{font-size:38px!important}
- .card .q{font-size:18px!important}
-}
+@media(max-width:420px){.pad{grid-template-columns:repeat(5,minmax(0,1fr))}.key[data-k="⌫"]{grid-column:span 2}.val small{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><link rel="stylesheet" href="field-journal.css"><script defer src="/count.js"></script></head>
+<link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script><script src="/crayon.js"></script><script src="/toybox/daily.js"></script><script defer src="/count.js"></script></head>
 <body>
 <header class="top">
-  <a class="logo" href="/">A Problem <span>a Day</span></a>
-  <nav aria-label="Provolve"><a href="/">provolve</a><a href="/what-if">what if</a><a href="/thoughts">rehan’s thoughts</a></nav>
-  <span class="pill">streak <b id="progN">0</b> · <span id="nextIn">next field in —</span></span>
+  <h1><crayon-text lines="A Problem a Day" lines-small="A Problem|a Day" last="1" seed="21" ms="1900">A Problem a Day</crayon-text></h1>
+  <div class="links"><a href="/" style="--n:7.1"><crayon-text colors="red" seed="4" ms="600">Provolve</crayon-text></a><a href="/what-if" style="--n:5.6"><crayon-text colors="blue" seed="6" ms="600">What if</crayon-text></a><a href="/thoughts" aria-label="Rehan’s Thoughts" style="--n:13.2"><crayon-text colors="green" seed="9" ms="600">Rehan’s Thoughts</crayon-text></a></div>
+  <crayon-line color="gold" seed="5"></crayon-line>
 </header>
 
-<div class="wrap">
-  <section class="board"><section class="scene" aria-label="A little landscape. Today's problem is a seed; every guess grows it.">
-  <div class="field" id="field" aria-hidden="true"></div><canvas id="petals" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none"></canvas><span class="credit">“Field of Bluebonnets with Trees” · Julian Onderdonk, Texas</span>
-  <img id="bloom" src="images/bloom/1.webp" alt="">
-  <div class="bubble" id="bubble" aria-live="polite">the field is still asleep. make a guess to wake it up.</div>
-</section>
-
-
-    <div class="card">
-      <div class="eyebrow"><span class="tag" id="pTopic">—</span><span class="tag" id="pMode">today</span><span id="pNum"></span></div>
-      <h1><span id="pTitle">—</span></h1>
-      <p class="q" id="pText">—</p>
-      <p class="unitline">answer in <span class="unit" id="pUnit">—</span> · type a number or use the keypad</p>
-      <div class="rows" id="rows" aria-live="polite"></div>
-      <div class="zone"><canvas id="zone" aria-label="Number line showing where the answer can still be"></canvas><small id="zoneTxt">your guesses narrow down where the answer must be.</small></div>
-      <div class="hint" id="hint" hidden></div>
-      <div class="pad" id="pad" aria-label="Keypad"></div>
-      <div class="legend"><span><i style="background:var(--g)"></i>within 1%</span><span><i style="background:var(--y)"></i>within 5%</span><span><i style="background:var(--o)"></i>within 25%</span><span><i style="background:var(--x)"></i>further</span></div>
+<main class="board">
+  <section class="ask">
+    <div class="meta"><span id="pNum"></span><span id="pTopic">—</span><span id="pMode">today</span></div>
+    <h2 id="pTitle">—</h2>
+    <p class="q" id="pText">—</p>
+    <p class="unitline">answer in <span class="unit" id="pUnit">—</span></p>
+  </section>
+  <section class="art" aria-label="Today’s coloring page. The closer your guesses are, the more of it gets colored in.">
+    <div class="sheet"><canvas id="page" role="img"></canvas></div>
+    <crayon-text class="say" id="say" max="25" ms="700" seed="3" aria-live="polite">Six crayons. Six guesses.</crayon-text>
+  </section>
+  <section class="play">
+    <ol class="rows" id="rows" aria-live="polite"></ol>
+    <div class="hint" id="hint" hidden></div>
+    <div class="pad" id="pad" aria-label="Keypad"></div>
+    <div class="zone"><canvas id="zone" role="img" aria-label="Number line showing where the answer can still be"></canvas><small id="zoneTxt"></small></div>
+    <div id="sol" hidden>
+      <h3 id="resTitle">Solved</h3>
+      <div class="formula" id="pSol"></div>
+      <p class="story" id="pStory"></p>
+      <p id="pLinkBox" hidden><a id="pLink" href="#"><b id="pLinkText">—</b></a></p>
+      <div class="share" id="share"></div>
+      <button class="cta" id="copy">Copy my result</button><span id="copyFb" role="status"></span>
     </div>
-    <aside class="side">
-      <div class="panel" id="sol" hidden>
-        <span class="k">the answer</span>
-        <h3 id="resTitle">Solved</h3>
-        <div class="formula" id="pSol"></div>
-        <p class="story" id="pStory"></p>
-        <a class="link" id="pLink" href="#"><span>go deeper</span><b id="pLinkText">—</b></a>
-        <div class="share" id="share"></div>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="cta" id="copy">copy result</button><span id="copyFb" class="k" style="margin:0"></span></div>
-      </div>
-      <div class="panel">
-        <span class="k">your stats</span>
-        <div class="stats"><div><b id="sPlayed">0</b><span>played</span></div><div><b id="sWin">0</b><span>win %</span></div><div><b id="sStreak">0</b><span>streak</span></div><div><b id="sMax">0</b><span>best</span></div></div>
-        <div class="dist" id="dist"></div>
-      </div>
-      <div class="panel">
-        <span class="k">past days · tap one to replay it (practice doesn’t count)</span>
-        <div class="past" id="past"></div>
-      </div>
-    </aside>
   </section>
+</main>
 
-  <section class="how">
-    <div><h3>Plant a guess</h3><p>Any number. Work it out or estimate. Big ones work too: 3e10 means 3 × 10¹⁰.</p></div>
-    <div><h3>Wake the field</h3><p>The closer your best guess, the more colour comes back. The arrow says higher or lower.</p></div>
-    <div><h3>Full bloom</h3><p>Get within 1% and the whole field lights up. Then read where the problem came from.</p></div>
-  </section>
-
-  <footer><span>a problem a day · made in texas · part of <a href="/">provolve</a></span><span>stats are saved in this browser only · painting: Julian Onderdonk (public domain)</span></footer>
-</div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wc" x="-20%" y="-40%" width="140%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14"/><feGaussianBlur stdDeviation=".6"/></filter></svg>
+<section class="wall">
+  <div class="folio">Past pages <span>Tap one to play it for practice</span></div><crayon-line color="red" seed="6"></crayon-line>
+  <div class="past" id="past"></div>
+</section>
+<section class="tally">
+  <div class="folio">How you’re doing <span id="nextIn"></span></div><crayon-line color="green" seed="8"></crayon-line>
+  <div class="in">
+    <div>
+      <div class="stats"><div><crayon-text id="sPlayed" max="46" colors="red" ms="500">0</crayon-text><span>played</span></div><div><crayon-text id="sWin" max="46" colors="orange" ms="500">0</crayon-text><span>win %</span></div><div><crayon-text id="sStreak" max="46" colors="green" ms="500">0</crayon-text><span>day streak</span></div><div><crayon-text id="sMax" max="46" colors="blue" ms="500">0</crayon-text><span>best streak</span></div></div>
+      <p class="how">Guess any number. Work it out or estimate it. The arrow tells you to go higher or lower, and getting within 1% finishes the page. Big numbers work too: 3e10 means 3 × 10¹⁰.</p>
+    </div>
+    <div class="dist" id="dist" role="img"></div>
+  </div>
+</section>
+<footer><span>A Problem a Day, part of <a href="/">Provolve</a></span><span>Your pages are saved in this browser only</span></footer>
 <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 <script>
 (function(){
 "use strict";
-const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -386,43 +265,66 @@ const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 const show=v=>Math.abs(v)>=1e7||Math.abs(v)<0.001&&v!==0?v.toExponential(2):fmt(v,Math.abs(v)<100?2:0);
 function parse(s){s=s.replace(/,/g,'').trim();if(!s)return NaN;const v=Number(s);return isFinite(v)?v:NaN}
 
+const WAX=['#d9291f','#f0731a','#eba309','#249a45','#1c50cf','#7a3aa8'];           // guess 1 to guess 6
+const SCORE={g:1,y:.78,o:.5,x:.2};
+const how=st=>st.won?1:st.g.reduce((m,g)=>Math.max(m,SCORE[tier(g)]),0);
+let sheet=null,sheetFor=null,lull;
+// a number in crayon, just wide enough for its digits
+const wide=t=>[...String(t)].reduce((n,ch)=>n+('.,'.includes(ch)?.37:ch==='1'?.5:.85),.25);
+const word=(t,color,h)=>'<crayon-text still max="'+h+'" colors="'+color+'" style="width:'+Math.ceil(wide(t)*h*1.06)+'px">'+esc(t)+'</crayon-text>';
+const swap=(e,t)=>{t=String(t);if(e.textContent!==t)e.replaceChildren(t,...e.querySelectorAll('canvas'))};
+const tiny=(cv,w,h,draw)=>{const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;draw(cv.getContext('2d'),d)};
+const line=(pts,d,step=2)=>{const o=[];for(let i=0;i+1<pts.length;i++){const[a,b]=[pts[i],pts[i+1]],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/step));for(let k=0;k<n;k++)o.push([(a[0]+(b[0]-a[0])*k/n)*d,(a[1]+(b[1]-a[1])*k/n)*d])}const e=pts[pts.length-1];o.push([e[0]*d,e[1]*d]);return o};
+const rub=(g,d,pts,tip,color,seed,press=.9)=>{const C=window.Crayons,p=C.pass(line(pts,d),tip*d,color,C.rng(seed),tip*.35*d,press);C.lay(g,p,0,p.runs.length)};
+const crayon=(cv,i)=>new window.Daily.Page(cv,window.Daily.stick(WAX[i]),138,{tip:1.5,fat:4.4}).set(1);
+
 function load(n){num=n;prob=probFor(n);practice=n!==todayNum;state=store.get(keyFor(n),{g:[],done:false,won:false});input='';
   $('pNum').textContent='#'+n;$('pTopic').textContent=prob.topic;$('pTitle').textContent=prob.title;$('pText').textContent=prob.text;$('pUnit').textContent=prob.unit;
-  $('pMode').textContent=practice?'practice':'today';$('progN').textContent=liveStreak();render();renderPast()}
+  $('pMode').textContent=practice?'practice':'today';$('copyFb').textContent='';sheetFor=null;render();renderPast()}
 
-function render(anim){
-  const rows=$('rows');rows.innerHTML='';
-  const DIR=v=>tier(v)==='g'?'✓ got it':v<prob.ans?'↑ go higher':'↓ go lower';
-  for(let i=0;i<6;i++){const g=state.g[i];const r=document.createElement('div');
-    if(g!==undefined){const t=tier(g),fl=anim&&i===state.g.length-1?' ink':'';r.className='row t-'+t+fl;
-      r.innerHTML='<span class="no">'+(i+1)+'.</span><span class="val"><i class="wash"></i><b>'+show(g)+'</b> <small>'+esc(prob.unit)+'</small></span><span class="dir">'+DIR(g)+'</span><span class="lbl">'+LBL[t].toLowerCase()+'</span>'}
-    else if(i===state.g.length&&!state.done){r.className='row cur';r.innerHTML='<span class="no">'+(i+1)+'.</span><span class="val"><b id="curTile">'+(input||'')+'</b><i class="caret"></i></span><span class="dir">type a number…</span><span class="lbl"></span>'}
-    else{r.className='row empty';r.innerHTML='<span class="no">'+(i+1)+'.</span><span class="val"></span><span class="dir"></span><span class="lbl"></span>'}
-    rows.appendChild(r)}
-  $('hint').hidden=!(state.g.length>=3&&!state.won);$('hint').textContent='Hint: '+prob.hint;
-  $('pad').hidden=state.done;
-  const sol=$('sol');sol.hidden=!state.done;
-  if(state.done){$('resTitle').textContent=state.won?'Solved in '+state.g.length+'/6!':'Out of guesses';$('pSol').textContent=prob.sol;$('pStory').textContent=prob.story;$('pLink').href=prob.link||'#';$('pLink').hidden=!prob.link;$('pLinkText').textContent=prob.lt;
-    $('share').textContent='Provolve · A Problem a Day #'+num+(practice?' (practice)':'')+'  '+(state.won?state.g.length:'X')+'/6\n'+state.g.map((g,i)=>{const t=tier(g);return (i+1)+'. '+EM[t]+(t==='g'?'':g<prob.ans?' higher':' lower')}).join('\n')+'\nprovolve.net/problem'}
-  drawZone();paintStats();
-  window.__pad={tiers:state.g.map(tier),done:state.done,won:state.won};window.dispatchEvent(new CustomEvent('pad:state',{detail:window.__pad}));
+// the coloring page
+function color(ms){
+  const cv=$('page'),w=cv.clientWidth,items=window.Daily.PAGES[prob.title];if(!w||!items)return;
+  const fresh=sheetFor!==prob.title+w;if(fresh){if(sheet)cancelAnimationFrame(sheet.raf);sheet=new window.Daily.Page(cv,items,w);sheetFor=prob.title+w}
+  sheet.set(how(state),reduce?0:ms??(fresh?1500:1300));
+  cv.setAttribute('aria-label','A crayon drawing for “'+prob.title+'”, '+Math.round(sheet.shown/sheet.fills.length*100)+'% colored in');
 }
+function say(){
+  const k=state.g.length,left=6-k,best=how(state);
+  swap($('say'),state.won?(k===1?'First try!':'Done in '+k+'!'):state.done?'Out of crayons.':!k?'Six crayons. Six guesses.':left===1?'Last crayon!':(best>=.78?'So close! ':best>=.5?'Getting warm. ':'Keep going. ')+left+' left.');
+}
+function render(){
+  const rows=$('rows');
+  while(rows.children.length<6){const i=rows.children.length,r=document.createElement('li');r.style.setProperty('--i',i);r.style.setProperty('--wax',WAX[i]);r.innerHTML='<span class="cray" aria-hidden="true"><canvas></canvas></span><span class="val"></span><span class="dir"></span>';rows.append(r);crayon(r.querySelector('canvas'),i)}
+  const SAY={y:'very close',o:'close',x:'far off'};
+  [...rows.children].forEach((r,i)=>{const g=state.g[i],val=r.children[1],dir=r.children[2];
+    if(g!==undefined){const t=tier(g),v=show(g);r.className='row used';
+      if(val.dataset.v!==v){val.dataset.v=v;val.innerHTML=word(v,WAX[i],25)+'<small>'+esc(prob.unit)+'</small>'}
+      dir.innerHTML=t==='g'?'<b>got it!</b>':'<crayon-text still max="20" colors="'+WAX[i]+'">'+(g<prob.ans?'↑':'↓')+'</crayon-text><span><b>'+(g<prob.ans?'go higher':'go lower')+'</b>, '+SAY[t]+'</span>'}
+    else{const cur=i===state.g.length&&!state.done;r.className='row '+(cur?'cur':'empty');val.dataset.v='';val.innerHTML=cur?'<span id="curTile" style="display:contents"></span><i class="caret"></i>':'';dir.textContent='';if(cur)typed()}});
+  $('hint').hidden=!(state.g.length>=3&&!state.done);$('hint').textContent='Hint: '+prob.hint;
+  $('pad').hidden=state.done;
+  $('sol').hidden=!state.done;
+  if(state.done){$('resTitle').textContent=state.won?'Solved in '+state.g.length+' of 6':'Here’s how it works';$('pSol').textContent=prob.sol;$('pStory').textContent=prob.story;$('pLink').href=prob.link||'#';$('pLinkBox').hidden=!prob.link;$('pLinkText').textContent=prob.lt;
+    $('share').textContent='Provolve · A Problem a Day #'+num+(practice?' (practice)':'')+'  '+(state.won?state.g.length:'X')+'/6\n'+state.g.map((g,i)=>{const t=tier(g);return (i+1)+'. '+EM[t]+(t==='g'?'':g<prob.ans?' higher':' lower')}).join('\n')+'\nprovolve.net/problem'}
+  drawZone();paintStats();color();say();
+}
+function typed(){const t=$('curTile');if(!t)return;const row=t.closest('.row'),i=state.g.length;t.innerHTML=input?word(input.toUpperCase(),WAX[i],25):'';row.querySelector('.dir').textContent=input?'':'type a number';
+  if(input){row.classList.add('typing');clearTimeout(lull);lull=setTimeout(()=>row.classList.remove('typing'),420)}}
+// the number line: each guess leaves a mark in its own crayon, and green shows where the answer can still be
 function drawZone(){
-  const cv=$('zone');const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
-  const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);const w=r.width,h=r.height;c.clearRect(0,0,w,h);
-  const gs=state.g.filter(v=>v>0);if(!gs.length){c.fillStyle=tok('--ink');c.fillStyle='#6e6355';c.font='italic 400 16px Fraunces, Georgia, serif';c.fillText('your first guess goes on the ruler.',4,h/2+4);return}
-  let lo=-Infinity,hi=Infinity;state.g.forEach(g=>{if(tier(g)==='g'){lo=hi=g}else if(g<prob.ans)lo=Math.max(lo,g);else hi=Math.min(hi,g)});
-  const all=gs.slice();const minV=Math.min(...all),maxV=Math.max(...all);let a=Math.log10(minV)-0.6,b=Math.log10(maxV)+0.6;if(b-a<1.2){const m=(a+b)/2;a=m-0.6;b=m+0.6}
-  const X=v=>8+(Math.log10(v)-a)/(b-a)*(w-16);const y=h*0.55;
-  c.strokeStyle=tok('--ink');c.lineWidth=1.4;c.lineCap='round';c.beginPath();c.moveTo(8,y);c.lineTo(w-8,y);c.stroke();for(let k=0;k<=40;k++){const tx=8+k*(w-16)/40;c.lineWidth=k%10?.8:1.4;c.beginPath();c.moveTo(tx,y);c.lineTo(tx,y+(k%10?5:10));c.stroke()}
-  const zl=lo===-Infinity?8:X(lo),zr=hi===Infinity?w-8:X(hi);c.fillStyle='rgba(91,154,95,.28)';c.beginPath();c.ellipse((zl+zr)/2,y-2,Math.max(6,(zr-zl)/2+6),15,0,0,7);c.fill();
-  const col={g:tok('--g'),y:tok('--y'),o:tok('--o'),x:tok('--x')};
-  state.g.forEach((g,i)=>{if(g<=0)return;const x=X(g),t=tier(g);c.fillStyle=col[t];c.strokeStyle=tok('--ink');c.lineWidth=1.2;c.beginPath();c.arc(x,y,6.5,0,7);c.fill();c.stroke();
-    c.fillStyle=tok('--ink');c.font='italic 500 14px Fraunces, Georgia, serif';c.textAlign='center';const near=state.g.slice(0,i).filter(o=>o>0&&Math.abs(X(o)-x)<14).length;c.fillText(String(i+1),x+near*11,y-14-near*0);c.textAlign='start'});
-  $('zoneTxt').textContent=lo===hi?'pinned it.':'the answer is somewhere in the green patch'+(lo>-Infinity&&hi<Infinity?': between '+show(lo)+' and '+show(hi)+'.':'.');
+  const cv=$('zone'),w=cv.clientWidth,h=58,y=36;if(!w)return;
+  const gs=state.g.filter(v=>v>0);let lo=-Infinity,hi=Infinity;state.g.forEach(g=>{if(tier(g)==='g'){lo=hi=g}else if(g<prob.ans)lo=Math.max(lo,g);else hi=Math.min(hi,g)});
+  let a=0,b=1;if(gs.length){a=Math.log10(Math.min(...gs))-.6;b=Math.log10(Math.max(...gs))+.6;if(b-a<1.2){const m=(a+b)/2;a=m-.6;b=m+.6}}
+  const X=v=>12+(Math.log10(v)-a)/(b-a)*(w-24);
+  tiny(cv,w,h,(g,d)=>{
+    if(gs.length&&lo!==hi){const l=Math.max(8,lo===-Infinity?8:X(lo)+5),r=Math.min(w-8,hi===Infinity?w-8:X(hi)-5),z=[];for(let x=l,up=0;x<=Math.max(r,l+8);x+=5,up=!up)z.push([x,y+(up?-11:10)],[x+2.5,y+(up?-11:10)]);rub(g,d,z,6,'#8fce74',5,.72)}
+    rub(g,d,[[6,y],[w*.3,y+1.5],[w*.7,y-1],[w-6,y]],3.4,'#37302a',3);
+    state.g.forEach((v,i)=>{if(v<=0)return;const x=X(v);rub(g,d,[[x-1,y-15],[x+1,y+14]],6,WAX[i],i+7,.95);rub(g,d,[[x+1,y-14],[x-1,y+13]],5,WAX[i],i+17)})});
+  $('zoneTxt').textContent=!gs.length?'Your guesses go on this line. Type on your keyboard or tap the blocks.':lo===hi?'Right there.':lo>-Infinity&&hi<Infinity?'It’s somewhere in the green, between '+show(lo)+' and '+show(hi)+'.':lo>-Infinity?'It’s somewhere in the green, above '+show(lo)+'.':'It’s somewhere in the green, below '+show(hi)+'.';
 }
 function submit(){
-  if(state.done)return;const v=parse(input);const tile=$('curTile');
+  if(state.done)return;const v=parse(input);const tile=$('curTile').closest('.row');
   if(isNaN(v)||v<=0){if(tile){tile.classList.remove('shake');void tile.offsetWidth;tile.classList.add('shake')}return}
   state.g.push(v);input='';
   if(tier(v)==='g'){state.done=true;state.won=true;if(!practice)record(true,state.g.length);confetti()}
@@ -430,89 +332,46 @@ function submit(){
   store.set(keyFor(num),state);render(true);renderPast();
 }
 function record(win,n){stats.played++;if(win){stats.wins++;stats.dist[n-1]++;stats.streak=(stats.last===todayNum-1?stats.streak:0)+1;stats.max=Math.max(stats.max,stats.streak)}else stats.streak=0;stats.last=todayNum;store.set('pv-pad-stats',stats)}
-function paintStats(){$('sPlayed').textContent=stats.played;$('sWin').textContent=stats.played?Math.round(stats.wins/stats.played*100):0;$('sStreak').textContent=$('progN').textContent=liveStreak();$('sMax').textContent=stats.max;
-  const m=Math.max(1,...stats.dist);$('dist').innerHTML=stats.dist.map((v,i)=>'<div><span>'+(i+1)+'</span><i class="'+(state&&state.won&&!practice&&state.g.length===i+1?'me':'')+'" style="width:'+Math.max(8,v/m*100)+'%">'+v+'</i></div>').join('')}
+function paintStats(){
+  swap($('sPlayed'),stats.played);swap($('sWin'),stats.played?Math.round(stats.wins/stats.played*100):0);swap($('sStreak'),liveStreak());swap($('sMax'),stats.max);
+  const box=$('dist');box.setAttribute('aria-label','Days solved by number of guesses: '+stats.dist.map((v,i)=>v+' in '+(i+1)).join(', '));
+  box.innerHTML=stats.dist.map((v,i)=>'<div><span>in '+(i+1)+'</span><canvas></canvas><span>'+v+'</span></div>').join('');
+  // tally marks: four lines and a slash
+  box.querySelectorAll('canvas').forEach((cv,i)=>{const w=cv.clientWidth||300,n=Math.min(stats.dist[i],Math.floor((w-10)/56)*5);tiny(cv,w,28,(g,d)=>{if(!n)rub(g,d,[[6,15],[18,14]],2.4,'#c9c4b6',i+2,.8);for(let k=0;k<n;k++){const x=Math.floor(k/5)*56+8,q=k%5;rub(g,d,q<4?[[x+q*9,4+q%2],[x+q*9+(q%2?-1:1),25]]:[[x-5,21],[x+33,7]],4,WAX[i],k*3+i,.95)}})})}
 
 /* keypad */
 const KEYS=['1','2','3','4','5','6','7','8','9','0','.','e','−','⌫','Guess'];
 $('pad').innerHTML=KEYS.map(k=>'<button class="key'+(k==='Guess'?' wide':['.','e','−','⌫'].includes(k)?' alt':'')+'" data-k="'+k+'" aria-label="'+({'⌫':'Delete','e':'Times ten to the power','−':'Minus'}[k]||k)+'">'+k+'</button>').join('');
-$('pad').querySelector('.wide').textContent='plant this guess →';
+$('pad').querySelector('.wide').textContent='Color it in';$('pad').querySelector('[data-k=e]').textContent='×10ⁿ';
 // layout: make Guess span 2 → 16 cells over 5 columns; fine
 function press(k){if(state.done)return;if(k==='Guess'){submit();return}if(k==='⌫'){input=input.slice(0,-1)}else if(k==='−'){input+='-'}else if(input.length<16){input+=k}
-  const t=$('curTile');if(t)t.textContent=input||' '}
+  typed()}
 $('pad').addEventListener('click',e=>{const b=e.target.closest('.key');if(b)press(b.dataset.k)});
 document.addEventListener('keydown',e=>{if(e.target.closest('dialog,select,button,a') && !e.target.closest('.key'))return;if(e.metaKey||e.ctrlKey||e.altKey)return;if(/^[0-9.e]$/.test(e.key))press(e.key);else if(e.key==='-')press('−');else if(e.key==='Backspace'){press('⌫');e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();press('Guess')}});
 
-/* past */
-function renderPast(){const box=$('past');box.innerHTML='';for(let n=todayNum;n>=Math.max(1,todayNum-13);n--){const s=store.get(keyFor(n),null);const b=document.createElement('button');b.textContent='#'+n;
-  if(s&&s.done)b.className=s.won?'w':'l';if(n===num)b.classList.add('on');b.addEventListener('click',()=>load(n));box.appendChild(b)}
-  if(todayNum===1){const p=document.createElement('span');p.style.fontWeight='700';p.style.fontSize='.85rem';p.textContent='your first day. come back tomorrow and the garden grows.';box.appendChild(p)}}
+/* past: every day's page, colored in as far as you got */
+const peek='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){peek.unobserve(e.target);e.target.paint()}}),{rootMargin:'200px'}):{observe:c=>c.paint()};
+function renderPast(){const box=$('past'),keep=prob;box.innerHTML='';for(let n=todayNum;n>=Math.max(1,todayNum-13);n--){const p=probFor(n),s=store.get(keyFor(n),null)||{g:[]},b=document.createElement('button');prob=p;const level=how(s);prob=keep;
+  b.innerHTML='<span class="mini"><canvas></canvas></span><span>'+esc(p.title)+'</span><i>#'+n+(s.done?s.won?', solved in '+s.g.length:', ran out':s.g.length?', started':'')+'</i>';
+  if(n===num){b.className='on';b.setAttribute('aria-current','true')}
+  b.onclick=()=>{load(n);scrollTo({top:0,behavior:reduce?'auto':'smooth'})};box.append(b);
+  const cv=b.querySelector('canvas');cv.paint=()=>{const w=cv.clientWidth;if(w)new window.Daily.Page(cv,window.Daily.PAGES[p.title],w,{tip:Math.max(1.5,w*.009),fat:Math.max(3,w*.024)}).set(level)};peek.observe(cv)}}
 
 /* copy */
 $('copy').addEventListener('click',()=>{const t=$('share').textContent;const ok=()=>{$('copyFb').textContent='Copied!'};const sel=()=>{const r=document.createRange();r.selectNodeContents($('share'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copyFb').textContent='Selected. Press copy.'};
   try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
 
 /* countdown */
-function tick(){const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const s=Math.floor((m-n)/1000);$('nextIn').textContent='next field in '+Math.floor(s/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m'}
+function tick(){const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const s=Math.floor((m-n)/1000);$('nextIn').textContent='Next page in '+Math.floor(s/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m'}
 setInterval(tick,30000);tick();
 
 /* confetti */
 function confetti(){if(reduce)return;const cv=$('confetti');const d=Math.min(2,window.devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);
-  const cols=['#3f5fd8','#5b7be6','#9fb3f2','#ffffff','#e8d27a','#6f8f5a'];const ps=[];for(let i=0;i<140;i++)ps.push({x:innerWidth/2,y:innerHeight*0.4,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,r:Math.random()*6.28,s:4+Math.random()*6,c:cols[i%cols.length]});
+  const cols=WAX.concat('#e2478c');const ps=[];for(let i=0;i<140;i++)ps.push({x:innerWidth/2,y:innerHeight*0.4,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,r:Math.random()*6.28,s:4+Math.random()*6,c:cols[i%cols.length]});
   let f=0;(function run(){c.clearRect(0,0,innerWidth,innerHeight);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.35;p.vx*=0.99;p.r+=0.2;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()});if(++f<150)requestAnimationFrame(run);else c.clearRect(0,0,innerWidth,innerHeight)})()}
 
-window.addEventListener('resize',drawZone);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>drawZone());
+let was=innerWidth,wait;addEventListener('resize',()=>{if(innerWidth===was)return;was=innerWidth;clearTimeout(wait);wait=setTimeout(()=>{drawZone();paintStats();color(0);renderPast()},160)});
 load(todayNum);
-})();
-</script>
-<script>
-/* ═══════ the field: a real Hill Country photo that comes back to life as you get closer ═══════ */
-(function(){
-const f=document.getElementById('field'),host=f.parentElement,bubble=document.getElementById('bubble');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SCORE={g:1,y:.8,o:.55,x:.2};
-const SAY=['the field is still asleep. make a guess to wake it up.','a little colour…','it’s waking up.','warmer. look at the arrows.','almost there…','one more go…','last chance.'];
-/* painted petals drifting across; more of them, and brighter, as the field wakes up */
-const pc=document.getElementById('petals'),pg=pc.getContext('2d');let PW,PH,life=.15,P=[];
-const COLS=['#3f5fd8','#5b7be6','#7f9bf0','#c9d6ff','#ffffff','#e8d27a'];
-function ps(){const d=Math.min(2,devicePixelRatio||1);PW=host.clientWidth;PH=host.clientHeight;pc.width=PW*d;pc.height=PH*d;pg.setTransform(d,0,0,d,0,0)}
-function spawn(){return{x:-20,y:Math.random()*PH*.9,vx:.4+Math.random()*1.1,vy:(Math.random()-.5)*.3,r:2+Math.random()*4,a:Math.random()*6,s:.02+Math.random()*.04,c:COLS[Math.random()*COLS.length|0]}}
-(function loop(){if(reduce)return;requestAnimationFrame(loop);pg.clearRect(0,0,PW,PH);
-  const want=Math.round(10+life*70);while(P.length<want)P.push(Object.assign(spawn(),{x:Math.random()*PW}));
-  P.forEach((p,i)=>{p.a+=p.s;p.x+=p.vx*(.6+life);p.y+=p.vy+Math.sin(p.a)*.4;if(p.x>PW+20){if(P.length>want)P.splice(i,1);else Object.assign(p,spawn())}
-    pg.globalAlpha=.35+life*.5;pg.fillStyle=p.c;pg.save();pg.translate(p.x,p.y);pg.rotate(p.a);pg.beginPath();pg.ellipse(0,0,p.r*1.6,p.r*.8,0,0,7);pg.fill();pg.restore()})})();
-ps();addEventListener('resize',ps);
-/* evening and night in Texas tint the field */
-const h=+new Date().toLocaleString('en-US',{timeZone:'America/Chicago',hour:'numeric',hour12:false})%24;
-if(h>=19||h<6)host.style.setProperty('box-shadow','inset 0 0 0 2000px rgba(10,18,48,'+(h>=21||h<5?.45:.25)+')');
-if(!reduce){
-  const landscape=()=>f.style.backgroundPosition='39% '+(50+Math.min(1,scrollY/innerHeight)*30)+'%';
-  addEventListener('scroll',landscape,{passive:true});
-  landscape();
-}
-if(!reduce)host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();f.style.translate=`${-(e.clientX/r.width-.5)*24}px ${-((e.clientY-r.top)/r.height-.5)*14}px`});
-const flower=document.getElementById('bloom');
-let bloomFrame=1, bloomTimer;
-function unfold(target){
-  clearInterval(bloomTimer);
-  function advance(){
-    bloomFrame+=reduce ? target-bloomFrame : Math.sign(target-bloomFrame);
-    flower.src='images/bloom/'+bloomFrame+'.webp';
-    if(bloomFrame===target)clearInterval(bloomTimer);
-  }
-  if(reduce)advance();
-  else if(target!==bloomFrame)bloomTimer=setInterval(advance,52);
-}
-function apply(d){const best=d.tiers.reduce((m,t)=>Math.max(m,SCORE[t]),0);
-  unfold(4+Math.round(best*15));
-  const sat=d.won?1.25:d.done?0:.46+best*.65,br=d.won?1.05:d.done?.6:.82+best*.15;
-  f.style.setProperty('--sat',sat);f.style.setProperty('--br',br);life=d.won?1:d.done?0:.15+best*.7;
-  bubble.textContent=d.won ? 'In bloom! Solved in '+d.tiers.length+'.' :
-    d.done ? 'See the answer below.' :
-    d.tiers.length ? (best>=.8?'Within 5%. ':best>=.55?'Within 25%. ':'Keep going. ')+(6-d.tiers.length)+' left.' :
-    'Six guesses to bring the field into bloom.';
-}
-addEventListener('pad:state',e=>apply(e.detail));if(window.__pad)apply(window.__pad);
 })();
 </script>
 </body>
